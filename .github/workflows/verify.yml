@@ -1,4 +1,4 @@
-name: Verify
+﻿name: Verify
 
 on:
   pull_request:
@@ -27,3 +27,24 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+
+  cli-runner:
+    name: CLI runner (shared core)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run CLI runner tests
+        run: node scripts/generate-password-test.mjs
+

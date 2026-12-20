@@ -27,12 +27,6 @@ import i18n from '@/components/i18n';
 import SavePasswordModal, { shouldShowSavePrompt } from '@/components/affiliate/SavePasswordModal';
 import BookmarkPrompt from '@/components/BookmarkPrompt/BookmarkPrompt';
 
-function secureRandomIndex(max: number): number {
-  const array = new Uint32Array(1);
-  crypto.getRandomValues(array);
-  return array[0] % max;
-}
-
 const REGENERATE_DEBOUNCE_MS = 250;
 
 let snackbarSeq = 0;
@@ -55,7 +49,7 @@ async function generateList(rules: GeneratorRules, count: number): Promise<Gener
       return { error: 'warning_wordlist_failed' };
     }
   }
-  const passwords = Array.from({ length: count }, () => buildPassword(rules, words, secureRandomIndex));
+  const passwords = Array.from({ length: count }, () => buildPassword(rules, words));
   return passwords.some((p) => !p) ? { error: 'warning_no_characters' } : { passwords };
 }
 

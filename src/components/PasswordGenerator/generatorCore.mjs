@@ -1,4 +1,9 @@
 // Pure generation logic: no React, no crypto, no network, so it can be tested with a seeded randomIndex.
+// Delegates to the shared framework-independent core (src/lib/password-core.mjs) so UI and CLI
+// generation cannot drift apart. UI-specific exports (DEFAULT_LENGTHS, withModeLength,
+// generationEventParams, planGenerationEvent) stay here.
+
+import { CHARACTER_SETS, STANDARDS, LIMITS, generate } from '../../lib/password-core.mjs';
 
 /** @typedef {'chars' | 'words' | 'pin'} GeneratorMode */
 /**
@@ -12,19 +17,13 @@
  * }} GeneratorRules
  */
 
-/** @type {Record<string, string>} */
-export const CHARACTER_SETS = {
-  'A-Z': 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-  'a-z': 'abcdefghijklmnopqrstuvwxyz',
-  '0-9': '0123456789',
-  '#$%': '!@#$%^&*()',
-};
+export { CHARACTER_SETS };
 
 /** @type {Record<string, { minLength: number, requiredSets: string[] }>} */
 export const PASSWORD_STANDARDS = {
-  nist: { minLength: 8, requiredSets: ['A-Z', 'a-z', '0-9', '#$%'] },
-  pci: { minLength: 12, requiredSets: ['A-Z', 'a-z', '0-9', '#$%'] },
-  custom: { minLength: 4, requiredSets: [] },
+  nist: { minLength: STANDARDS.nist.minLength, requiredSets: [...STANDARDS.nist.requiredSets] },
+  pci: { minLength: STANDARDS.pci.minLength, requiredSets: [...STANDARDS.pci.requiredSets] },
+  custom: { minLength: STANDARDS.custom.minLength, requiredSets: [] },
 };
 
 /** Each mode keeps its own slider value. @type {Record<GeneratorMode, number>} */
@@ -47,8 +46,8 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
  * @param {GeneratorRules} rules
  */
 export function effectiveLength(rules) {
-  if (rules.mode === 'pin') return clamp(rules.passwordLength, 4, 12);
-  if (rules.mode === 'words') return clamp(rules.passwordLength, 3, 8);
+  if (rules.mode === 'pin') return clamp(rules.passwordLength, LIMITS.pinMin, LIMITS.pinMax);
+  if (rules.mode === 'words') return clamp(rules.passwordLength, LIMITS.wordsMin, LIMITS.wordsMax);
   return Math.max(rules.passwordLength, PASSWORD_STANDARDS[rules.selectedStandard].minLength);
 }
 
@@ -56,45 +55,28 @@ export function effectiveLength(rules) {
  * Builds one password; '' when it cannot be built (no character set, or words mode without a wordlist).
  * @param {GeneratorRules} rules
  * @param {string[] | null} words
- * @param {(max: number) => number} randomIndex
+ * @param {(max: number) => number} [randomIndex] optional deterministic test seam; omit to use the core CSPRNG
  * @returns {string}
  */
 export function buildPassword(rules, words, randomIndex) {
+  if (!rules.selectedCharacterSets || rules.selectedCharacterSets.length === 0) return '';
+  if (rules.mode === 'words' && (!words || words.length === 0)) return '';
   const length = effectiveLength(rules);
-
-  if (rules.mode === 'pin') {
-    let pin = '';
-    for (let i = 0; i < length; i++) pin += String(randomIndex(10));
-    return pin;
-  }
-
-  if (rules.mode === 'words') {
-    if (!words || words.length === 0) return '';
-    const picked = [];
-    for (let i = 0; i < length; i++) picked.push(words[randomIndex(words.length)]);
-    if (rules.capitalize) {
-      const at = randomIndex(picked.length);
-      picked[at] = picked[at].charAt(0).toUpperCase() + picked[at].slice(1);
-    }
-    return picked.join(rules.separator);
-  }
-
-  const pool = rules.selectedCharacterSets.map((set) => CHARACTER_SETS[set] ?? '').join('');
-  if (pool.length === 0) return '';
-
-  // one character from every set the standard requires, the rest from the selected pool
-  const chars = PASSWORD_STANDARDS[rules.selectedStandard].requiredSets.map((set) => {
-    const required = CHARACTER_SETS[set];
-    return required.charAt(randomIndex(required.length));
-  });
-  while (chars.length < length) chars.push(pool.charAt(randomIndex(pool.length)));
-
-  // Fisher-Yates shuffle
-  for (let i = chars.length - 1; i > 0; i--) {
-    const j = randomIndex(i + 1);
-    [chars[i], chars[j]] = [chars[j], chars[i]];
-  }
-  return chars.join('');
+  const res = generate(
+    {
+      mode: rules.mode,
+      passwordLength: length,
+      selectedCharacterSets: rules.selectedCharacterSets,
+      selectedStandard: rules.selectedStandard,
+      separator: rules.separator,
+      capitalize: rules.capitalize,
+      count: 1,
+      words: rules.mode === 'words' ? words : null,
+    },
+    randomIndex,
+  );
+  if (!res.ok) return '';
+  return res.passwords[0];
 }
 
 /**
