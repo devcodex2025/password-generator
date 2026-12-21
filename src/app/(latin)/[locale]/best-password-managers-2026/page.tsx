@@ -5,6 +5,7 @@ import { homeHref } from '@/lib/locale-links';
 import LocalizedPageShell from '@/components/LocalizedPageShell';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import NordPassAffiliatePromo from '@/components/affiliate/NordPassAffiliatePromo';
+import NordPassBusinessWinterSale from '@/components/affiliate/NordPassBusinessWinterSale';
 
 const baseUrl = 'https://www.generatepasswordto.me';
 const hreflangMap: Record<string, string> = { uk: 'uk' };
@@ -564,6 +565,12 @@ export default async function BestPasswordManagersPage({
             {t.sectionVerdictText}
           </p>
         </section>
+
+        <NordPassBusinessWinterSale
+          locale={locale}
+          className="mt-8"
+          placement="comparison-page"
+        />
       </article>
       </LocalizedPageShell>
     </>

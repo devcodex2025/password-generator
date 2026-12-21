@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-21",
   "_comment": "Tracking links for the Nord affiliate network (HasOffers). Source: Affiliate_Offer / Affiliate_OfferUrl via scripts/nord-affiliate-sync.mjs. A locale entry without url_id means 'offer default landing', and Nord picks the geo/language itself, which is the correct choice where no localised landing exists.",
   "_payouts": {
     "nordvpn": "40%",
@@ -81,9 +81,9 @@
     "nordpassBusiness": {
       "env": "NEXT_PUBLIC_NORDPASS_BUSINESS_AFFILIATE_URL",
       "internal": "/best-password-managers-2026",
-      "fallback": null,
+      "fallback": "https://go.nordvpn.net/aff_c?offer_id=754&aff_id=146616&url_id=32386",
       "byLocale": {
-        "en": "https://go.nordvpn.net/aff_c?offer_id=754&aff_id=146616"
+        "en": "https://go.nordvpn.net/aff_c?offer_id=754&aff_id=146616&url_id=32367"
       },
       "byGeo": {}
     }
