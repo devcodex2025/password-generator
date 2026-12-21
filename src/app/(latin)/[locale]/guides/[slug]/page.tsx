@@ -16,6 +16,7 @@ import {
 } from '@/lib/guides-interlinking';
 import LocalizedPageShell from '@/components/LocalizedPageShell';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import GuideGeneratorLinks from '@/components/guides/GuideGeneratorLinks';
 import NordPassAffiliatePromo from '@/components/affiliate/NordPassAffiliatePromo';
 import NordVpnAffiliatePromo from '@/components/affiliate/NordVpnAffiliatePromo';
 import AffiliateBanner from '@/components/affiliate/AffiliateBanner';
@@ -325,6 +326,8 @@ export default async function GuideArticlePage({
             <span>{uiCopy.updatedLabel}: {formatGuideDate(locale, guide.updatedAt)}</span>
             <span>{uiCopy.authorLabel}: {guide.author}</span>
           </div>
+
+          <GuideGeneratorLinks locale={locale} slug={slug} />
 
           <div className="mt-8 space-y-8">
             {guide.sections.map((section, index) => (

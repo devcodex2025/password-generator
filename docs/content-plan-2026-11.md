@@ -25,7 +25,7 @@ relevant terms; it does not insert every keyword into every article.
 | Locale | Language | High | Medium | Low | Gaps in tier sample |
 |---|---|---:|---:|---:|---:|
 | `en` | English | 6 | 20 | 20 | 28 |
-| `ua` | Ukrainian | 20 | 20 | 20 | 25 |
+| `uk` | Ukrainian | 20 | 20 | 20 | 25 |
 | `ru` | Russian | 20 | 20 | 20 | 26 |
 | `pl` | Polish | 20 | 20 | 20 | 25 |
 | `de` | German | 8 | 20 | 20 | 32 |
@@ -36,59 +36,6 @@ relevant terms; it does not insert every keyword into every article.
 | `ja` | Japanese | 13 | 20 | 20 | 28 |
 | `zh` | Chinese (Simplified) | 5 | 16 | 20 | 26 |
 | `vi` | Vietnamese | 4 | 20 | 20 | 21 |
-
-## Execution update — 2026-11-07
-
-Closed in this cycle for all 12 locales:
-
-| Locale | Length presets 8/12/16/20 + examples | FAQ (12-char, 8-char, checker, Wi-Fi) | Words-mode passphrase section | Review status |
-|---|:---:|:---:|:---:|---|
-| `en` | done | done | done | native-review-pending |
-| `ua` | done | done | done | native-review-pending |
-| `es` | done | done | done | native-review-pending |
-| `de` | done | done | done | native-review-pending |
-| `fr` | done | done | done | native-review-pending |
-| `pt` | done | done | done | native-review-pending |
-| `ru` | done | done | done | native-review-pending |
-| `pl` | done | done | done | native-review-pending |
-| `it` | done | done | done | native-review-pending |
-| `ja` | done | done | done | native-review-pending |
-| `zh` | done | done | done | native-review-pending |
-| `vi` | done | done | done | native-review-pending |
-
-- `how-to-create-strong-passwords` now owns the length/example/checker intent:
-  concrete 8/12/16/20 examples, generator presets, a visible FAQ and a
-  Wi-Fi cross-link. This closes the `gap-section` rows for
-  `12 character password examples`, `password examples`, `password checker`,
-  `hasło 12 znaków`, `contraseña de 12 caracteres`, `mot de passe 12 caractères`,
-  `passwort 12 zeichen`, `senha de 12 caracteres`, `пароль из 12 символов`,
-  `password di 12 caratteri`, `12文字 パスワード`, `12位密码` and
-  `mật khẩu 12 ký tự`.
-- `passphrase-vs-password-entropy` now documents the words mode that already
-  ships in the generator: word counts 4-8, entropy per word, examples and a
-  warning against hand-picked word lists. This closes the `gap-feature` rows for
-  `passphrase`, `passphrase generator` and the localized equivalents.
-- The Wi-Fi guide, home FAQ and manager platform sections were already
-  published before this cycle; their CSV rows remain useful as intent labels but
-  are no longer content gaps.
-- No new URL was created. Every closed gap has a canonical page: length,
-  examples and checker intent → `how-to-create-strong-passwords`; words mode →
-  `passphrase-vs-password-entropy`; Wi-Fi → `wifi-password-guide`; manager-year
-  queries → `best-password-managers-2026`.
-
-Remaining after this cycle:
-
-- Native review of the two edited guides is still required; the brief marks both
-  `review_status: native-review-pending`.
-- `password policy windows server 2008-2022` (ru) is policy intent, not a
-  how-to intent. The canonical page is `team-password-policy-template`; do not
-  add a server-version doorway page.
-- `mejor gestor de contraseñas 2025/2026` (es) and
-  `melhor gerenciador de senhas 2026` (pt) are manager comparison queries, not
-  length queries, even though the CSV clusters them under `length`. They belong
-  to `best-password-managers-2026`.
-- GSC still has no query-level rows for the baseline window. Re-run
-  `npm run gsc:baseline` after 2-4 weeks before promoting any new query.
 
 ## Per-locale plan
 
@@ -102,14 +49,14 @@ Remaining after this cycle:
 - **Published in this cycle:** `wifi password` → /en/guides/wifi-password-guide
 - **Reviewer note:** Add length presets 8/12/16/20 + FAQ
 
-### `ua` — Ukrainian
+### `uk` — Ukrainian
 
 - **Demand tiers:** high: 20 (`як створити надійний пароль`, `згенерувати пароль`, `надійний пароль`); medium: 20 (`надійний пароль може допомогти захистити вашу інтернет репутацію`, `надійний пароль має бути довжиною не менше ніж`, `надійний пароль повинен бути правильними можуть бути більш однієї відповіді`); low: 20 (`основні правила складання паролів для електронної скриньки`, `пароль для електронної пошти використовується для`, `безпека паролів`)
 - **Top clusters:** `strength` (17), `generator` (12), `manager` (9), `wifi` (4), `howto` (3)
-- **Existing pages to extend:** `приклади паролів` → /ua/guides/how-to-create-strong-passwords; `перевірити пароль` → /ua/guides/how-to-create-strong-passwords; `надійний пароль приклад` → /ua/guides/how-to-create-strong-passwords
-- **Sections to add:** `парольна фраза` → /ua/guides/passphrase-vs-password-entropy; `генератор паролів 10 символів` → /ua/guides/how-to-create-strong-passwords; `пароль з 6 символів` → /ua/guides/how-to-create-strong-passwords
+- **Existing pages to extend:** `приклади паролів` → /uk/guides/how-to-create-strong-passwords; `перевірити пароль` → /uk/guides/how-to-create-strong-passwords; `надійний пароль приклад` → /uk/guides/how-to-create-strong-passwords
+- **Sections to add:** `парольна фраза` → /uk/guides/passphrase-vs-password-entropy; `генератор паролів 10 символів` → /uk/guides/how-to-create-strong-passwords; `пароль з 6 символів` → /uk/guides/how-to-create-strong-passwords
 - **New page candidates:** none in the tier sample
-- **Published in this cycle:** `пароль wifi` → /ua/guides/wifi-password-guide; `пароль wifi как узнать` → /ua/guides/wifi-password-guide; `пароль wifi windows 10 посмотреть` → /ua/guides/wifi-password-guide
+- **Published in this cycle:** `пароль wifi` → /uk/guides/wifi-password-guide; `пароль wifi как узнать` → /uk/guides/wifi-password-guide; `пароль wifi windows 10 посмотреть` → /uk/guides/wifi-password-guide
 - **Reviewer note:** Strong-password guide
 
 ### `ru` — Russian
@@ -214,7 +161,7 @@ Remaining after this cycle:
 
 ## Production order
 
-1. **Weeks 1-2 — repair and extend the six largest locales:** `en`, `ua`, `es`, `de`, `fr`, `pt`. Refresh title/H1/FAQ against the high tier, add the medium-tier sections to existing guides, and publish one long-tail example page only where the cluster has no existing target.
+1. **Weeks 1-2 — repair and extend the six largest locales:** `en`, `uk`, `es`, `de`, `fr`, `pt`. Refresh title/H1/FAQ against the high tier, add the medium-tier sections to existing guides, and publish one long-tail example page only where the cluster has no existing target.
 2. **Weeks 3-4 — complete the remaining locales:** `ru`, `pl`, `it`, `ja`, `zh`, `vi`. Reuse the same page shapes and translate the intent, not the sentences. Check CJK title lengths separately: natural Chinese and Japanese titles are shorter than the Latin 50-65 character range.
 3. **Week 5 — internal links:** connect each new section to the generator, the Wi-Fi guide, the passphrase guide and the manager comparison page. Use one canonical URL per intent.
 4. **Week 6 — measure:** re-run `npm run gsc:baseline`, compare per locale and per query cluster, then promote only queries with impressions and positions 4-20.

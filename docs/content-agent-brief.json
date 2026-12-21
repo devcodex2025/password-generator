@@ -3,7 +3,7 @@
   "goal": "Produce high-value multilingual editorial content for /[locale]/guides/[slug] pages to improve indexation quality and AdSense readiness.",
   "languages": [
     "en",
-    "ua",
+    "uk",
     "es",
     "fr",
     "de",
@@ -206,7 +206,7 @@
       "best password manager for iphone",
       "random password generator free"
     ],
-    "ua": [
+    "uk": [
       "як створити надійний пароль",
       "згенерувати пароль",
       "надійний пароль",
@@ -835,7 +835,7 @@
         "password strength check"
       ]
     },
-    "ua": {
+    "uk": {
       "high": [
         "як створити надійний пароль",
         "згенерувати пароль",

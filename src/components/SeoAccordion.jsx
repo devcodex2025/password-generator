@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import Image from 'next/image';
 import lang from "./lang.json";
@@ -8,6 +9,9 @@ import ShareBlock from './ShareBlock';
 function t(key, language) {
   return lang[key] && lang[key][language] ? lang[key][language] : key;
 }
+
+const relatedGuideLinkClass =
+  "font-semibold text-[#2A4E63] dark:text-[#d7f2ff] underline underline-offset-4 decoration-2 transition-colors hover:text-[#1f3b4c] dark:hover:text-white";
 
 function getTrustFaq(language) {
   return [
@@ -348,6 +352,38 @@ const SeoAccordion = ({ language }) => {
                     </p>
                   </div>
                 ))}
+                <div className="rounded-xl border border-[#D1E9FF] dark:border-[#374151] bg-white dark:bg-[#111827] p-4">
+                  <h3 className="text-lg font-semibold text-[#071016] dark:text-[#f8fafc]">
+                    {t('faq_related_guides', language)}
+                  </h3>
+                  <ul className="mt-2 space-y-2 text-[16px]">
+                    <li>
+                      <Link href={`/${language}/guides/how-to-create-strong-passwords`} className={relatedGuideLinkClass}>
+                        {t('guide_link_1_title', language)}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={`/${language}/guides/passphrase-vs-password-entropy`} className={relatedGuideLinkClass}>
+                        {t('faq_passphrase_question', language)}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={`/${language}/guides/wifi-password-guide`} className={relatedGuideLinkClass}>
+                        {t('faq_wifi_question', language)}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={`/${language}/guides/two-factor-authentication-basics`} className={relatedGuideLinkClass}>
+                        {t('guide_link_3_title', language)}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={`/${language}/guides/what-to-do-after-password-breach`} className={relatedGuideLinkClass}>
+                        {t('guide_link_2_title', language)}
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
               </div>
               <aside className="rounded-xl border border-[#D1E9FF] dark:border-[#374151] bg-white dark:bg-[#111827] p-4">
                 <h3 className="text-lg font-semibold text-[#071016] dark:text-[#f8fafc]">

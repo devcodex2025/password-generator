@@ -27,7 +27,7 @@ generator.
 | Area | Status |
 |---|---|
 | Locales routed | 12 in `src/lib/home-metadata.ts` and `src/app/[locale]/layout.tsx` |
-| Keyword data | 12 locales, 33,556 rows, minimum 1,039 (`ua`), maximum 5,798 (`en`) |
+| Keyword data | 12 locales, 33,556 rows, minimum 1,039 (`uk`), maximum 5,798 (`en`) |
 | Home titles/descriptions | Localized for all 12 (`src/lib/home-metadata.ts`) |
 | Generator modes | `chars`, `words`, `pin` already exist (`generatorModes.ts`, `PasswordSettings.tsx`) |
 | Length presets | 8/12/16/20 already exist (`PasswordSettings.tsx`, line ~186) |
@@ -143,7 +143,7 @@ The table below is the starting point for title/H1/FAQ review.
 | Locale | Language | Keywords | Top cluster | Top queries (score) |
 |---|---|---:|---|---|
 | `en` | English | 5798 | strength (1175) | password ideas (89) · how to create a strong password (88) · best password manager (84) |
-| `ua` | Ukrainian | 1039 | wifi (157) | згенерувати пароль (100) · придумати пароль (100) · як створити надійний пароль (100) |
+| `uk` | Ukrainian | 1039 | wifi (157) | згенерувати пароль (100) · придумати пароль (100) · як створити надійний пароль (100) |
 | `ru` | Russian | 1997 | wifi (487) | как создать надежный пароль (100) · запомнить пароль (100) · пароль из 12 символов (97) |
 | `pl` | Polish | 3697 | howto (816) | wygeneruj hasło (100) · hasło 12 znaków (100) · siła hasła (100) |
 | `de` | German | 3181 | generator (554) | passwort prüfen (82) · passwort erstellen (82) · zufälliges passwort (82) |
@@ -155,7 +155,7 @@ The table below is the starting point for title/H1/FAQ review.
 | `zh` | Chinese (Simplified) | 1315 | account (186) | 生成密码 (82) · 12位密码 (82) · 密码短语 (82) |
 | `vi` | Vietnamese | 2765 | generator (603) | trình quản lý mật khẩu tốt nhất (87) · tạo mật khẩu ngẫu nhiên (85) · mật khẩu ngẫu nhiên (82) |
 
-Language-code notes: `ua` is exported as hreflang `uk`; `pt` is Brazilian Portuguese;
+Language-code notes: `uk` is the Ukrainian locale; `pt` is Brazilian Portuguese;
 `zh` is Simplified Chinese.
 
 ## 7. Acceptance criteria
@@ -236,7 +236,7 @@ Manual spot checks:
 ## 12. Rollout
 
 1. **P0** — vi maps + SEO locale check + baseline GSC. Ship behind the normal release.
-2. **P1** — home FAQ and guide sections per locale, starting with `en`, `ua`, `es`, `de`,
+2. **P1** — home FAQ and guide sections per locale, starting with `en`, `uk`, `es`, `de`,
    `fr`, `pt`; then `ru`, `pl`, `it`, `ja`, `zh`, `vi`.
 3. **P2** — internal links, content brief updates, monthly refresh.
 

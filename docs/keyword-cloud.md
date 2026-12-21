@@ -26,7 +26,7 @@ password manager (822) · strong password (729) · password generator (627) · w
 - H1: password ideas generator / japanese password ideas generator
 - FAQ: password ideas / password ideas list / password ideas for work / password examples list / password examples numbers
 
-## ua — 1039 phrases
+## uk — 1039 phrases
 
 **Top terms (term × weight):**
 

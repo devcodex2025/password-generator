@@ -835,7 +835,7 @@ function renderReadme(results, totals, allRows) {
     );
   }
   lines.push('');
-  lines.push('Every locale in the site is covered. Codes follow the app (`uk`, not `uk`); exported hreflang equivalents: `uk → uk`, `pt → pt-BR`, `zh → zh-CN`. Per-language slices are in `locales/<code>.csv`; `languages.csv` is the index.');
+  lines.push('Every locale in the site is covered. Codes follow the app (`uk`, `pt` is Brazilian Portuguese, `zh` is Simplified Chinese); exported hreflang equivalents: `pt → pt-BR`, `zh → zh-CN`. Per-language slices are in `locales/<code>.csv`; `languages.csv` is the index.');
   lines.push('');
   lines.push('## Method');
   lines.push('');

@@ -345,6 +345,32 @@ describe('PasswordGenerator', () => {
     });
   });
 
+  describe('deep links', () => {
+    afterEach(() => {
+      window.history.replaceState({}, '', '/');
+    });
+
+    it('opens Words mode with the requested word count', async () => {
+      window.history.replaceState({}, '', '/en?mode=words&length=5');
+      await renderGenerator();
+      await waitFor(() => expect(firstPassword().split('-')).toHaveLength(5));
+      expect(screen.getByRole('button', { name: 'Words' }).getAttribute('aria-pressed')).toBe('true');
+    });
+
+    it('opens PIN mode with the requested digit count', async () => {
+      window.history.replaceState({}, '', '/en?mode=pin&length=8');
+      await renderGenerator();
+      await waitFor(() => expect(firstPassword()).toMatch(/^\d{8}$/));
+      expect(screen.getByRole('button', { name: 'PIN' }).getAttribute('aria-pressed')).toBe('true');
+    });
+
+    it('applies the requested character length preset', async () => {
+      window.history.replaceState({}, '', '/en?mode=chars&length=16');
+      await renderGenerator();
+      await waitFor(() => expect(firstPassword()).toHaveLength(16));
+    });
+  });
+
   describe('compliance presets', () => {
     const preset = (name: string) => screen.getByRole('button', { name });
     const lengthLabel = () => screen.getByText(/Password Length:/).textContent;

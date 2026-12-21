@@ -10,6 +10,7 @@ import BulkPasswords, { type BulkGenerationEvent } from './BulkPasswords';
 import { GeneratorMode, loadWordlist } from './generatorModes';
 import {
   DEFAULT_LENGTHS,
+  PASSWORD_STANDARDS,
   type GeneratorRules,
   buildPassword,
   generationEventParams,
@@ -93,6 +94,31 @@ export default function PasswordGenerator({ language }: PasswordGeneratorProps) 
       i18n.changeLanguage(language);
     }
   }, [language]);
+
+  // Deep links from guide and home CTAs: /?mode=words&length=5#generator
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const requestedMode = params.get('mode');
+    const nextMode: GeneratorMode | null =
+      requestedMode === 'chars' || requestedMode === 'words' || requestedMode === 'pin'
+        ? requestedMode
+        : null;
+    const parsedLength = Number.parseInt(params.get('length') || '', 10);
+    if (!nextMode && !Number.isFinite(parsedLength)) return;
+
+    if (nextMode) setMode(nextMode);
+
+    if (Number.isFinite(parsedLength)) {
+      const targetMode = nextMode ?? 'chars';
+      const min = targetMode === 'chars' ? 4 : targetMode === 'pin' ? 4 : 3;
+      const max = targetMode === 'chars' ? 100 : targetMode === 'pin' ? 12 : 8;
+      const length = Math.min(max, Math.max(min, parsedLength));
+      setLengths((prev) => withModeLength(prev, targetMode, length));
+      if (targetMode === 'chars' && length < PASSWORD_STANDARDS.nist.minLength) {
+        setSelectedStandard('custom');
+      }
+    }
+  }, []);
 
   const rules = useMemo<GeneratorRules>(
     () => ({ mode, passwordLength, selectedCharacterSets, selectedStandard, separator, capitalize }),
@@ -326,7 +352,8 @@ export default function PasswordGenerator({ language }: PasswordGeneratorProps) 
 
   return (
     <div
-      className={`surface-hero flex flex-col justify-center items-center mb-2 w-full rounded-[72px] pt-3 md:pt-10 lg:pt-12 lg:pb-8 lg:bg-[url('/images/vector-bg.svg')] lg:bg-no-repeat lg:bg-center lg:bg-cover lg:bg-blend-overlay`}
+      id="generator"
+      className={`surface-hero flex flex-col justify-center items-center mb-2 w-full scroll-mt-4 rounded-[72px] pt-3 md:pt-10 lg:pt-12 lg:pb-8 lg:bg-[url('/images/vector-bg.svg')] lg:bg-no-repeat lg:bg-center lg:bg-cover lg:bg-blend-overlay`}
     >
       <h1
         className="page-title text-title mx-2 md:mb-1 text-[30px] lg:text-[44px] font-bold tracking-tight text-center"

@@ -7,7 +7,7 @@ Total: **33556** unique keywords across **12** locales.
 | Locale | Keywords | Google calls | Bing calls | DDG calls |
 |---|---|---|---|---|
 | en | 5798 | 629 | 14 | 14 |
-| ua | 1039 | 3293 | 14 | 14 |
+| uk | 1039 | 3293 | 14 | 14 |
 | ru | 1997 | 3293 | 14 | 14 |
 | pl | 3697 | 3293 | 14 | 14 |
 | de | 3181 | 629 | 14 | 14 |
@@ -52,7 +52,7 @@ Total: **33556** unique keywords across **12** locales.
 - how to create a strong password 2022 (74)
 - memorable password creator (74)
 
-## ua — 1039 keywords
+## uk — 1039 keywords
 
 - згенерувати пароль (100)
 - придумати пароль (100)

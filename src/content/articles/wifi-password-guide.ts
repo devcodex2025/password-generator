@@ -724,7 +724,7 @@ export const pt: LocalizedArticleContent = {
   title: 'Senha Wi-Fi: como criar e trocar uma senha segura',
   excerpt:
     'Guia prático para escolher uma senha Wi-Fi forte, trocá-la no roteador e manter visitantes e dispositivos inteligentes em uma rede separada.',
-  seoTitle: 'Senha Wi-Fi: como criar e trocar uma senha segura, dicas de senha wifi',
+  seoTitle: 'Senha Wi-Fi: como criar e trocar uma senha segura',
   seoDescription:
     'Aprenda a criar uma senha Wi-Fi segura, trocá-la no roteador, desativar o WPS e isolar visitantes e dispositivos inteligentes sem parar a casa conectada.',
   keywords: [

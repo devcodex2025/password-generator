@@ -4,18 +4,18 @@ Generated: **2026-11-07T00:38:06.993Z**
 
 **33,556 keyword rows** (32,674 distinct phrases, unique within each locale) across **12 locales**, collected exclusively from free autocomplete endpoints (Google, Bing, DuckDuckGo). No paid SEO API, no search-volume estimates passed off as facts.
 
-**Languages (12/12):** `en` English · `ua` Ukrainian · `ru` Russian · `pl` Polish · `de` German · `es` Spanish · `fr` French · `it` Italian · `pt` Portuguese (BR) · `ja` Japanese · `zh` Chinese (Simplified) · `vi` Vietnamese
+**Languages (12/12):** `en` English · `uk` Ukrainian · `ru` Russian · `pl` Polish · `de` German · `es` Spanish · `fr` French · `it` Italian · `pt` Portuguese (BR) · `ja` Japanese · `zh` Chinese (Simplified) · `vi` Vietnamese
 
 ## Coverage check
 
 - Largest locale: **en** with **5,798** keywords.
-- Smallest locale: **ua** with **1,039** keywords.
+- Smallest locale: **uk** with **1,039** keywords.
 - Goal check (at least 1,000 for one language): **PASS**, 12/12 locales at 1,000+.
 
 | Locale | Language | Keywords | P1 | P2 | P3 | Top cluster | Requests (G/B/D) |
 |---|---|---:|---:|---:|---:|---|---|
 | `en` | English | **5,798** | 402 | 2228 | 3168 | strength (1175) | 629/14/14 |
-| `ua` | Ukrainian | **1,039** | 220 | 368 | 451 | wifi (157) | 3293/14/14 |
+| `uk` | Ukrainian | **1,039** | 220 | 368 | 451 | wifi (157) | 3293/14/14 |
 | `ru` | Russian | **1,997** | 346 | 754 | 897 | wifi (487) | 3293/14/14 |
 | `pl` | Polish | **3,697** | 257 | 1209 | 2231 | howto (816) | 3293/14/14 |
 | `de` | German | **3,181** | 149 | 2408 | 624 | generator (554) | 629/14/14 |
@@ -27,7 +27,7 @@ Generated: **2026-11-07T00:38:06.993Z**
 | `zh` | Chinese (Simplified) | **1,315** | 21 | 1155 | 139 | account (186) | 697/14/14 |
 | `vi` | Vietnamese | **2,765** | 160 | 2175 | 430 | generator (603) | 629/14/14 |
 
-Every locale in the site is covered. Codes follow the app (`ua`, not `uk`); exported hreflang equivalents: `ua → uk`, `pt → pt-BR`, `zh → zh-CN`. Per-language slices are in `locales/<code>.csv`; `languages.csv` is the index.
+Every locale in the site is covered. Codes follow the app (`uk`); exported hreflang equivalents: `ua → uk`, `pt → pt-BR`, `zh → zh-CN`. Per-language slices are in `locales/<code>.csv`; `languages.csv` is the index.
 
 ## Method
 
@@ -56,7 +56,7 @@ Every locale in the site is covered. Codes follow the app (`ua`, not `uk`); expo
 
 ## Cluster matrix (keyword counts)
 
-| Cluster | en | ua | ru | pl | de | es | fr | it | pt | ja | zh | vi | Total |
+| Cluster | en | uk | ru | pl | de | es | fr | it | pt | ja | zh | vi | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | generator | 547 | 149 | 431 | 355 | 554 | 711 | 533 | 570 | 671 | 363 | 155 | 603 | 5642 |
 | strength | 1175 | 57 | 123 | 632 | 450 | 699 | 373 | 260 | 596 | 119 | 170 | 526 | 5180 |
@@ -80,7 +80,7 @@ Every locale in the site is covered. Codes follow the app (`ua`, not `uk`); expo
 
 | Cluster | Proposed target | Keywords | Avg score | Examples |
 |---|---|---:|---:|---|
-| passphrase | `/ua/guides/passphrase-vs-password-entropy` | 11 | 64 | парольна фраза · парольна фраза гугл · парольна фраза chrome · пароль фраза |
+| passphrase | `/uk/guides/passphrase-vs-password-entropy` | 11 | 64 | парольна фраза · парольна фраза гугл · парольна фраза chrome · пароль фраза |
 | passphrase | `/ru/guides/passphrase-vs-password-entropy` | 32 | 59 | парольная фраза · парольная фраза генератор · парольная фраза опера · парольная фраза пример |
 | passphrase | `/vi/guides/passphrase-vs-password-entropy` | 60 | 55 | cụm mật khẩu · cụm mật khẩu 24 từ của pi · ví dụ mật khẩu mạnh dễ nhớ · cụm mật khẩu chrome là gì |
 | passphrase | `/zh/guides/passphrase-vs-password-entropy` | 85 | 55 | 密码短语 · 最好的密码管理器 短语不显示 · 好密码 短语查询 · 密码 例子 短语 例子 |
@@ -135,40 +135,40 @@ Every locale in the site is covered. Codes follow the app (`ua`, not `uk`); expo
 
 </details>
 
-<details><summary><strong>ua</strong> — Ukrainian (1039 keywords)</summary>
+<details><summary><strong>uk</strong> — Ukrainian (1039 keywords)</summary>
 
 | # | Keyword | Cluster | Intent | Score | Target |
 |---:|---|---|---|---:|---|
-| 1 | згенерувати пароль | generator | tool | 100 | `/ua` |
-| 2 | придумати пароль | generator | tool | 100 | `/ua` |
-| 3 | як створити надійний пароль | howto | informational | 100 | `/ua/guides/how-to-create-strong-passwords` |
-| 4 | надійний пароль | strength | informational | 100 | `/ua/guides/how-to-create-strong-passwords` |
-| 5 | перевірити пароль | check | informational | 97 | `/ua/guides/how-to-create-strong-passwords` |
-| 6 | приклади паролів | examples | informational | 97 | `/ua/guides/how-to-create-strong-passwords` |
-| 7 | парольна фраза | passphrase | informational | 97 | `/ua/guides/passphrase-vs-password-entropy` |
-| 8 | гарний пароль | strength | informational | 97 | `/ua/guides/how-to-create-strong-passwords` |
-| 9 | випадковий пароль | generator | tool | 93 | `/ua` |
-| 10 | політика паролів | policy | informational | 93 | `/ua/guides/team-password-policy-template` |
-| 11 | пароль онлайн | generator | tool | 92 | `/ua` |
-| 12 | надійний пароль приклад | examples | informational | 85 | `/ua/guides/how-to-create-strong-passwords` |
-| 13 | безпечний пароль | strength | informational | 85 | `/ua/guides/how-to-create-strong-passwords` |
-| 14 | перевірити пароль на надійність | check | informational | 81 | `/ua/guides/how-to-create-strong-passwords` |
-| 15 | генератор паролів гугл | generator | tool | 81 | `/ua` |
-| 16 | генератор паролів google | generator | navigational | 81 | `/ua` |
-| 17 | згенерувати пароль гугл | generator | tool | 81 | `/ua` |
-| 18 | згенерувати пароль онлайн | generator | tool | 81 | `/ua` |
-| 19 | придумать пароль онлайн | generator | tool | 81 | `/ua` |
-| 20 | як створити надійний пароль інформація | howto | informational | 81 | `/ua/guides/how-to-create-strong-passwords` |
-| 21 | як створити надійний пароль презентація | howto | informational | 81 | `/ua/guides/how-to-create-strong-passwords` |
-| 22 | надійний пароль з 8 символів | length | informational | 81 | `/ua/guides/how-to-create-strong-passwords` |
-| 23 | надійний пароль має містити комбінацію із щонайменше 8 літер цифр і символів | length | informational | 81 | `/ua/guides/how-to-create-strong-passwords` |
-| 24 | пароль з 12 символів | length | informational | 81 | `/ua/guides/how-to-create-strong-passwords` |
-| 25 | менеджер паролів в телефоні | manager | commercial | 81 | `/ua/best-password-managers-2026` |
-| 26 | менеджер паролів на андроїд | manager | commercial | 81 | `/ua/best-password-managers-2026` |
-| 27 | менеджер паролів android | manager | commercial | 81 | `/ua/best-password-managers-2026` |
-| 28 | парольна фраза гугл | passphrase | informational | 81 | `/ua/guides/passphrase-vs-password-entropy` |
-| 29 | парольна фраза chrome | passphrase | navigational | 81 | `/ua/guides/passphrase-vs-password-entropy` |
-| 30 | політика паролів це | policy | informational | 81 | `/ua/guides/team-password-policy-template` |
+| 1 | згенерувати пароль | generator | tool | 100 | `/uk` |
+| 2 | придумати пароль | generator | tool | 100 | `/uk` |
+| 3 | як створити надійний пароль | howto | informational | 100 | `/uk/guides/how-to-create-strong-passwords` |
+| 4 | надійний пароль | strength | informational | 100 | `/uk/guides/how-to-create-strong-passwords` |
+| 5 | перевірити пароль | check | informational | 97 | `/uk/guides/how-to-create-strong-passwords` |
+| 6 | приклади паролів | examples | informational | 97 | `/uk/guides/how-to-create-strong-passwords` |
+| 7 | парольна фраза | passphrase | informational | 97 | `/uk/guides/passphrase-vs-password-entropy` |
+| 8 | гарний пароль | strength | informational | 97 | `/uk/guides/how-to-create-strong-passwords` |
+| 9 | випадковий пароль | generator | tool | 93 | `/uk` |
+| 10 | політика паролів | policy | informational | 93 | `/uk/guides/team-password-policy-template` |
+| 11 | пароль онлайн | generator | tool | 92 | `/uk` |
+| 12 | надійний пароль приклад | examples | informational | 85 | `/uk/guides/how-to-create-strong-passwords` |
+| 13 | безпечний пароль | strength | informational | 85 | `/uk/guides/how-to-create-strong-passwords` |
+| 14 | перевірити пароль на надійність | check | informational | 81 | `/uk/guides/how-to-create-strong-passwords` |
+| 15 | генератор паролів гугл | generator | tool | 81 | `/uk` |
+| 16 | генератор паролів google | generator | navigational | 81 | `/uk` |
+| 17 | згенерувати пароль гугл | generator | tool | 81 | `/uk` |
+| 18 | згенерувати пароль онлайн | generator | tool | 81 | `/uk` |
+| 19 | придумать пароль онлайн | generator | tool | 81 | `/uk` |
+| 20 | як створити надійний пароль інформація | howto | informational | 81 | `/uk/guides/how-to-create-strong-passwords` |
+| 21 | як створити надійний пароль презентація | howto | informational | 81 | `/uk/guides/how-to-create-strong-passwords` |
+| 22 | надійний пароль з 8 символів | length | informational | 81 | `/uk/guides/how-to-create-strong-passwords` |
+| 23 | надійний пароль має містити комбінацію із щонайменше 8 літер цифр і символів | length | informational | 81 | `/uk/guides/how-to-create-strong-passwords` |
+| 24 | пароль з 12 символів | length | informational | 81 | `/uk/guides/how-to-create-strong-passwords` |
+| 25 | менеджер паролів в телефоні | manager | commercial | 81 | `/uk/best-password-managers-2026` |
+| 26 | менеджер паролів на андроїд | manager | commercial | 81 | `/uk/best-password-managers-2026` |
+| 27 | менеджер паролів android | manager | commercial | 81 | `/uk/best-password-managers-2026` |
+| 28 | парольна фраза гугл | passphrase | informational | 81 | `/uk/guides/passphrase-vs-password-entropy` |
+| 29 | парольна фраза chrome | passphrase | navigational | 81 | `/uk/guides/passphrase-vs-password-entropy` |
+| 30 | політика паролів це | policy | informational | 81 | `/uk/guides/team-password-policy-template` |
 
 </details>
 
@@ -559,4 +559,4 @@ npm run keywords:map             # cluster -> page mapping report
 npm run keywords:cloud           # weighted term/bigram cloud
 ```
 
-Useful flags: `--locales=en,ua`, `--min=1500`, `--rounds=2`, `--refresh`, `--heads=30`.
+Useful flags: `--locales=en,uk`, `--min=1500`, `--rounds=2`, `--refresh`, `--heads=30`.

@@ -14,10 +14,12 @@ import { getAvailableLanguages } from '@/utils/languageUtils';
 
 /* Below-fold components are lazy-loaded to reduce the initial JS bundle. */
 import WhyChooseUsDirect from '@/components/WhyChooseUs';
+import GeneratorModesSectionDirect from '@/components/GeneratorModesSection';
 import PasswordBreachCheckDirect from '@/components/PasswordBreachCheck';
 import GuideLinksSectionDirect from '@/components/GuideLinksSection';
 import SeoAccordionDirect from '@/components/SeoAccordion';
 const WhyChooseUs = WhyChooseUsDirect;
+const GeneratorModesSection = GeneratorModesSectionDirect;
 const PasswordBreachCheck = PasswordBreachCheckDirect;
 const GuideLinksSection = GuideLinksSectionDirect;
 const SeoAccordion = SeoAccordionDirect;
@@ -95,6 +97,7 @@ export default function Page({ params }: PageProps) {
             fallback={<OfferStrip locale={locale} />}
           />
           <WhyChooseUs language={locale} />
+          <GeneratorModesSection language={locale} />
           <PasswordBreachCheck language={locale} />
           <GuideLinksSection language={locale} />
           <div className="max-w-6xl mx-auto px-4">

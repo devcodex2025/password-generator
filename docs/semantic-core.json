@@ -1,6 +1,19 @@
 {
   "topic": "password generator / генератор паролів / генератор паролей / generatore di password / générateur de mots de passe / password generator (de, pt, pl) / generador de contraseñas / 密码生成器 / パスワードジェネレーター",
-  "languages": ["en", "ua", "es", "fr", "de", "it", "pt", "ru", "zh", "ja", "pl", "vi"],
+  "languages": [
+    "en",
+    "uk",
+    "es",
+    "fr",
+    "de",
+    "it",
+    "pt",
+    "ru",
+    "zh",
+    "ja",
+    "pl",
+    "vi"
+  ],
   "keywords": {
     "en": {
       "high": [
@@ -26,7 +39,7 @@
         "avoid common passwords"
       ]
     },
-    "ua": {
+    "uk": {
       "high": [
         "генератор паролів",
         "надійний пароль",
@@ -292,5 +305,3 @@
     }
   }
 }
-
-
