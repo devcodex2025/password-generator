@@ -16,8 +16,9 @@ const GUIDE_UI_DICTIONARY = {
 type GuideUiLocale = keyof typeof GUIDE_UI_DICTIONARY;
 
 export function getGuidesUiLabels(locale: string) {
-  const key = (locale in GUIDE_UI_DICTIONARY ? locale : 'en') as GuideUiLocale;
-  return GUIDE_UI_DICTIONARY[key];
+  const normalized = (locale || 'en').trim().toLowerCase().split(/[-_]/)[0];
+  const key = (normalized === 'ua' ? 'uk' : normalized) as GuideUiLocale;
+  return GUIDE_UI_DICTIONARY[key in GUIDE_UI_DICTIONARY ? key : 'en'];
 }
 
 const GUIDE_CATEGORY_DICTIONARY = {
@@ -103,7 +104,8 @@ function toHumanLabel(value: string): string {
 }
 
 export function getGuideCategoryLabel(locale: string, category: string): string {
-  const key = (locale in GUIDE_CATEGORY_DICTIONARY ? locale : 'en') as keyof typeof GUIDE_CATEGORY_DICTIONARY;
-  const localized = GUIDE_CATEGORY_DICTIONARY[key][category as keyof (typeof GUIDE_CATEGORY_DICTIONARY)[typeof key]];
+  const normalized = (locale || 'en').trim().toLowerCase().split(/[-_]/)[0];
+  const key = (normalized === 'ua' ? 'uk' : normalized) as keyof typeof GUIDE_CATEGORY_DICTIONARY;
+  const localized = GUIDE_CATEGORY_DICTIONARY[key in GUIDE_CATEGORY_DICTIONARY ? key : 'en'][category as keyof (typeof GUIDE_CATEGORY_DICTIONARY)[typeof key]];
   return localized || toHumanLabel(category);
 }

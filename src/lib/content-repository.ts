@@ -32,8 +32,7 @@ function localeCandidates(locale: string): string[] {
   const base = normalized.split(/[-_]/)[0];
   const candidates = [normalized];
   if (base && !candidates.includes(base)) candidates.push(base);
-  if (base === 'uk') candidates.push('uk');
-  if (base === 'uk') candidates.push('uk');
+  if (base === 'ua' || base === 'uk') candidates.push('uk');
   if (!candidates.includes('en')) candidates.push('en');
   return Array.from(new Set(candidates));
 }

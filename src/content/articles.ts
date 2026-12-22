@@ -308,7 +308,7 @@ export function getArticleBySlug(slug: string): ArticleEntry | undefined {
  */
 export function getArticleContentLocale(article: ArticleEntry, locale: string): ContentLanguage | null {
   const normalized = String(locale || 'en').toLowerCase().split(/[-_]/)[0];
-  const candidate = normalized === 'uk' ? 'uk' : normalized;
+  const candidate = normalized === 'ua' || normalized === 'uk' ? 'uk' : normalized;
   return article.content[candidate as ContentLanguage] ? (candidate as ContentLanguage) : null;
 }
 
@@ -318,7 +318,9 @@ export function getArticleLocales(article: ArticleEntry): ContentLanguage[] {
 }
 
 export function getLocalizedArticle(article: ArticleEntry, locale: string): LocalizedArticleContent {
-  const language = (SUPPORTED_CONTENT_LANGUAGES.includes(locale as ContentLanguage) ? locale : 'en') as ContentLanguage;
+  const lowered = String(locale || 'en').toLowerCase().split(/[-_]/)[0];
+  const mapped = lowered === 'ua' ? 'uk' : lowered;
+  const language = (SUPPORTED_CONTENT_LANGUAGES.includes(mapped as ContentLanguage) ? mapped : 'en') as ContentLanguage;
   return article.content[language] || article.content.en || {
     title: article.slug,
     excerpt: article.slug,

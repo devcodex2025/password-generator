@@ -96,7 +96,8 @@ const GUIDE_UI_COPY: Record<string, GuideUiCopy> = {
 };
 
 function normalizeLocale(locale: string): string {
-  const key = (locale || 'en').trim().toLowerCase().split(/[-_]/)[0];
+  const normalized = (locale || 'en').trim().toLowerCase().split(/[-_]/)[0];
+  const key = normalized === 'ua' ? 'uk' : normalized;
   return key in GUIDE_UI_COPY ? key : 'en';
 }
 
