@@ -86,6 +86,16 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <AboutUs language={locale} />
       <WhyChooseUs language={locale} />
       <HowToUse language={locale} />
+
+      <section className="max-w-3xl mx-auto px-4 pt-10 pb-2">
+        <h2 className="text-xl font-semibold text-[#071016] dark:text-[#e0e0e0]">Agent skills</h2>
+        <p className="mt-3 text-[#374151] dark:text-[#c7c7c7] leading-7">
+          This site ships versioned agent skills for AI coding agents:
+          <code>skills/generate-password</code> (local CSPRNG-backed generation with a redacted default output) and
+          <code>skills/use-password-generator-site</code> (operate the public generator safely and understand its privacy boundaries).
+          See <a className="underline" href="/llms.txt">llms.txt</a> for the public agent-skills index.
+        </p>
+      </section>
     </LocalizedPageShell>
   );
 }
