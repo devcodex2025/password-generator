@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ARTICLE_CATALOG, getArticleContentLocale, getLocalizedArticle } from './articles';
-import { contentRepository } from '@/lib/content-repository';
+import { contentRepository, localeCandidates } from '@/lib/content-repository';
 
 describe('Ukrainian locale (ua → uk)', () => {
   const article = ARTICLE_CATALOG[0];
@@ -35,5 +35,13 @@ describe('Ukrainian locale (ua → uk)', () => {
   it('repository still returns null for an untranslated locale', async () => {
     const guide = await contentRepository.getGuide(article.slug, 'xx');
     expect(guide).toBeNull();
+  });
+
+  it('localeCandidates keeps both ua and uk aliases in each direction', () => {
+    expect(localeCandidates('ua')).toEqual(['ua', 'uk', 'en']);
+    expect(localeCandidates('uk')).toEqual(['uk', 'ua', 'en']);
+    expect(localeCandidates('uk-UA')).toEqual(['uk-ua', 'uk', 'ua', 'en']);
+    expect(localeCandidates('ua-UA')).toEqual(['ua-ua', 'ua', 'uk', 'en']);
+    expect(localeCandidates('en')).toEqual(['en']);
   });
 });
