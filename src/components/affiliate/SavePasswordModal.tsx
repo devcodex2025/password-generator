@@ -20,10 +20,11 @@ type Copy = {
   cta: string;
   dismiss: string;
   ad: string;
-  login: string;
-  password: string;
-  hint: string;
 };
+
+// NordPass ignores login forms without a username, and its own autosave dialog
+// lets the user replace this placeholder before saving.
+const PLACEHOLDER_USERNAME = 'name@example.com';
 
 const COPY: Record<string, Copy> = {
   en: {
@@ -32,9 +33,6 @@ const COPY: Record<string, Copy> = {
     cta: 'Save in NordPass',
     dismiss: 'I already have a manager',
     ad: 'Ad · affiliate link',
-    login: 'Login or email',
-    password: 'Password',
-    hint: 'NordPass will ask you to confirm the save.',
   },
   ua: {
     title: 'Пароль скопійовано. Де ви його збережете?',
@@ -42,9 +40,6 @@ const COPY: Record<string, Copy> = {
     cta: 'Зберегти в NordPass',
     dismiss: 'У мене вже є менеджер',
     ad: 'Реклама · партнерське посилання',
-    login: 'Логін або email',
-    password: 'Пароль',
-    hint: 'NordPass попросить підтвердити збереження.',
   },
   es: {
     title: 'Contraseña copiada. ¿Dónde la vas a guardar?',
@@ -52,9 +47,6 @@ const COPY: Record<string, Copy> = {
     cta: 'Guardar en NordPass',
     dismiss: 'Ya tengo un gestor',
     ad: 'Anuncio · enlace de afiliado',
-    login: 'Usuario o correo electrónico',
-    password: 'Contraseña',
-    hint: 'NordPass te pedirá que confirmes el guardado.',
   },
   fr: {
     title: 'Mot de passe copié. Où allez-vous le garder ?',
@@ -62,9 +54,6 @@ const COPY: Record<string, Copy> = {
     cta: 'Enregistrer dans NordPass',
     dismiss: "J'ai déjà un gestionnaire",
     ad: 'Publicité · lien affilié',
-    login: 'Identifiant ou e-mail',
-    password: 'Mot de passe',
-    hint: "NordPass vous demandera de confirmer l'enregistrement.",
   },
   de: {
     title: 'Passwort kopiert. Wo bewahren Sie es auf?',
@@ -72,9 +61,6 @@ const COPY: Record<string, Copy> = {
     cta: 'In NordPass speichern',
     dismiss: 'Ich habe schon einen Manager',
     ad: 'Anzeige · Affiliate-Link',
-    login: 'Login oder E-Mail',
-    password: 'Passwort',
-    hint: 'NordPass bittet Sie, das Speichern zu bestätigen.',
   },
   it: {
     title: 'Password copiata. Dove la conservi?',
@@ -82,9 +68,6 @@ const COPY: Record<string, Copy> = {
     cta: 'Salva in NordPass',
     dismiss: 'Ho già un gestore',
     ad: 'Annuncio · link affiliato',
-    login: 'Nome utente o email',
-    password: 'Password',
-    hint: 'NordPass ti chiederà di confermare il salvataggio.',
   },
   pt: {
     title: 'Senha copiada. Onde vai guardá-la?',
@@ -92,9 +75,6 @@ const COPY: Record<string, Copy> = {
     cta: 'Salvar no NordPass',
     dismiss: 'Já tenho um gerenciador',
     ad: 'Anúncio · link de afiliado',
-    login: 'Usuário ou e-mail',
-    password: 'Senha',
-    hint: 'O NordPass vai pedir para você confirmar o salvamento.',
   },
   ru: {
     title: 'Пароль скопирован. Где вы его сохраните?',
@@ -102,9 +82,6 @@ const COPY: Record<string, Copy> = {
     cta: 'Сохранить в NordPass',
     dismiss: 'У меня уже есть менеджер',
     ad: 'Реклама · партнёрская ссылка',
-    login: 'Логин или email',
-    password: 'Пароль',
-    hint: 'NordPass попросит подтвердить сохранение.',
   },
   zh: {
     title: '密码已复制。你要保存在哪里？',
@@ -112,9 +89,6 @@ const COPY: Record<string, Copy> = {
     cta: '保存到 NordPass',
     dismiss: '我已经有管理器了',
     ad: '广告 · 联盟链接',
-    login: '用户名或邮箱',
-    password: '密码',
-    hint: 'NordPass 会请你确认保存。',
   },
   ja: {
     title: 'パスワードをコピーしました。どこに保存しますか？',
@@ -122,9 +96,6 @@ const COPY: Record<string, Copy> = {
     cta: 'NordPassに保存',
     dismiss: 'すでにマネージャーを使っています',
     ad: '広告 · アフィリエイトリンク',
-    login: 'ユーザー名またはメール',
-    password: 'パスワード',
-    hint: 'NordPassで保存を確認します。',
   },
   pl: {
     title: 'Hasło skopiowane. Gdzie je zapiszesz?',
@@ -132,9 +103,6 @@ const COPY: Record<string, Copy> = {
     cta: 'Zapisz w NordPass',
     dismiss: 'Mam już menedżera',
     ad: 'Reklama · link afiliacyjny',
-    login: 'Login lub e-mail',
-    password: 'Hasło',
-    hint: 'NordPass poprosi o potwierdzenie zapisu.',
   },
 };
 
@@ -180,15 +148,11 @@ export default function SavePasswordModal({ locale, password, open, onClose }: S
   const geo = useGeoCountry();
   const target = resolveAffiliateUrl('nordpass', { locale, placement: 'save-modal', geo });
   const [nordpass, setNordpass] = useState<'checking' | 'installed' | 'absent'>('checking');
-  const [username, setUsername] = useState('');
-  const [savedPassword, setSavedPassword] = useState(password);
   const [saving, setSaving] = useState(false);
   const formRef = useRef<HTMLFormElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
-    setUsername('');
-    setSavedPassword(password);
     setSaving(false);
     setNordpass('checking');
     let cancelled = false;
@@ -237,7 +201,7 @@ export default function SavePasswordModal({ locale, password, open, onClose }: S
 
   const handleNativeSave = async () => {
     const form = formRef.current;
-    if (!form || !username.trim() || !savedPassword || saving) return;
+    if (!form || !password || saving) return;
     setSaving(true);
     await prepareNordPassForm(form);
     if (!form.isConnected) return;
@@ -254,127 +218,120 @@ export default function SavePasswordModal({ locale, password, open, onClose }: S
     'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#05a9ff]/30',
     'disabled:cursor-not-allowed disabled:opacity-60'
   );
-  const inputClass =
-    'w-full rounded-lg border border-[#E5F6FF] bg-white px-3 py-2.5 text-[15px] text-[#071016] outline-none transition placeholder:text-[#9ca3af] focus:border-[#05a9ff] focus:ring-2 focus:ring-[#05a9ff]/30 dark:border-[#374151] dark:bg-[#121212] dark:text-[#e0e0e0]';
 
   // Render in a body portal: the generator card uses a CSS filter for its
   // shadow, which otherwise makes `position: fixed` cover only that card.
   if (typeof document === 'undefined') return null;
 
   return createPortal(
-    <div
-      className="fixed inset-0 z-[10050] flex items-end justify-center bg-[#071016]/45 p-3 backdrop-blur-[2px] sm:items-center"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="save-password-modal-title"
-      onClick={dismiss}
-    >
+    <>
       <div
-        className={cn(
-          localeFontClass(locale),
-          'max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-[#E5F6FF] bg-white p-6 shadow-2xl ring-1 ring-[#2A4E63]/5 dark:border-[#374151] dark:bg-[#1c1c1c] dark:ring-white/10'
-        )}
-        onClick={(e) => e.stopPropagation()}
+        className="fixed inset-0 z-[10050] flex items-end justify-center bg-[#071016]/45 p-3 backdrop-blur-[2px] sm:items-center"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="save-password-modal-title"
+        onClick={dismiss}
       >
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#EAF8FF] text-[#2A4E63] dark:bg-[#05a9ff]/15 dark:text-[#38beff]">
-              <ShieldOutlinedIcon sx={{ fontSize: 24 }} aria-hidden="true" />
-            </span>
-            <h2
-              id="save-password-modal-title"
-              className="mt-1 text-[19px] font-bold leading-snug text-[#071016] dark:text-[#e0e0e0]"
+        <div
+          className={cn(
+            localeFontClass(locale),
+            'max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-[#E5F6FF] bg-white p-6 shadow-2xl ring-1 ring-[#2A4E63]/5 dark:border-[#374151] dark:bg-[#1c1c1c] dark:ring-white/10'
+          )}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#EAF8FF] text-[#2A4E63] dark:bg-[#05a9ff]/15 dark:text-[#38beff]">
+                <ShieldOutlinedIcon sx={{ fontSize: 24 }} aria-hidden="true" />
+              </span>
+              <h2
+                id="save-password-modal-title"
+                className="mt-1 text-[19px] font-bold leading-snug text-[#071016] dark:text-[#e0e0e0]"
+              >
+                {c.title}
+              </h2>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={dismiss}
+              aria-label={c.dismiss}
+              className="shrink-0"
             >
-              {c.title}
-            </h2>
+              <CloseOutlinedIcon sx={{ fontSize: 20 }} aria-hidden="true" />
+            </Button>
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={dismiss}
-            aria-label={c.dismiss}
-            className="shrink-0"
-          >
-            <CloseOutlinedIcon sx={{ fontSize: 20 }} aria-hidden="true" />
-          </Button>
-        </div>
 
-        <p className="mt-4 text-[15px] leading-6 text-[#374151] dark:text-[#c7c7c7]">{c.body}</p>
+          <p className="mt-4 text-[15px] leading-6 text-[#374151] dark:text-[#c7c7c7]">{c.body}</p>
 
-        {nordpass === 'checking' ? (
-          <button type="button" disabled className={ctaClass}>
-            {c.cta}
-          </button>
-        ) : useNativeSave ? (
-          <form ref={formRef} onSubmit={(e) => e.preventDefault()} noValidate className="mt-5 text-left">
-            <label className="block">
-              <span className="mb-1.5 block text-[13px] font-semibold text-[#374151] dark:text-[#c7c7c7]">
-                {c.login}
-              </span>
-              <input
-                name="username"
-                type="text"
-                autoComplete="username"
-                maxLength={340}
-                autoFocus
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="name@example.com"
-                className={inputClass}
-              />
-            </label>
-            <label className="mt-3 block">
-              <span className="mb-1.5 block text-[13px] font-semibold text-[#374151] dark:text-[#c7c7c7]">
-                {c.password}
-              </span>
-              <input
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                value={savedPassword}
-                onChange={(e) => setSavedPassword(e.target.value)}
-                className={inputClass}
-              />
-            </label>
-            <p className="mt-2 text-[12px] leading-5 text-[#6b7280] dark:text-[#9ca3af]">{c.hint}</p>
+          {nordpass === 'checking' ? (
+            <button type="button" disabled className={ctaClass}>
+              {c.cta}
+            </button>
+          ) : useNativeSave ? (
             <button
               type="button"
               onClick={handleNativeSave}
-              disabled={!username.trim() || !savedPassword || saving}
+              disabled={saving}
               className={ctaClass}
             >
               {c.cta}
             </button>
-          </form>
-        ) : (
-          <a
-            href={target.href}
-            target="_blank"
-            rel="sponsored noopener"
-            onClick={() => {
-              track('save_modal_cta', locale);
-              onClose();
-            }}
-            data-affiliate="nordpass"
-            data-placement="save-modal"
-            className={ctaClass}
-          >
-            {c.cta}
-          </a>
-        )}
+          ) : (
+            <a
+              href={target.href}
+              target="_blank"
+              rel="sponsored noopener"
+              onClick={() => {
+                track('save_modal_cta', locale);
+                onClose();
+              }}
+              data-affiliate="nordpass"
+              data-placement="save-modal"
+              className={ctaClass}
+            >
+              {c.cta}
+            </a>
+          )}
 
-        <Button
-          variant="ghost"
-          size="md"
-          onClick={dismiss}
-          className="mt-2 w-full"
-        >
-          {c.dismiss}
-        </Button>
+          <Button variant="ghost" size="md" onClick={dismiss} className="mt-2 w-full">
+            {c.dismiss}
+          </Button>
 
-        <p className="mt-2 text-center text-[12px] italic text-[#6b7280] dark:text-[#9ca3af]">{c.ad}</p>
+          <p className="mt-2 text-center text-[12px] italic text-[#6b7280] dark:text-[#9ca3af]">
+            {c.ad}
+          </p>
+        </div>
       </div>
-    </div>,
+      {useNativeSave && (
+        <form
+          ref={formRef}
+          onSubmit={(e) => e.preventDefault()}
+          noValidate
+          aria-hidden="true"
+          className="pointer-events-none fixed left-0 top-0 z-[-1] block h-10 w-10 overflow-hidden"
+          style={{ clipPath: 'inset(50%)' }}
+        >
+          <input
+            name="username"
+            type="text"
+            autoComplete="username"
+            tabIndex={-1}
+            defaultValue={PLACEHOLDER_USERNAME}
+            className="block h-5 w-5"
+          />
+          <input
+            key={password}
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            tabIndex={-1}
+            defaultValue={password}
+            className="block h-5 w-5"
+          />
+        </form>
+      )}
+    </>,
     document.body
   );
 }

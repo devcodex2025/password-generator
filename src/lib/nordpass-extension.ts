@@ -50,7 +50,7 @@ export function detectNordPassExtension(): Promise<boolean> {
 
 /**
  * NordPass classifies a login form asynchronously once one of its fields gets
- * focus, then inserts its `nordpass-icon` into the form. Focus the password
+ * focus, then inserts its `nordpass-icon` into the form. Focus the username
  * input to start classification and wait for that icon (or a short timeout)
  * so the synthetic submit is not dispatched before the autosave listener is
  * attached. The timeout also covers users who hide autofill icons.
@@ -61,7 +61,11 @@ export async function prepareNordPassForm(
 ): Promise<void> {
   if (form.querySelector(ICON_SELECTOR)) return;
 
-  form.querySelector<HTMLInputElement>('input[type="password"]')?.focus();
+  const field =
+    form.querySelector<HTMLInputElement>(
+      'input[autocomplete="username"], input[name="username"], input[type="text"]'
+    ) ?? form.querySelector<HTMLInputElement>('input[type="password"]');
+  field?.focus();
 
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {

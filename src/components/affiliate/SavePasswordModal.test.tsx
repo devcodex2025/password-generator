@@ -23,6 +23,12 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+function hiddenSaveForm(): HTMLFormElement {
+  const form = document.querySelector('form');
+  expect(form).not.toBeNull();
+  return form as HTMLFormElement;
+}
+
 describe('SavePasswordModal', () => {
   it('keeps the CTA disabled while checking and falls back to the affiliate link', async () => {
     let resolveProbe: (installed: boolean) => void = () => {};
@@ -46,13 +52,14 @@ describe('SavePasswordModal', () => {
     const link = await screen.findByRole('link', { name: 'Save in NordPass' });
     expect(link.getAttribute('href')).toContain('go.nordvpn.net/aff_c');
     expect(link.getAttribute('rel')).toBe('sponsored noopener');
-    expect(screen.queryByRole('textbox', { name: 'Login or email' })).toBeNull();
+    expect(screen.queryByText('Login or email')).toBeNull();
+    expect(document.querySelector('form')).toBeNull();
 
     fireEvent.click(link);
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('hands the password to NordPass through a classified login form when installed', async () => {
+  it('submits a hidden classified login form when NordPass is installed', async () => {
     mocks.detectNordPassExtension.mockResolvedValue(true);
     const onClose = vi.fn();
     const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
@@ -61,21 +68,23 @@ describe('SavePasswordModal', () => {
       <SavePasswordModal locale="en" password="G-Example-Password" open onClose={onClose} />
     );
 
-    const username = await screen.findByRole('textbox', { name: 'Login or email' });
-    const password = screen.getByLabelText('Password');
-    expect((password as HTMLInputElement).value).toBe('G-Example-Password');
-
-    const cta = screen.getByRole('button', { name: 'Save in NordPass' }) as HTMLButtonElement;
-    expect(cta.disabled).toBe(true);
+    const cta = (await screen.findByRole('button', {
+      name: 'Save in NordPass',
+    })) as HTMLButtonElement;
+    expect(cta.disabled).toBe(false);
+    expect(screen.queryByText('Login or email')).toBeNull();
+    expect(screen.queryByLabelText('Password')).toBeNull();
     expect(screen.queryByRole('link', { name: 'Save in NordPass' })).toBeNull();
 
-    fireEvent.change(username, { target: { value: 'alice@example.com' } });
-    expect(cta.disabled).toBe(false);
+    const form = hiddenSaveForm();
+    expect(form.getAttribute('aria-hidden')).toBe('true');
+    const username = form.querySelector('input[name="username"]') as HTMLInputElement;
+    const password = form.querySelector('input[name="password"]') as HTMLInputElement;
+    expect(username.value).toBe('name@example.com');
+    expect(password.value).toBe('G-Example-Password');
 
-    const form = username.closest('form');
-    expect(form).not.toBeNull();
     const submitSpy = vi.fn((event: Event) => event.preventDefault());
-    form?.addEventListener('submit', submitSpy);
+    form.addEventListener('submit', submitSpy);
 
     fireEvent.click(cta);
 
@@ -98,12 +107,10 @@ describe('SavePasswordModal', () => {
       <SavePasswordModal locale="en" password="G-Example-Password" open onClose={vi.fn()} />
     );
 
-    const username = await screen.findByRole('textbox', { name: 'Login or email' });
-    fireEvent.change(username, { target: { value: 'alice@example.com' } });
-
-    const form = username.closest('form');
+    await screen.findByRole('button', { name: 'Save in NordPass' });
+    const form = hiddenSaveForm();
     const submitSpy = vi.fn((event: Event) => event.preventDefault());
-    form?.addEventListener('submit', submitSpy);
+    form.addEventListener('submit', submitSpy);
 
     fireEvent.click(screen.getByRole('button', { name: 'Save in NordPass' }));
     await waitFor(() => expect(mocks.prepareNordPassForm).toHaveBeenCalled());

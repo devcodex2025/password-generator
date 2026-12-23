@@ -71,20 +71,20 @@ describe('prepareNordPassForm', () => {
     password.type = 'password';
     form.append(username, password);
     document.body.append(form);
-    return { form, password };
+    return { form, username, password };
   }
 
   afterEach(() => {
     document.body.innerHTML = '';
   });
 
-  it('focuses the password field and resolves as soon as the extension adds its icon', async () => {
+  it('focuses the username field and resolves as soon as the extension adds its icon', async () => {
     vi.useFakeTimers();
     const { prepareNordPassForm } = await import('./nordpass-extension');
-    const { form, password } = makeForm();
+    const { form, username } = makeForm();
 
     const ready = prepareNordPassForm(form, 1200);
-    expect(document.activeElement).toBe(password);
+    expect(document.activeElement).toBe(username);
 
     form.append(document.createElement('nordpass-icon'));
     await vi.advanceTimersByTimeAsync(100);
@@ -111,10 +111,10 @@ describe('prepareNordPassForm', () => {
 
   it('returns immediately when the form was already classified', async () => {
     const { prepareNordPassForm } = await import('./nordpass-extension');
-    const { form, password } = makeForm();
+    const { form, username } = makeForm();
     form.append(document.createElement('nordpass-icon'));
 
     await prepareNordPassForm(form, 1200);
-    expect(document.activeElement).not.toBe(password);
+    expect(document.activeElement).not.toBe(username);
   });
 });
