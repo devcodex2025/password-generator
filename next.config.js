@@ -14,7 +14,7 @@ const contentSecurityPolicy = [
   "form-action 'self'",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.google.com https://*.gstatic.com https://*.adtrafficquality.google https://*.vercel-scripts.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https:",
+  "img-src 'self' data: blob: https: chrome-extension:",
   "font-src 'self' data:",
   "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.google.com https://*.gstatic.com https://*.adtrafficquality.google https://api.pwnedpasswords.com https://*.vercel-insights.com https://*.vercel-scripts.com",
   "frame-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://*.google.com https://*.adtrafficquality.google",

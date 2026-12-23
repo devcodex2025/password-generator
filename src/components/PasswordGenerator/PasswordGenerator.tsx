@@ -416,6 +416,7 @@ export default function PasswordGenerator({ language }: PasswordGeneratorProps) 
         ))}
         <SavePasswordModal
           locale={language}
+          password={passwords[0] ?? ''}
           open={saveModalOpen}
           onClose={() => setSaveModalOpen(false)}
         />

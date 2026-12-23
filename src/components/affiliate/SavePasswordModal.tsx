@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import CloseOutlinedIcon from '@mui/icons-material/CloseOutlined';
 import ShieldOutlinedIcon from '@mui/icons-material/ShieldOutlined';
@@ -9,11 +9,21 @@ import Button from '@/components/ui/Button';
 import { localeFontClass } from '@/lib/locale-font';
 import { resolveAffiliateUrl } from '@/content/affiliate/links';
 import { announceModalOpen, subscribeModalOpen } from '@/lib/modal-coordination';
+import { detectNordPassExtension, prepareNordPassForm } from '@/lib/nordpass-extension';
 import { useGeoCountry } from './useGeoCountry';
 
 /* Copy (kept local to avoid touching the shared lang.json). */
 
-type Copy = { title: string; body: string; cta: string; dismiss: string; ad: string };
+type Copy = {
+  title: string;
+  body: string;
+  cta: string;
+  dismiss: string;
+  ad: string;
+  login: string;
+  password: string;
+  hint: string;
+};
 
 const COPY: Record<string, Copy> = {
   en: {
@@ -22,6 +32,9 @@ const COPY: Record<string, Copy> = {
     cta: 'Save in NordPass',
     dismiss: 'I already have a manager',
     ad: 'Ad · affiliate link',
+    login: 'Login or email',
+    password: 'Password',
+    hint: 'NordPass will ask you to confirm the save.',
   },
   ua: {
     title: 'Пароль скопійовано. Де ви його збережете?',
@@ -29,6 +42,9 @@ const COPY: Record<string, Copy> = {
     cta: 'Зберегти в NordPass',
     dismiss: 'У мене вже є менеджер',
     ad: 'Реклама · партнерське посилання',
+    login: 'Логін або email',
+    password: 'Пароль',
+    hint: 'NordPass попросить підтвердити збереження.',
   },
   es: {
     title: 'Contraseña copiada. ¿Dónde la vas a guardar?',
@@ -36,6 +52,9 @@ const COPY: Record<string, Copy> = {
     cta: 'Guardar en NordPass',
     dismiss: 'Ya tengo un gestor',
     ad: 'Anuncio · enlace de afiliado',
+    login: 'Usuario o correo electrónico',
+    password: 'Contraseña',
+    hint: 'NordPass te pedirá que confirmes el guardado.',
   },
   fr: {
     title: 'Mot de passe copié. Où allez-vous le garder ?',
@@ -43,6 +62,9 @@ const COPY: Record<string, Copy> = {
     cta: 'Enregistrer dans NordPass',
     dismiss: "J'ai déjà un gestionnaire",
     ad: 'Publicité · lien affilié',
+    login: 'Identifiant ou e-mail',
+    password: 'Mot de passe',
+    hint: "NordPass vous demandera de confirmer l'enregistrement.",
   },
   de: {
     title: 'Passwort kopiert. Wo bewahren Sie es auf?',
@@ -50,6 +72,9 @@ const COPY: Record<string, Copy> = {
     cta: 'In NordPass speichern',
     dismiss: 'Ich habe schon einen Manager',
     ad: 'Anzeige · Affiliate-Link',
+    login: 'Login oder E-Mail',
+    password: 'Passwort',
+    hint: 'NordPass bittet Sie, das Speichern zu bestätigen.',
   },
   it: {
     title: 'Password copiata. Dove la conservi?',
@@ -57,6 +82,9 @@ const COPY: Record<string, Copy> = {
     cta: 'Salva in NordPass',
     dismiss: 'Ho già un gestore',
     ad: 'Annuncio · link affiliato',
+    login: 'Nome utente o email',
+    password: 'Password',
+    hint: 'NordPass ti chiederà di confermare il salvataggio.',
   },
   pt: {
     title: 'Senha copiada. Onde vai guardá-la?',
@@ -64,6 +92,9 @@ const COPY: Record<string, Copy> = {
     cta: 'Salvar no NordPass',
     dismiss: 'Já tenho um gerenciador',
     ad: 'Anúncio · link de afiliado',
+    login: 'Usuário ou e-mail',
+    password: 'Senha',
+    hint: 'O NordPass vai pedir para você confirmar o salvamento.',
   },
   ru: {
     title: 'Пароль скопирован. Где вы его сохраните?',
@@ -71,6 +102,9 @@ const COPY: Record<string, Copy> = {
     cta: 'Сохранить в NordPass',
     dismiss: 'У меня уже есть менеджер',
     ad: 'Реклама · партнёрская ссылка',
+    login: 'Логин или email',
+    password: 'Пароль',
+    hint: 'NordPass попросит подтвердить сохранение.',
   },
   zh: {
     title: '密码已复制。你要保存在哪里？',
@@ -78,6 +112,9 @@ const COPY: Record<string, Copy> = {
     cta: '保存到 NordPass',
     dismiss: '我已经有管理器了',
     ad: '广告 · 联盟链接',
+    login: '用户名或邮箱',
+    password: '密码',
+    hint: 'NordPass 会请你确认保存。',
   },
   ja: {
     title: 'パスワードをコピーしました。どこに保存しますか？',
@@ -85,6 +122,9 @@ const COPY: Record<string, Copy> = {
     cta: 'NordPassに保存',
     dismiss: 'すでにマネージャーを使っています',
     ad: '広告 · アフィリエイトリンク',
+    login: 'ユーザー名またはメール',
+    password: 'パスワード',
+    hint: 'NordPassで保存を確認します。',
   },
   pl: {
     title: 'Hasło skopiowane. Gdzie je zapiszesz?',
@@ -92,6 +132,9 @@ const COPY: Record<string, Copy> = {
     cta: 'Zapisz w NordPass',
     dismiss: 'Mam już menedżera',
     ad: 'Reklama · link afiliacyjny',
+    login: 'Login lub e-mail',
+    password: 'Hasło',
+    hint: 'NordPass poprosi o potwierdzenie zapisu.',
   },
 };
 
@@ -127,14 +170,35 @@ function track(event: string, locale: string) {
 
 interface SavePasswordModalProps {
   locale: string;
+  password: string;
   open: boolean;
   onClose: () => void;
 }
 
-export default function SavePasswordModal({ locale, open, onClose }: SavePasswordModalProps) {
+export default function SavePasswordModal({ locale, password, open, onClose }: SavePasswordModalProps) {
   const c = copyFor(locale);
   const geo = useGeoCountry();
   const target = resolveAffiliateUrl('nordpass', { locale, placement: 'save-modal', geo });
+  const [nordpass, setNordpass] = useState<'checking' | 'installed' | 'absent'>('checking');
+  const [username, setUsername] = useState('');
+  const [savedPassword, setSavedPassword] = useState(password);
+  const [saving, setSaving] = useState(false);
+  const formRef = useRef<HTMLFormElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    setUsername('');
+    setSavedPassword(password);
+    setSaving(false);
+    setNordpass('checking');
+    let cancelled = false;
+    detectNordPassExtension().then((installed) => {
+      if (!cancelled) setNordpass(installed ? 'installed' : 'absent');
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, password]);
 
   useEffect(() => {
     if (!open) return;
@@ -168,6 +232,30 @@ export default function SavePasswordModal({ locale, open, onClose }: SavePasswor
     track('save_modal_dismiss', locale);
     onClose();
   };
+
+  const useNativeSave = nordpass === 'installed' && Boolean(password);
+
+  const handleNativeSave = async () => {
+    const form = formRef.current;
+    if (!form || !username.trim() || !savedPassword || saving) return;
+    setSaving(true);
+    await prepareNordPassForm(form);
+    if (!form.isConnected) return;
+    track('save_modal_cta', locale);
+    // Synthetic submit reaches the extension's autosave listener without
+    // letting the browser submit the password anywhere.
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    window.setTimeout(onClose, 300);
+  };
+
+  const ctaClass = cn(
+    'mt-5 flex w-full cursor-pointer items-center justify-center rounded-full bg-[#05a9ff] px-6 py-3.5',
+    'text-[16px] font-semibold !text-[#0a1e2a] shadow-md transition hover:bg-[#38beff]',
+    'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#05a9ff]/30',
+    'disabled:cursor-not-allowed disabled:opacity-60'
+  );
+  const inputClass =
+    'w-full rounded-lg border border-[#E5F6FF] bg-white px-3 py-2.5 text-[15px] text-[#071016] outline-none transition placeholder:text-[#9ca3af] focus:border-[#05a9ff] focus:ring-2 focus:ring-[#05a9ff]/30 dark:border-[#374151] dark:bg-[#121212] dark:text-[#e0e0e0]';
 
   // Render in a body portal: the generator card uses a CSS filter for its
   // shadow, which otherwise makes `position: fixed` cover only that card.
@@ -213,24 +301,67 @@ export default function SavePasswordModal({ locale, open, onClose }: SavePasswor
 
         <p className="mt-4 text-[15px] leading-6 text-[#374151] dark:text-[#c7c7c7]">{c.body}</p>
 
-        <a
-          href={target.href}
-          target="_blank"
-          rel="sponsored noopener"
-          onClick={() => {
-            track('save_modal_cta', locale);
-            onClose();
-          }}
-          data-affiliate="nordpass"
-          data-placement="save-modal"
-          className={cn(
-            'mt-5 flex w-full items-center justify-center rounded-full bg-[#05a9ff] px-6 py-3.5',
-            'text-[16px] font-semibold !text-[#0a1e2a] shadow-md transition hover:bg-[#38beff]',
-            'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#05a9ff]/30'
-          )}
-        >
-          {c.cta}
-        </a>
+        {nordpass === 'checking' ? (
+          <button type="button" disabled className={ctaClass}>
+            {c.cta}
+          </button>
+        ) : useNativeSave ? (
+          <form ref={formRef} onSubmit={(e) => e.preventDefault()} noValidate className="mt-5 text-left">
+            <label className="block">
+              <span className="mb-1.5 block text-[13px] font-semibold text-[#374151] dark:text-[#c7c7c7]">
+                {c.login}
+              </span>
+              <input
+                name="username"
+                type="text"
+                autoComplete="username"
+                maxLength={340}
+                autoFocus
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="name@example.com"
+                className={inputClass}
+              />
+            </label>
+            <label className="mt-3 block">
+              <span className="mb-1.5 block text-[13px] font-semibold text-[#374151] dark:text-[#c7c7c7]">
+                {c.password}
+              </span>
+              <input
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                value={savedPassword}
+                onChange={(e) => setSavedPassword(e.target.value)}
+                className={inputClass}
+              />
+            </label>
+            <p className="mt-2 text-[12px] leading-5 text-[#6b7280] dark:text-[#9ca3af]">{c.hint}</p>
+            <button
+              type="button"
+              onClick={handleNativeSave}
+              disabled={!username.trim() || !savedPassword || saving}
+              className={ctaClass}
+            >
+              {c.cta}
+            </button>
+          </form>
+        ) : (
+          <a
+            href={target.href}
+            target="_blank"
+            rel="sponsored noopener"
+            onClick={() => {
+              track('save_modal_cta', locale);
+              onClose();
+            }}
+            data-affiliate="nordpass"
+            data-placement="save-modal"
+            className={ctaClass}
+          >
+            {c.cta}
+          </a>
+        )}
 
         <Button
           variant="ghost"
