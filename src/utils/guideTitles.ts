@@ -23,8 +23,8 @@ const formatSlug = (slug: string) =>
     .join(' ');
 
 export const getGuideTitle = (slug: string, locale?: string) => {
-  const normalizedLocale = (locale || 'en').toLowerCase();
-  const localized = guideTitleMap[slug]?.[normalizedLocale];
+  const normalizedLocale = (locale || 'en').toLowerCase().split(/[-_]/)[0];
+  const localized = guideTitleMap[slug]?.[normalizedLocale === 'ua' ? 'uk' : normalizedLocale];
   const fallback = guideTitleMap[slug]?.en;
   return localized || fallback || formatSlug(slug);
 };

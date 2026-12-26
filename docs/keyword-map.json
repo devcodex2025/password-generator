@@ -136,8 +136,8 @@
         }
       }
     },
-    "ua": {
-      "locale": "ua",
+    "uk": {
+      "locale": "uk",
       "totalUnique": 1039,
       "clusters": {
         "other": {
@@ -268,7 +268,9 @@
             "парольна фраза це"
           ]
         }
-      }
+      },
+      "gl": "uk",
+      "hl": "uk"
     },
     "ru": {
       "locale": "ru",

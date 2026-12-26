@@ -120,7 +120,7 @@ export const en: LocalizedArticleContent = {
   ],
 };
 
-export const ua: LocalizedArticleContent = {
+export const uk: LocalizedArticleContent = {
   title: 'Wi-Fi пароль: як створити та змінити надійний пароль мережі',
   excerpt:
     'Практичний гід: як вибрати надійний пароль Wi-Fi, змінити його на роутері та відокремити гостьові й розумні пристрої в окрему мережу. Пароль Wi-Fi захищає не лише інтернет.',
@@ -724,7 +724,7 @@ export const pt: LocalizedArticleContent = {
   title: 'Senha Wi-Fi: como criar e trocar uma senha segura',
   excerpt:
     'Guia prático para escolher uma senha Wi-Fi forte, trocá-la no roteador e manter visitantes e dispositivos inteligentes em uma rede separada.',
-  seoTitle: 'Senha Wi-Fi: como criar e trocar uma senha segura, dicas de senha wifi',
+  seoTitle: 'Senha Wi-Fi: como criar e trocar uma senha segura',
   seoDescription:
     'Aprenda a criar uma senha Wi-Fi segura, trocá-la no roteador, desativar o WPS e isolar visitantes e dispositivos inteligentes sem parar a casa conectada.',
   keywords: [

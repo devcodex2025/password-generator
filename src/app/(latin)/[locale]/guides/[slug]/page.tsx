@@ -16,6 +16,7 @@ import {
 } from '@/lib/guides-interlinking';
 import LocalizedPageShell from '@/components/LocalizedPageShell';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import GuideGeneratorLinks from '@/components/guides/GuideGeneratorLinks';
 import NordPassAffiliatePromo from '@/components/affiliate/NordPassAffiliatePromo';
 import NordVpnAffiliatePromo from '@/components/affiliate/NordVpnAffiliatePromo';
 import AffiliateBanner from '@/components/affiliate/AffiliateBanner';
@@ -43,7 +44,7 @@ const VPN_GUIDE_VISUAL_BY_SECTION: Partial<Record<number, VpnGuideVisualBlockId>
   4: 'checklist',
   6: 'myths',
 };
-const hreflangMap: Record<string, string> = { ua: 'uk' };
+const hreflangMap: Record<string, string> = { uk: 'uk' };
 
 /**
  * Guides where the NordVPN offer is shown instead of (or before) NordPass.
@@ -325,6 +326,8 @@ export default async function GuideArticlePage({
             <span>{uiCopy.updatedLabel}: {formatGuideDate(locale, guide.updatedAt)}</span>
             <span>{uiCopy.authorLabel}: {guide.author}</span>
           </div>
+
+          <GuideGeneratorLinks locale={locale} slug={slug} />
 
           <div className="mt-8 space-y-8">
             {guide.sections.map((section, index) => (

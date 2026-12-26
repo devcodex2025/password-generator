@@ -27,11 +27,12 @@ export interface ContentRepository {
   getGuide(slug: string, locale: string): Promise<GuideArticleDTO | null>;
 }
 
-function localeCandidates(locale: string): string[] {
+export function localeCandidates(locale: string): string[] {
   const normalized = (locale || 'en').trim().toLowerCase();
   const base = normalized.split(/[-_]/)[0];
   const candidates = [normalized];
   if (base && !candidates.includes(base)) candidates.push(base);
+  // Legacy Mongo/Postgres rows may still be keyed `ua`; keep both aliases.
   if (base === 'ua') candidates.push('uk');
   if (base === 'uk') candidates.push('ua');
   if (!candidates.includes('en')) candidates.push('en');

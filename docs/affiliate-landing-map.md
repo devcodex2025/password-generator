@@ -1,6 +1,6 @@
-# Розкладка лендінгів Nord по мовах (2026-10-31)
+# Розкладка лендінгів Nord по мовах (оновлено 2026-12-21)
 
-Джерело: `Affiliate_Offer` / `Affiliate_OfferUrl` через `scripts/nord-affiliate-sync.mjs` — 14 офферів, 1555 лендінгів.
+Джерело: `Affiliate_Offer` / `Affiliate_OfferUrl` через `scripts/nord-affiliate-sync.mjs` — 14 офферів, 1599 лендінгів.
 
 Ставки: **NordVPN 40%**, **NordPass 30%**, **NordPass Business 25%**, **NordLocker 40%**, NordProtect 40%, Coveron 40%.
 
@@ -43,6 +43,17 @@ Family: en 24599, it 24656, es 24657. Для решти мов — англій�
 ## NordLocker — offer 489, 40%
 
 en → 14794 (`nordlocker.com/special/`). Локалізованих лендінгів немає, інші мови йдуть на ту саму сторінку.
+
+## NordPass Business — offer 754, 25%
+
+Winter Sale 2026 (активний, купон `NPWIN-26`):
+
+| url_id | Назва | Лендінг |
+|---|---|---|
+| 32367 | NP B2B Winter Sale - Main | `https://nordpass.com/business/special/?coupon=NPWIN-26` |
+| 32386 | NordPass Business Winter Sale | та сама сторінка (резервний `fallback`) |
+
+У `links.json` для `nordpassBusiness` основний вихідний лінк — `url_id=32367`, `32386` залишено як `fallback`.
 
 ## Правило «дефолтного» лендінгу
 

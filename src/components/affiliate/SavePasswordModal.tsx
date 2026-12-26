@@ -39,7 +39,7 @@ const COPY: Record<string, Copy> = {
     dismiss: 'I already have a manager',
     ad: 'Ad · affiliate link',
   },
-  ua: {
+  uk: {
     title: 'Пароль скопійовано. Де ви його збережете?',
     body: 'Менеджер паролів збереже його зашифрованим і підставить наступного разу. Текстовий файл чи браузер: ні.',
     cta: 'Зберегти в NordPass',
@@ -112,7 +112,7 @@ const COPY: Record<string, Copy> = {
 };
 
 function copyFor(locale: string): Copy {
-  return COPY[locale] ?? COPY.en;
+  return COPY[locale] ?? (locale === 'ua' ? COPY.uk : null) ?? COPY.en;
 }
 
 /**
@@ -327,9 +327,11 @@ export default function SavePasswordModal({ locale, password, open, onClose }: S
             {c.dismiss}
           </Button>
 
-          <p className="mt-2 text-center text-[12px] italic text-[#6b7280] dark:text-[#9ca3af]">
-            {c.ad}
-          </p>
+          {!useNativeSave && (
+            <p className="mt-2 text-center text-[12px] italic text-[#6b7280] dark:text-[#9ca3af]">
+              {c.ad}
+            </p>
+          )}
         </div>
       </div>
       {useNativeSave && (

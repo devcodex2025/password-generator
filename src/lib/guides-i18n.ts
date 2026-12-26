@@ -1,6 +1,6 @@
 const GUIDE_UI_DICTIONARY = {
   en: { home: 'Home', guides: 'Guides', guidesTitle: 'Security Guides', readGuide: 'Read guide' },
-  ua: { home: 'Головна', guides: 'Гайди', guidesTitle: 'Гайди з безпеки', readGuide: 'Читати гід' },
+  uk: { home: 'Головна', guides: 'Гайди', guidesTitle: 'Гайди з безпеки', readGuide: 'Читати гід' },
   es: { home: 'Inicio', guides: 'Guías', guidesTitle: 'Guías de seguridad', readGuide: 'Leer guía' },
   fr: { home: 'Accueil', guides: 'Guides', guidesTitle: 'Guides de sécurité', readGuide: 'Lire le guide' },
   de: { home: 'Start', guides: 'Leitfäden', guidesTitle: 'Sicherheitsleitfäden', readGuide: 'Leitfaden lesen' },
@@ -16,8 +16,9 @@ const GUIDE_UI_DICTIONARY = {
 type GuideUiLocale = keyof typeof GUIDE_UI_DICTIONARY;
 
 export function getGuidesUiLabels(locale: string) {
-  const key = (locale in GUIDE_UI_DICTIONARY ? locale : 'en') as GuideUiLocale;
-  return GUIDE_UI_DICTIONARY[key];
+  const normalized = (locale || 'en').trim().toLowerCase().split(/[-_]/)[0];
+  const key = (normalized === 'ua' ? 'uk' : normalized) as GuideUiLocale;
+  return GUIDE_UI_DICTIONARY[key in GUIDE_UI_DICTIONARY ? key : 'en'];
 }
 
 const GUIDE_CATEGORY_DICTIONARY = {
@@ -27,7 +28,7 @@ const GUIDE_CATEGORY_DICTIONARY = {
     implementation: 'Implementation',
     'incident-response': 'Incident response',
   },
-  ua: {
+  uk: {
     'security-basics': 'Основи безпеки',
     policy: 'Політики',
     implementation: 'Впровадження',
@@ -103,7 +104,8 @@ function toHumanLabel(value: string): string {
 }
 
 export function getGuideCategoryLabel(locale: string, category: string): string {
-  const key = (locale in GUIDE_CATEGORY_DICTIONARY ? locale : 'en') as keyof typeof GUIDE_CATEGORY_DICTIONARY;
-  const localized = GUIDE_CATEGORY_DICTIONARY[key][category as keyof (typeof GUIDE_CATEGORY_DICTIONARY)[typeof key]];
+  const normalized = (locale || 'en').trim().toLowerCase().split(/[-_]/)[0];
+  const key = (normalized === 'ua' ? 'uk' : normalized) as keyof typeof GUIDE_CATEGORY_DICTIONARY;
+  const localized = GUIDE_CATEGORY_DICTIONARY[key in GUIDE_CATEGORY_DICTIONARY ? key : 'en'][category as keyof (typeof GUIDE_CATEGORY_DICTIONARY)[typeof key]];
   return localized || toHumanLabel(category);
 }

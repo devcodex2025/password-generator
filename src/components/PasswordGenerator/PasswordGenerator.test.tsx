@@ -210,8 +210,12 @@ describe('PasswordGenerator', () => {
 
     it('copies, regenerates and downloads the whole list from the toolbar', async () => {
       const writeText = stubClipboard();
-      // jsdom has no createObjectURL; stub just that, URL itself must stay a constructor
-      Object.defineProperty(URL, 'createObjectURL', { value: vi.fn(() => 'blob:passwords'), configurable: true });
+      // Preserve the URL constructor and isolate the browser-only blob methods.
+      const revoke = vi.fn();
+      vi.stubGlobal('URL', class extends URL {
+        static createObjectURL = vi.fn(() => 'blob:passwords');
+        static revokeObjectURL = revoke;
+      });
       const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
       await renderGenerator();
       openBulk();
@@ -233,6 +237,9 @@ describe('PasswordGenerator', () => {
 
       fireEvent.click(toolbarBtn('Download'));
       expect(click).toHaveBeenCalledOnce();
+      expect(revoke).not.toHaveBeenCalled();
+      await waitFor(() => expect(revoke).toHaveBeenCalledWith('blob:passwords'));
+      expect(revoke).toHaveBeenCalledOnce();
       expect(lastEvent('passwords_downloaded')).toMatchObject({ count: 10, surface: 'bulk' });
       click.mockRestore();
     });
@@ -335,6 +342,32 @@ describe('PasswordGenerator', () => {
         expect(opener.closest('[inert]')).toBeNull();
         expect(document.activeElement).toBe(opener);
       }
+    });
+  });
+
+  describe('deep links', () => {
+    afterEach(() => {
+      window.history.replaceState({}, '', '/');
+    });
+
+    it('opens Words mode with the requested word count', async () => {
+      window.history.replaceState({}, '', '/en?mode=words&length=5');
+      await renderGenerator();
+      await waitFor(() => expect(firstPassword().split('-')).toHaveLength(5));
+      expect(screen.getByRole('button', { name: 'Words' }).getAttribute('aria-pressed')).toBe('true');
+    });
+
+    it('opens PIN mode with the requested digit count', async () => {
+      window.history.replaceState({}, '', '/en?mode=pin&length=8');
+      await renderGenerator();
+      await waitFor(() => expect(firstPassword()).toMatch(/^\d{8}$/));
+      expect(screen.getByRole('button', { name: 'PIN' }).getAttribute('aria-pressed')).toBe('true');
+    });
+
+    it('applies the requested character length preset', async () => {
+      window.history.replaceState({}, '', '/en?mode=chars&length=16');
+      await renderGenerator();
+      await waitFor(() => expect(firstPassword()).toHaveLength(16));
     });
   });
 

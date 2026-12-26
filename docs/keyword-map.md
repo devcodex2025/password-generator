@@ -51,18 +51,18 @@ verify on-page), `partial` (page exists, needs sections), `gap-section` (content
 
 </details>
 
-## ua — 1039 unique queries
+## uk — 1039 unique queries
 
 | Cluster | Queries | Target | Status | Action |
 |---|---|---|---|---|
-| other | 605 | `/ua` | review | manual review |
-| howto | 127 | `/ua/guides/how-to-create-strong-passwords` | exists | align FAQ wording with query |
-| length | 81 | `/ua/guides/how-to-create-strong-passwords` | gap-section | FAQ + presets 8/12/16/20 + guide H2 |
-| core | 81 | `/ua` | exists | home title/H1/meta |
-| manager | 67 | `/ua/best-password-managers-2026` | partial | platform sections (Android/iPhone/Chrome) |
-| strength | 47 | `/ua/guides/how-to-create-strong-passwords` | exists | add "what makes a password strong" section + examples |
-| check | 19 | `/ua/guides/how-to-create-strong-passwords` | partial | strength-test wording; consider dedicated checker section |
-| passphrase | 12 | `/ua/guides/passphrase-vs-password-entropy` | gap-feature | add words-mode generator + landing section |
+| other | 605 | `/uk` | review | manual review |
+| howto | 127 | `/uk/guides/how-to-create-strong-passwords` | exists | align FAQ wording with query |
+| length | 81 | `/uk/guides/how-to-create-strong-passwords` | gap-section | FAQ + presets 8/12/16/20 + guide H2 |
+| core | 81 | `/uk` | exists | home title/H1/meta |
+| manager | 67 | `/uk/best-password-managers-2026` | partial | platform sections (Android/iPhone/Chrome) |
+| strength | 47 | `/uk/guides/how-to-create-strong-passwords` | exists | add "what makes a password strong" section + examples |
+| check | 19 | `/uk/guides/how-to-create-strong-passwords` | partial | strength-test wording; consider dedicated checker section |
+| passphrase | 12 | `/uk/guides/passphrase-vs-password-entropy` | gap-feature | add words-mode generator + landing section |
 
 <details><summary>top keywords</summary>
 

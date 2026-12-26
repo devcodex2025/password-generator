@@ -23,7 +23,7 @@ const PATTERNS = {
     /\bultimately,?\s/gi, /\bessentially,?\s/gi, /\bbasically,?\s/gi, /very (?:important|secure|strong|simple)/gi,
     /could potentially/gi, /in order to/gi, /due to the fact that/gi, /has the ability to/gi,
   ],
-  ua: [
+  uk: [
     /варто (?:зазначити|відзначити)/gi, /важливо (?:зазначити|відзначити)/gi, /у сучасному (?:світі|цифровому)/gi,
     /в сучасному світі/gi, /не секрет/gi, /давайте розглянемо/gi, /ключов(?:ий|ого) (?:гравець|гравця)/gi,
     /відіграє (?:важливу|ключову) роль/gi, /у підсумку/gi, /таким чином/gi, /більше того/gi, /крім того/gi,
@@ -50,7 +50,7 @@ const PATTERNS = {
 // Legitimate uses that must not fail the check (tested against the surrounding context).
 const ALLOW = [
   /phone unlock/i, /biometric unlock/i, /device unlocks?/i, /overall package/i, /overall analytics/i,
-  /dérivation de clés robuste/i, /è importante/i, /es importante/i, /điều quan trọng là/i, /重要です/, /importance/i, /khuyến nghị/i,
+  /dérivation de clés robuste/i, /robustezza/i, /è importante/i, /es importante/i, /điều quan trọng là/i, /重要です/, /importance/i, /khuyến nghị/i,
 ];
 
 const MIN_LEN = { ja: 6, zh: 6 };
