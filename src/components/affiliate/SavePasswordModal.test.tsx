@@ -5,6 +5,8 @@ import SavePasswordModal from './SavePasswordModal';
 const mocks = vi.hoisted(() => ({
   detectNordPassExtension: vi.fn(),
   prepareNordPassForm: vi.fn(),
+  detectNordPassMobilePlatform: vi.fn(),
+  launchNordPassMobileApp: vi.fn(),
 }));
 
 vi.mock('@/lib/nordpass-extension', () => ({
@@ -12,10 +14,18 @@ vi.mock('@/lib/nordpass-extension', () => ({
   prepareNordPassForm: mocks.prepareNordPassForm,
 }));
 
+vi.mock('@/lib/nordpass-mobile', () => ({
+  detectNordPassMobilePlatform: mocks.detectNordPassMobilePlatform,
+  launchNordPassMobileApp: mocks.launchNordPassMobileApp,
+}));
+
 beforeEach(() => {
   mocks.detectNordPassExtension.mockReset();
   mocks.prepareNordPassForm.mockReset();
   mocks.prepareNordPassForm.mockResolvedValue(undefined);
+  mocks.detectNordPassMobilePlatform.mockReset();
+  mocks.detectNordPassMobilePlatform.mockReturnValue(null);
+  mocks.launchNordPassMobileApp.mockReset();
 });
 
 afterEach(() => {
@@ -119,4 +129,33 @@ describe('SavePasswordModal', () => {
     finishPreparation();
     await waitFor(() => expect(submitSpy).toHaveBeenCalledTimes(1));
   });
+
+  it.each(['android', 'ios'] as const)(
+    'launches the NordPass %s app without probing for a browser extension',
+    async (platform) => {
+      mocks.detectNordPassMobilePlatform.mockReturnValue(platform);
+      const onClose = vi.fn();
+
+      render(
+        <SavePasswordModal locale="en" password="G-Example-Password" open onClose={onClose} />
+      );
+
+      const cta = (await screen.findByRole('button', {
+        name: 'Save in NordPass',
+      })) as HTMLButtonElement;
+      await waitFor(() => expect(cta.disabled).toBe(false));
+      expect(mocks.detectNordPassExtension).not.toHaveBeenCalled();
+      expect(screen.queryByRole('link', { name: 'Save in NordPass' })).toBeNull();
+      expect(document.querySelector('form')).toBeNull();
+
+      fireEvent.click(cta);
+
+      expect(mocks.launchNordPassMobileApp).toHaveBeenCalledTimes(1);
+      const [calledPlatform, fallbackUrl] = mocks.launchNordPassMobileApp.mock.calls[0];
+      expect(calledPlatform).toBe(platform);
+      expect(fallbackUrl).toContain('go.nordvpn.net/aff_c');
+      expect(fallbackUrl).toContain('offer_id=488');
+      await waitFor(() => expect(onClose).toHaveBeenCalled());
+    }
+  );
 });

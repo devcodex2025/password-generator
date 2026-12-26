@@ -10,6 +10,11 @@ import { localeFontClass } from '@/lib/locale-font';
 import { resolveAffiliateUrl } from '@/content/affiliate/links';
 import { announceModalOpen, subscribeModalOpen } from '@/lib/modal-coordination';
 import { detectNordPassExtension, prepareNordPassForm } from '@/lib/nordpass-extension';
+import {
+  detectNordPassMobilePlatform,
+  launchNordPassMobileApp,
+  type NordPassMobilePlatform,
+} from '@/lib/nordpass-mobile';
 import { useGeoCountry } from './useGeoCountry';
 
 /* Copy (kept local to avoid touching the shared lang.json). */
@@ -148,12 +153,19 @@ export default function SavePasswordModal({ locale, password, open, onClose }: S
   const geo = useGeoCountry();
   const target = resolveAffiliateUrl('nordpass', { locale, placement: 'save-modal', geo });
   const [nordpass, setNordpass] = useState<'checking' | 'installed' | 'absent'>('checking');
+  const [mobilePlatform, setMobilePlatform] = useState<NordPassMobilePlatform | null>(null);
   const [saving, setSaving] = useState(false);
   const formRef = useRef<HTMLFormElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
     setSaving(false);
+    const platform = detectNordPassMobilePlatform();
+    if (platform) {
+      setMobilePlatform(platform);
+      return;
+    }
+    setMobilePlatform(null);
     setNordpass('checking');
     let cancelled = false;
     detectNordPassExtension().then((installed) => {
@@ -197,7 +209,7 @@ export default function SavePasswordModal({ locale, password, open, onClose }: S
     onClose();
   };
 
-  const useNativeSave = nordpass === 'installed' && Boolean(password);
+  const useNativeSave = !mobilePlatform && nordpass === 'installed' && Boolean(password);
 
   const handleNativeSave = async () => {
     const form = formRef.current;
@@ -209,6 +221,14 @@ export default function SavePasswordModal({ locale, password, open, onClose }: S
     // Synthetic submit reaches the extension's autosave listener without
     // letting the browser submit the password anywhere.
     form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    window.setTimeout(onClose, 300);
+  };
+
+  const handleMobileSave = () => {
+    if (!mobilePlatform || !password || saving) return;
+    setSaving(true);
+    track('save_modal_cta', locale);
+    launchNordPassMobileApp(mobilePlatform, target.href);
     window.setTimeout(onClose, 300);
   };
 
@@ -264,7 +284,16 @@ export default function SavePasswordModal({ locale, password, open, onClose }: S
 
           <p className="mt-4 text-[15px] leading-6 text-[#374151] dark:text-[#c7c7c7]">{c.body}</p>
 
-          {nordpass === 'checking' ? (
+          {mobilePlatform ? (
+            <button
+              type="button"
+              onClick={handleMobileSave}
+              disabled={saving || !password}
+              className={ctaClass}
+            >
+              {c.cta}
+            </button>
+          ) : nordpass === 'checking' ? (
             <button type="button" disabled className={ctaClass}>
               {c.cta}
             </button>
