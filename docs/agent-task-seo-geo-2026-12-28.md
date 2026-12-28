@@ -49,7 +49,7 @@
 | 3 | Open Graph і Twitter для 60 URL без `og:image` | P1 | [x] | 2026-12-28 | ff946e5 |
 | 4 | Structured data: дублі BreadcrumbList, Article, Product, Organization | P1 | [x] | 2026-12-28 | 9337032 |
 | 5 | GEO: `llms.txt`, хибні числа, биті посилання, `ai.txt` | P1 | [x] | 2026-12-28 | cdbd1a2 |
-| 6 | E-E-A-T: джерела в гайдах, автор/редакція, методологія порівняння | P1 | [ ] | | |
+| 6 | E-E-A-T: джерела в гайдах, автор/редакція, методологія порівняння | P1 | [~] | 2026-12-28 | f71e182, 379f588, 018aef4 |
 | 7 | Регресійний live-аудит-скрипт + тести | P1 | [ ] | | |
 | 8 | Гігієна: manifest, README, застарілі audit-output, CWV-план | P2 | [ ] | | |
 | 9 | Link-building кампанія: лог, кандидати, подання, валідація | P1 | [ ] | | |
@@ -203,24 +203,25 @@
 **Що зробити (крок за кроком, можна розбити на підкоміти в межах етапу):**
 
 ### 6.1. Джерела в гайдах
-- [ ] Додати в кожен гайд (мінімум EN і UK як пріоритет; решта локалей — за можливості) 3-5 авторитетних зовнішніх джерел: NIST SP 800-63B, OWASP Authentication / Password Storage Cheat Sheet, PCI DSS v4.0, Have I Been Pwned, EFF Diceware тощо. Посилання інлайнові або секція «References»; `target="_blank"` за наявною конвенцією, `rel="noopener noreferrer"`.
-- [ ] Використовувати лише реальні, стабільні URL (перевірити 200 перед комітом).
-- [ ] Якщо контент гайдів живе в `src/content/articles/*.ts` — правити там; перевірити `npm run content:validate` і відповідні тести.
+- [x] Додати в кожен гайд (мінімум EN і UK як пріоритет; решта локалей — за можливості) 3-5 авторитетних зовнішніх джерел: NIST SP 800-63B, OWASP Authentication / Password Storage Cheat Sheet, PCI DSS v4.0, Have I Been Pwned, EFF Diceware тощо. Посилання інлайнові або секція «References»; `target="_blank"` за наявною конвенцією, `rel="noopener noreferrer"`.
+- [x] Використовувати лише реальні, стабільні URL (перевірити 200 перед комітом).
+- [x] Якщо контент гайдів живе в `src/content/articles/*.ts` — правити там; перевірити `npm run content:validate` і відповідні тести.
 
 ### 6.2. Автор / редакція
-- [ ] Створити сторінку або секцію редакції (наприклад `/en/about#editorial` або окрему `/en/editorial`) з описом процесу рев'ю, контактом (`support@generatepasswordto.me`), за можливості іменем/родлю редактора. **Не вигадувати реальних людей і ступенів** — узгодити з власником; якщо рішення немає, залишити `[~] BLOCKED: потрібне рішення власника щодо публічної авторської ідентичності`.
-- [ ] Узгодити видимий byline з `Article.author` у JSON-LD: або `Organization` з `url` на сторінку редакції, або `Person` (якщо власник погодить ім'я). Додати `author.url` / `sameAs` за наявності.
-- [ ] Додати посилання на редакційну сторінку у футер/про гайд.
+- [x] Створити сторінку або секцію редакції (наприклад `/en/about#editorial` або окрему `/en/editorial`) з описом процесу рев'ю, контактом (`support@generatepasswordto.me`), за можливості іменем/родлю редактора. **Не вигадувати реальних людей і ступенів** — узгодити з власником; якщо рішення немає, залишити `[~] BLOCKED: потрібне рішення власника щодо публічної авторської ідентичності`.
+- [~] BLOCKED: потрібне рішення власника щодо публічної авторської ідентичності (ім'я/біо редактора не вигадувались; секція `/about#editorial` описує процес і контакт без персонального імені).
+- [x] Узгодити видимий byline з `Article.author` у JSON-LD: або `Organization` з `url` на сторінку редакції, або `Person` (якщо власник погодить ім'я). Додати `author.url` / `sameAs` за наявності.
+- [x] Додати посилання на редакційну сторінку у футер/про гайд.
 
 ### 6.3. Методологія порівняння
-- [ ] На сторінці `best-password-managers-2026` (latin + cjk, де є переклад) додати блок «How we evaluated»: дата тестування, критерії (безпека, ціна, платформи, відновлення, приватність), що саме перевіряли, коли оновлено ціни; вказати автора й дату оновлення. Прибрати безумовне «We tested», якщо тестування не проводилося — замінити на чесне формулювання (наприклад «ми проаналізували публічну документацію та ціни на <дата>»).
-- [ ] Переконатися, що affiliate-розкриття залишається видимим і не суперечить методології.
+- [x] На сторінці `best-password-managers-2026` (latin + cjk, де є переклад) додати блок «How we evaluated»: дата тестування, критерії (безпека, ціна, платформи, відновлення, приватність), що саме перевіряли, коли оновлено ціни; вказати автора й дату оновлення. Прибрати безумовне «We tested», якщо тестування не проводилося — замінити на чесне формулювання (наприклад «ми проаналізували публічну документацію та ціни на <дата>»).
+- [x] Переконатися, що affiliate-розкриття залишається видимим і не суперечить методології.
 
 ### 6.4. Дати й тести
-- [ ] Після змістовних правок оновити `updatedAt`/`dateModified` лише там, де контент справді змінився; синхронізувати `sitemap-lastmod.js` (тест).
-- [ ] Тести: `npm test`; `npm run test:components`; `npm run content:validate` (за наявності змін контенту); `npm run build`.
-- [ ] Локальні коміти: окремо `Add authoritative sources to security guides`, `Add comparison methodology`, `Add editorial transparency page` (або один коміт, якщо зміни малі; краще 2-3 дрібні).
-- [ ] Відмітити чекбокси й таблицю прогресу; у звіті чітко вказати, що заблоковано рішенням власника.
+- [x] Після змістовних правок оновити `updatedAt`/`dateModified` лише там, де контент справді змінився; синхронізувати `sitemap-lastmod.js` (тест).
+- [x] Тести: `npm test`; `npm run test:components`; `npm run content:validate` (за наявності змін контенту); `npm run build`.
+- [x] Локальні коміти: окремо `Add authoritative sources to security guides`, `Add comparison methodology`, `Add editorial transparency page` (або один коміт, якщо зміни малі; краще 2-3 дрібні).
+- [x] Відмітити чекбокси й таблицю прогресу; у звіті чітко вказати, що заблоковано рішенням власника.
 
 **Приймання:** кожен гайд має >=3 валідні зовнішні джерела (мінімум EN/UK); byline узгоджений зі schema; порівняння має методологію/дату/критерії; дати й `sitemap-lastmod.js` синхронні; тести й build зелені; коміти є.
 
@@ -398,4 +399,5 @@ curl.exe -sS https://www.generatepasswordto.me/uk/guides/how-to-create-strong-pa
 | 2026-12-28 | 3 | Додано `buildStaticPageSocialMetadata` (`src/lib/static-page-metadata.ts`) з shared `og:image` 1200×630 і `twitter:card=summary_large_image` + page-specific title/description; підключено в about/contact/privacy/terms/password-statistics-2026 (латинські сторінки, CJK реекспорт); unit-тест helper; локальний перевірочний краул 240 URL: 0 BAD, усі og:image віддають 200 image/png, twitter == page metadata | `ff946e5` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 20 files / 118 pass; `npm run seo:locales` -> OK; `npm run build` -> OK; локальний social crawl 240 URL -> 0 BAD | Артефакт перевірки `seo-social.json` у temp. |
 | 2026-12-28 | 4 | Прибрано глобальний `BreadcrumbList` з layout; додано `buildBreadcrumbJsonLd` і breadcrumb JSON-LD на about/contact/privacy/terms/stats/guides index (гайди й порівняння мають власний рівно 1); `Organization.logo` -> `android-chrome-512x512.png` (home/guides/contact); `Product.image` прибрано; stats `Article` отримав `image` і `mainEntityOfPage`; прибрано дубль Organization на contact; unit-тест `structured-data.test.ts`; локальний JSON-LD краул 240 URL: 0 BAD, 0 порожніх полів, 0 дублів top-level типів, обидва image URL -> 200 image/png | `9337032` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 21 files / 121 pass; `npm run seo:locales` -> OK; `npm run build` -> OK; локальний JSON-LD crawl 240 URL -> 0 BAD | Артефакт `seo-jsonld.json` у temp. |
 | 2026-12-28 | 5 | Переписано `public/llms.txt` (12 мов, `/en` canonical, `/uk` і `/vi`, 12 гайдів, дата 2026-12-28, AI/citation policy узгоджена з `ai.txt`, без `/ua` і хибних чисел); опубліковано очищені `public/skills/*/SKILL.md` (прибрано персональний шлях, виправлено локалі) і синхронізовано `skills/*`; `scripts/validate-seo-locales.mjs` тепер перевіряє факти, відносні посилання в `public/`, `ai.txt` і `robots.txt`; локальний перевірочний скрипт: 20 URL з `llms.txt`/`robots.txt`/`ai.txt` -> 200 | `cdbd1a2` | `npm test` -> 96 pass / 0 fail; `npm run seo:locales` -> OK; `npm run build` -> OK; локальна перевірка GEO-посилань -> 20 links, 0 BAD | `ai.txt` не змінювався: політика вже дозволяє non-commercial training/answer generation з атрибуцією, `llms.txt` посилається на нього. |
+| 2026-12-28 | 6 | Додано по 4 перевірені зовнішні джерела (19 унікальних URL, усі 200) для 12 гайдів EN/UK через `src/content/article-sources.ts`, секція References з `target="_blank" rel="noopener noreferrer"`, `citation` у Article JSON-LD, sources у всіх content repository; додано локалізований блок «How we evaluated» на `best-password-managers-2026` з датою 2026-12-28, критеріями, автором і посиланням на редакцію, прибрано безумовне «We tested» в усіх локалях; додано секцію `/about#editorial` з 12 локалей, посилання у футері, byline гайдів/статистики, `author.url` у Article JSON-LD; оновлено `updatedAt`/`dateModified` і `sitemap-lastmod.js`, `GUIDES_CACHE_VERSION` -> v10 | `f71e182`, `379f588`, `018aef4` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 24 files / 128 pass; `npm run seo:locales` -> OK; `npm run content:validate` -> OK; `npm run build` -> OK; перевірка URL джерел -> 19 URLs, 0 BAD | `[~] BLOCKED`: публічна авторська ідентичність (ім'я/біо редактора) потребує рішення власника; 6.2 byline узгоджено як Organization з url на `/about#editorial`. |
 
