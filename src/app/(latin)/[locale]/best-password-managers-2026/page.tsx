@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { forParentLocale } from '@/lib/cjk-locales';
 import { getAffiliateStrings } from '@/components/affiliate/affiliate-i18n';
+import { getComparisonMethodologyCopy } from '@/components/affiliate/comparison-methodology-i18n';
 import { homeHref } from '@/lib/locale-links';
 import LocalizedPageShell from '@/components/LocalizedPageShell';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -408,6 +410,7 @@ export default async function BestPasswordManagersPage({
 }) {
   const { locale } = await params;
   const t = getAffiliateStrings(locale);
+  const methodology = getComparisonMethodologyCopy(locale);
   const canonical = `${baseUrl}/${locale}/best-password-managers-2026`;
 
   /* JSON-LD: Product
@@ -510,6 +513,29 @@ export default async function BestPasswordManagersPage({
           <p className="mt-3 text-[#374151] dark:text-[#c7c7c7] leading-7">
             {t.sectionCompareText}
           </p>
+        </section>
+
+        {/* Section: Methodology */}
+        <section
+          className="mt-10 rounded-2xl border border-[#D1E9FF] bg-[#F8FDFF] p-5 dark:border-[#374151] dark:bg-[#23272f]"
+          aria-labelledby="methodology-heading"
+        >
+          <h2 id="methodology-heading" className="text-2xl font-semibold text-[#071016] dark:text-[#e0e0e0]">
+            {methodology.title}
+          </h2>
+          <p className="mt-3 text-[#374151] dark:text-[#c7c7c7] leading-7">
+            {methodology.body}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#2A4E63] dark:text-[#9ca3af]">
+            <span>{methodology.updated}</span>
+            <span>{methodology.author}</span>
+            <Link
+              href={`/${locale}/about#editorial`}
+              className="underline underline-offset-2 hover:text-[#1f3b4c] dark:hover:text-white"
+            >
+              {methodology.editorialLink}
+            </Link>
+          </div>
         </section>
 
         {/* Section: Platform fit */}

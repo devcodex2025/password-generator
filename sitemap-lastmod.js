@@ -22,7 +22,7 @@ const PAGE_UPDATED = {
   'privacy-policy': '2026-11-03',
   'terms-of-service': '2026-11-03',
   guides: '2026-11-07',
-  'best-password-managers-2026': '2026-11-07',
+  'best-password-managers-2026': '2026-12-28',
   'password-statistics-2026': '2026-11-03',
 };
 
