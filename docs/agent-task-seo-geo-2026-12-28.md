@@ -44,7 +44,7 @@
 | # | Етап | Пріоритет | Статус | Дата | Коміт |
 |---|---|---|---|---|---|
 | 0 | Підготовка гілки, baseline-тести, коміт завдань | P0 | [x] | 2026-12-28 | 30ae794 |
-| 1 | `/uk/guides/*`: прибрати noindex, вирівняти canonical/hreflang/sitemap | P0 | [ ] | | |
+| 1 | `/uk/guides/*`: прибрати noindex, вирівняти canonical/hreflang/sitemap | P0 | [x] | 2026-12-28 | 8540be2 |
 | 2 | Довжини та дублі title/description (усі 240 URL) | P1 | [ ] | | |
 | 3 | Open Graph і Twitter для 60 URL без `og:image` | P1 | [ ] | | |
 | 4 | Structured data: дублі BreadcrumbList, Article, Product, Organization | P1 | [ ] | | |
@@ -78,17 +78,17 @@
 - `next-sitemap.config.js`: `SITEMAP_LANGUAGES`, `ALL_LANGUAGES`, `viTranslatedGuideSlugs`, `guideLocaleAvailability` — після фіксу переконатися, що sitemap не суперечить фактичному стану (12 укр. гайдів мають лишатися в sitemap).
 
 **Що зробити:**
-- [ ] Прочитати `src/lib/content-repository.ts` і `src/content/articles.ts` (`getArticleContentLocale`, `getArticleLocales`, `normalizeContentLocale` — точні назви з коду) та зрозуміти, де саме виникає `effectiveLocale='ua'` для запиту `uk`.
-- [ ] Нормалізувати аліас на рівні репозиторію: якщо запит `uk`, а рядок знайдено під `ua`, повертати `locale: 'uk'` (і навпаки для сумісності). Не ламати сумісність з рядками БД, які реально мають `ua`.
-- [ ] У `guides/[slug]/page.tsx` (latin і cjk) порівнювати нормалізовані локалі (наприклад, через єдину функцію `normalizeLocale`), щоб `ua`/`uk` ніколи не вважалися fallback один для одного. Переконатися, що справжній fallback (немає перекладу) й далі дає `noindex` + canonical на `/en`, як задумано.
-- [ ] Додати юніт-тести (node test або vitest, залежно від того, що імпортується без БД; для репозиторію — mock/фейкові рядки):
+- [x] Прочитати `src/lib/content-repository.ts` і `src/content/articles.ts` (`getArticleContentLocale`, `getArticleLocales`, `normalizeContentLocale` — точні назви з коду) та зрозуміти, де саме виникає `effectiveLocale='ua'` для запиту `uk`.
+- [x] Нормалізувати аліас на рівні репозиторію: якщо запит `uk`, а рядок знайдено під `ua`, повертати `locale: 'uk'` (і навпаки для сумісності). Не ламати сумісність з рядками БД, які реально мають `ua`.
+- [x] У `guides/[slug]/page.tsx` (latin і cjk) порівнювати нормалізовані локалі (наприклад, через єдину функцію `normalizeLocale`), щоб `ua`/`uk` ніколи не вважалися fallback один для одного. Переконатися, що справжній fallback (немає перекладу) й далі дає `noindex` + canonical на `/en`, як задумано.
+- [x] Додати юніт-тести (node test або vitest, залежно від того, що імпортується без БД; для репозиторію — mock/фейкові рядки):
   - `getGuide('how-to-create-strong-passwords', 'uk')` з рядом БД `locale='ua'` повертає `locale === 'uk'`;
   - metadata для `uk`-гайда: `robots.index !== false` (тобто `index, follow`), canonical === self URL, hreflang містить `uk` self і `x-default`;
   - регрес: для локалі без перекладу (наприклад `vi` для гайда, якого немає в `viTranslatedGuideSlugs`) metadata лишається `noindex` і canonical на `/en`.
-- [ ] Не змінювати БД у цьому етапі. Міграцію `content_article_locales.locale: ua -> uk` (Postgres/Mongo) підготувати окремим описом у звіті й чекати дозволу власника.
-- [ ] Після змін: `npm test`; `npm run test:components`; `npm run seo:locales`; `npm run build`. Перевірити локально (якщо можливо) HTML `/uk/guides/how-to-create-strong-passwords`.
-- [ ] Локальний коміт: `Fix Ukrainian guide indexation metadata` (тіло: причина, що змінено, тести, `Prepared with an AI coding assistant.`).
-- [ ] Відмітити чекбокси й таблицю прогресу, звіт користувачу. **Прод-перевірка після деплою — етап 10/10А, не тут.**
+- [x] Не змінювати БД у цьому етапі. Міграцію `content_article_locales.locale: ua -> uk` (Postgres/Mongo) підготувати окремим описом у звіті й чекати дозволу власника.
+- [x] Після змін: `npm test`; `npm run test:components`; `npm run seo:locales`; `npm run build`. Перевірити локально (якщо можливо) HTML `/uk/guides/how-to-create-strong-passwords`.
+- [x] Локальний коміт: `Fix Ukrainian guide indexation metadata` (тіло: причина, що змінено, тести, `Prepared with an AI coding assistant.`).
+- [x] Відмітити чекбокси й таблицю прогресу, звіт користувачу. **Прод-перевірка після деплою — етап 10/10А, не тут.**
 
 **Приймання етапу:** тести зелені; unit-тест доводить `uk` + `ua`-рядок БД => `index, follow` + self-canonical; справжні fallback-локалі досі `noindex`; sitemap-конфіг не суперечить; коміт є.
 
@@ -393,4 +393,5 @@ curl.exe -sS https://www.generatepasswordto.me/uk/guides/how-to-create-strong-pa
 | Дата | Етап | Що зроблено | Коміт(и) | Тести (команда -> результат) | Блокери / нотатки |
 |---|---|---|---|---|---|
 | 2026-12-28 | 0 | Створено гілку `codex/seo-geo-2026-12-28`; baseline без змін; закомічено аудит і завдання; оновлено прогрес | `30ae794` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 16 files / 102 pass; `npm run seo:locales` -> OK (12 locales) | Baseline зелений. |
+| 2026-12-28 | 1 | Нормалізовано ua/uk в репозиторії (Postgres/Mongo/JSON) і винесено `buildGuideMetadata`; сторінки /uk/guides більше не fallback; додано регресійні тести репозиторію й metadata | `8540be2` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 18 files / 111 pass; `npm run seo:locales` -> OK; `npm run build` -> OK | Міграція БД `ua -> uk` не виконувалась: потрібен дозвіл власника; прод-перевірка після деплою. |
 
