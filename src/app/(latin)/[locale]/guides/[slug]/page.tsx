@@ -163,8 +163,8 @@ export default async function GuideArticlePage({
     image: guide.image.startsWith('http') ? guide.image : `${baseUrl}${guide.image}`,
     author: {
       '@type': 'Organization',
-      name: 'Generate Password To Me',
-      url: baseUrl,
+      name: guide.author,
+      url: `${baseUrl}/${locale}/about#editorial`,
     },
     publisher: {
       '@type': 'Organization',
@@ -181,7 +181,7 @@ export default async function GuideArticlePage({
       '@id': articleCanonical,
     },
     keywords: guide.keywords?.join(', ') || '',
-    citation: guide.sources.map((source) => source.url),
+    citation: (guide.sources ?? []).map((source) => source.url),
     inLanguage: hreflangMap[locale] || locale,
   };
 
@@ -261,7 +261,15 @@ export default async function GuideArticlePage({
           <div className="mt-5 flex flex-wrap gap-3 text-xs text-[#2A4E63] dark:text-[#9ca3af]">
             <span>{uiCopy.minRead(guide.readingMinutes)}</span>
             <span>{uiCopy.updatedLabel}: {formatGuideDate(locale, guide.updatedAt)}</span>
-            <span>{uiCopy.authorLabel}: {guide.author}</span>
+            <span>
+              {uiCopy.authorLabel}:{' '}
+              <Link
+                href={`/${locale}/about#editorial`}
+                className="underline underline-offset-2 hover:text-[#1f3b4c] dark:hover:text-white"
+              >
+                {guide.author}
+              </Link>
+            </span>
           </div>
 
           <GuideGeneratorLinks locale={locale} slug={slug} />
@@ -299,13 +307,13 @@ export default async function GuideArticlePage({
             <GuideInterlinkBlock entries={conclusionEntries} locale={locale} placement="conclusion" />
           </div>
 
-          {guide.sources.length > 0 ? (
+          {(guide.sources ?? []).length > 0 ? (
             <section className="mt-10 border-t border-[#E5F6FF] dark:border-[#374151] pt-6" aria-labelledby="guide-references-heading">
               <h2 id="guide-references-heading" className="text-xl font-semibold text-[#071016] dark:text-[#e0e0e0]">
                 {uiCopy.referencesLabel}
               </h2>
               <ul className="mt-3 list-disc pl-5 space-y-2 text-sm text-[#374151] dark:text-[#c7c7c7]">
-                {guide.sources.map((source) => (
+                {(guide.sources ?? []).map((source) => (
                   <li key={source.url}>
                     <a
                       href={source.url}

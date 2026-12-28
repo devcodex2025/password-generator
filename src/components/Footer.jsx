@@ -10,6 +10,7 @@ import seoData from './SeoData';
 import { getLinkLabel } from '@/utils/linkTranslations';
 import { getGuideTitle } from '@/utils/guideTitles';
 import { getStatisticsLinkCopy, hasStatisticsPage } from '@/lib/statistics-link';
+import { getEditorialCopy } from '@/lib/editorial-i18n';
 
 function t(key, language) {
   return lang[key] && lang[key][language] ? lang[key][language] : key;
@@ -32,6 +33,7 @@ const Footer = ({ language }) => {
     { label: linkLabel('termsOfService'), href: `/${locale}/terms-of-service` },
     { label: linkLabel('contact'), href: `/${locale}/contact` },
     { label: t('aboutus_title', locale), href: `/${locale}/about` },
+    { label: getEditorialCopy(locale).title, href: `/${locale}/about#editorial` },
   ];
 
   const homepageGuideSlugs = new Set([

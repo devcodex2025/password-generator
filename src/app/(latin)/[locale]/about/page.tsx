@@ -6,6 +6,7 @@ import AboutUs from '@/components/AboutUs';
 import WhyChooseUs from '@/components/WhyChooseUs';
 import HowToUse from '@/components/HowToUse';
 import { ABOUT_COPY } from '@/lib/about-i18n';
+import { getEditorialCopy } from '@/lib/editorial-i18n';
 import { getStaticPageCopy, STATIC_PAGE_LOCALES } from '@/lib/static-pages-i18n';
 import { homeHref } from '@/lib/locale-links';
 import { buildStaticPageSocialMetadata } from '@/lib/static-page-metadata';
@@ -57,6 +58,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const copy = ABOUT_COPY[locale] ?? ABOUT_COPY.en;
+  const editorial = getEditorialCopy(locale);
   const shellCopy = getStaticPageCopy(locale);
   const canonical = `${baseUrl}/${locale}/about`;
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -91,6 +93,24 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             {contactEmail}
           </a>
         </p>
+        <section
+          id="editorial"
+          aria-labelledby="editorial-heading"
+          className="mt-8 border-t border-[#E5F6FF] dark:border-[#374151] pt-6"
+        >
+          <h2 id="editorial-heading" className="text-xl font-semibold text-[#071016] dark:text-[#e0e0e0]">
+            {editorial.title}
+          </h2>
+          <p className="mt-3 max-w-3xl text-[#374151] dark:text-[#c7c7c7] leading-7">
+            {editorial.body}
+          </p>
+          <p className="mt-3 text-sm text-[#374151] dark:text-[#c7c7c7] leading-7">
+            {editorial.contactPrompt}{' '}
+            <a className="underline" href={`mailto:${contactEmail}`}>
+              {contactEmail}
+            </a>
+          </p>
+        </section>
       </section>
 
       <AboutUs language={locale} />

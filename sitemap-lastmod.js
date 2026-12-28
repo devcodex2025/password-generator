@@ -17,13 +17,13 @@
 /** Static pages and page hubs, keyed by their first path segment after the locale. */
 const PAGE_UPDATED = {
   home: '2026-11-02',
-  about: '2026-11-03',
+  about: '2026-12-28',
   contact: '2026-11-03',
   'privacy-policy': '2026-11-03',
   'terms-of-service': '2026-11-03',
   guides: '2026-11-07',
   'best-password-managers-2026': '2026-12-28',
-  'password-statistics-2026': '2026-11-03',
+  'password-statistics-2026': '2026-12-28',
 };
 
 /**

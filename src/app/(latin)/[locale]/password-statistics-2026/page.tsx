@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import LocalizedPageShell from '@/components/LocalizedPageShell';
 import { homeHref } from '@/lib/locale-links';
 import { CJK_LOCALES } from '@/lib/cjk-locales';
+import { formatGuideDate, getGuidesUiCopy } from '@/lib/guides-ui';
 import { getStatsMeta } from '@/lib/stats-meta-i18n';
 import { buildStaticPageSocialMetadata } from '@/lib/static-page-metadata';
 import { SITE_OG_IMAGE_URL, buildBreadcrumbJsonLd } from '@/lib/structured-data';
@@ -535,6 +537,9 @@ export default async function PasswordStatisticsPage({ params }: { params: Promi
   const { locale } = await params;
   const copy = COPY[(locale as Locale) in COPY ? (locale as Locale) : 'en'];
   const meta = getStatsMeta(locale);
+  const uiCopy = getGuidesUiCopy(locale);
+  const updatedDate = '2026-12-28';
+  const authorName = 'GeneratePasswordTo Editorial Team';
   const canonical = `${baseUrl}/${locale}/${copy.slug}`;
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: copy.home, item: `${baseUrl}/${locale}` },
@@ -548,9 +553,13 @@ export default async function PasswordStatisticsPage({ params }: { params: Promi
     description: meta.description,
     image: SITE_OG_IMAGE_URL,
     datePublished: '2026-11-02',
-    dateModified: '2026-11-02',
+    dateModified: updatedDate,
     inLanguage: locale,
-    author: { '@type': 'Organization', name: 'GeneratePasswordTo Editorial Team' },
+    author: {
+      '@type': 'Organization',
+      name: authorName,
+      url: `${baseUrl}/${locale}/about#editorial`,
+    },
     publisher: { '@type': 'Organization', name: 'generatepasswordto.me', url: baseUrl },
     citation: copy.sources.map((s) => s.href),
     mainEntityOfPage: canonical,
@@ -578,6 +587,18 @@ export default async function PasswordStatisticsPage({ params }: { params: Promi
         />
         <article className="mt-4 rounded-24 border border-[#E5F6FF] dark:border-[#374151] bg-white dark:bg-[#171717] p-6 md:p-8">
           <h1 className="text-3xl md:text-4xl font-bold text-[#071016] dark:text-[#e0e0e0]">{copy.h1}</h1>
+          <div className="mt-3 flex flex-wrap gap-3 text-xs text-[#2A4E63] dark:text-[#9ca3af]">
+            <span>{uiCopy.updatedLabel}: {formatGuideDate(locale, updatedDate)}</span>
+            <span>
+              {uiCopy.authorLabel}:{' '}
+              <Link
+                href={`/${locale}/about#editorial`}
+                className="underline underline-offset-2 hover:text-[#1f3b4c] dark:hover:text-white"
+              >
+                {authorName}
+              </Link>
+            </span>
+          </div>
           <p className="mt-4 text-[#374151] dark:text-[#c7c7c7] leading-7">{copy.intro}</p>
 
           <h2 className="mt-8 text-2xl font-semibold text-[#071016] dark:text-[#e0e0e0]">{copy.lengthTitle}</h2>
