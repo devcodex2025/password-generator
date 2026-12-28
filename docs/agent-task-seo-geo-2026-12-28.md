@@ -43,7 +43,7 @@
 
 | # | Етап | Пріоритет | Статус | Дата | Коміт |
 |---|---|---|---|---|---|
-| 0 | Підготовка гілки, baseline-тести, коміт завдань | P0 | [ ] | | |
+| 0 | Підготовка гілки, baseline-тести, коміт завдань | P0 | [x] | 2026-12-28 | 30ae794 |
 | 1 | `/uk/guides/*`: прибрати noindex, вирівняти canonical/hreflang/sitemap | P0 | [ ] | | |
 | 2 | Довжини та дублі title/description (усі 240 URL) | P1 | [ ] | | |
 | 3 | Open Graph і Twitter для 60 URL без `og:image` | P1 | [ ] | | |
@@ -59,11 +59,11 @@
 
 ## 2. Етап 0. Підготовка (P0)
 
-- [ ] Переконатися, що робоче дерево без сторонніх змін: `git status --short`. Уже наявні два нові документи (`docs/seo-geo-linkbuilding-audit-2026-12-28.md`, `docs/agent-task-seo-geo-2026-12-28.md`) — це частина завдання.
-- [ ] Створити гілку: `git switch -c codex/seo-geo-2026-12-28`.
-- [ ] Прогнати baseline-тести й записати результат у журнал: `npm test`; `npm run test:components`; `npm run seo:locales`. (Якщо щось падає ще до змін — зафіксувати окремо й не «лікувати» в цьому етапі, якщо це не інфраструктура.)
-- [ ] Закомітити документи аудиту й цього завдання: `git add docs/seo-geo-linkbuilding-audit-2026-12-28.md docs/agent-task-seo-geo-2026-12-28.md`, коміт `Add SEO/GEO audit and agent task list`.
-- [ ] Відмітити цей етап у таблиці прогресу й закомітити оновлення (docs-коміт).
+- [x] Переконатися, що робоче дерево без сторонніх змін: `git status --short`. Уже наявні два нові документи (`docs/seo-geo-linkbuilding-audit-2026-12-28.md`, `docs/agent-task-seo-geo-2026-12-28.md`) — це частина завдання.
+- [x] Створити гілку: `git switch -c codex/seo-geo-2026-12-28`.
+- [x] Прогнати baseline-тести й записати результат у журнал: `npm test`; `npm run test:components`; `npm run seo:locales`. (Якщо щось падає ще до змін — зафіксувати окремо й не «лікувати» в цьому етапі, якщо це не інфраструктура.)
+- [x] Закомітити документи аудиту й цього завдання: `git add docs/seo-geo-linkbuilding-audit-2026-12-28.md docs/agent-task-seo-geo-2026-12-28.md`, коміт `Add SEO/GEO audit and agent task list`.
+- [x] Відмітити цей етап у таблиці прогресу й закомітити оновлення (docs-коміт).
 
 **Приймання:** гілка створена; baseline-результати в журналі; обидва документи в локальних комітах; `git status --short` чистий.
 
@@ -387,4 +387,10 @@ npm run backlinks
 curl.exe -sS -I https://www.generatepasswordto.me/uk/guides/how-to-create-strong-passwords
 curl.exe -sS https://www.generatepasswordto.me/uk/guides/how-to-create-strong-passwords | Select-String -Pattern 'noindex|canonical|hreflang'
 ```
+
+## 18. Журнал виконання
+
+| Дата | Етап | Що зроблено | Коміт(и) | Тести (команда -> результат) | Блокери / нотатки |
+|---|---|---|---|---|---|
+| 2026-12-28 | 0 | Створено гілку `codex/seo-geo-2026-12-28`; baseline без змін; закомічено аудит і завдання; оновлено прогрес | `30ae794` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 16 files / 102 pass; `npm run seo:locales` -> OK (12 locales) | Baseline зелений. |
 
