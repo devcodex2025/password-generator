@@ -46,7 +46,7 @@
 | 0 | Підготовка гілки, baseline-тести, коміт завдань | P0 | [x] | 2026-12-28 | 30ae794 |
 | 1 | `/uk/guides/*`: прибрати noindex, вирівняти canonical/hreflang/sitemap | P0 | [x] | 2026-12-28 | 8540be2 |
 | 2 | Довжини та дублі title/description (усі 240 URL) | P1 | [x] | 2026-12-28 | 111801b |
-| 3 | Open Graph і Twitter для 60 URL без `og:image` | P1 | [ ] | | |
+| 3 | Open Graph і Twitter для 60 URL без `og:image` | P1 | [x] | 2026-12-28 | ff946e5 |
 | 4 | Structured data: дублі BreadcrumbList, Article, Product, Organization | P1 | [ ] | | |
 | 5 | GEO: `llms.txt`, хибні числа, биті посилання, `ai.txt` | P1 | [ ] | | |
 | 6 | E-E-A-T: джерела в гайдах, автор/редакція, методологія порівняння | P1 | [ ] | | |
@@ -132,14 +132,14 @@
 - за потреби спільний helper (наприклад `src/lib/metadata.ts` або наявний `src/lib/home-metadata.ts` / `static-pages-*`), щоб не дублювати код у 10 файлах.
 
 **Що зробити:**
-- [ ] Знайти наявний OG-генератор/маршрут (`opengraph-image` для гайдів/головної, `public/images/generate-password-preview.png`, `src/app/**/opengraph-image.*`) і вирішити: один спільний fallback 1200×630 для статичних сторінок або окремі зображення. Не плодити зайві динамічні OG-роути без потреби.
-- [ ] Додати `openGraph.images` (URL, width 1200, height 630, alt) на всі 5 шаблонів у latin і cjk деревах. Перевірити, що `metadataBase`/абсолютний URL коректний.
-- [ ] Додати/виправити `twitter`: `card: 'summary_large_image'`, `title` = title сторінки, `description` = description сторінки, `image` = той самий OG. Переконатися, що шаблонне наслідування з layout не перекриває сторінкові значення (у Next.js metadata у дочірньому сегменті має пріоритет; перевірити фактичний HTML).
-- [ ] Перевірити `password-statistics-2026`: `og:type=article` — додати `og:image` і `article` metadata за наявності.
-- [ ] Юніт-тест (за можливості): експортувати спільний helper і перевірити, що повертає `openGraph.images` і `twitter.card`; якщо metadata генерується в server component без експорту — винести побудову в чисту функцію й покрити тестом.
-- [ ] Тести: `npm test`, `npm run test:components`, `npm run build`. За можливості локально `npm start` і `curl.exe` HTML 5 шаблонів.
-- [ ] Локальний коміт `Add Open Graph and Twitter metadata to static pages`.
-- [ ] Відмітити чекбокси й таблицю прогресу.
+- [x] Знайти наявний OG-генератор/маршрут (`opengraph-image` для гайдів/головної, `public/images/generate-password-preview.png`, `src/app/**/opengraph-image.*`) і вирішити: один спільний fallback 1200×630 для статичних сторінок або окремі зображення. Не плодити зайві динамічні OG-роути без потреби.
+- [x] Додати `openGraph.images` (URL, width 1200, height 630, alt) на всі 5 шаблонів у latin і cjk деревах. Перевірити, що `metadataBase`/абсолютний URL коректний.
+- [x] Додати/виправити `twitter`: `card: 'summary_large_image'`, `title` = title сторінки, `description` = description сторінки, `image` = той самий OG. Переконатися, що шаблонне наслідування з layout не перекриває сторінкові значення (у Next.js metadata у дочірньому сегменті має пріоритет; перевірити фактичний HTML).
+- [x] Перевірити `password-statistics-2026`: `og:type=article` — додати `og:image` і `article` metadata за наявності.
+- [x] Юніт-тест (за можливості): експортувати спільний helper і перевірити, що повертає `openGraph.images` і `twitter.card`; якщо metadata генерується в server component без експорту — винести побудову в чисту функцію й покрити тестом.
+- [x] Тести: `npm test`, `npm run test:components`, `npm run build`. За можливості локально `npm start` і `curl.exe` HTML 5 шаблонів.
+- [x] Локальний коміт `Add Open Graph and Twitter metadata to static pages`.
+- [x] Відмітити чекбокси й таблицю прогресу.
 
 **Приймання:** у HTML усіх 60 URL є `og:image` (URL віддає 200, `content-type: image/*`), `twitter:title` == `<title>`, `twitter:description` == `<meta name="description">`; тести й build зелені; коміт є.
 
@@ -395,4 +395,5 @@ curl.exe -sS https://www.generatepasswordto.me/uk/guides/how-to-create-strong-pa
 | 2026-12-28 | 0 | Створено гілку `codex/seo-geo-2026-12-28`; baseline без змін; закомічено аудит і завдання; оновлено прогрес | `30ae794` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 16 files / 102 pass; `npm run seo:locales` -> OK (12 locales) | Baseline зелений. |
 | 2026-12-28 | 1 | Нормалізовано ua/uk в репозиторії (Postgres/Mongo/JSON) і винесено `buildGuideMetadata`; сторінки /uk/guides більше не fallback; додано регресійні тести репозиторію й metadata | `8540be2` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 18 files / 111 pass; `npm run seo:locales` -> OK; `npm run build` -> OK | Міграція БД `ua -> uk` не виконувалась: потрібен дозвіл власника; прод-перевірка після деплою. |
 | 2026-12-28 | 2 | Виправлено довжини/дублі title і description для всіх 240 URL (about, contact, stats, managers, guides index, 12 статей × локалі, legal meta, home zh, OG locale zh); винесено `guides-meta-i18n`, `stats-meta-i18n`, `legal-meta`; додано `seo-metadata.test.ts`; локальний краул 240 URL: 0 порушень, 0 дублів; артефакти краулу в temp (`seo-current.json`, `seo-local.json`) | `111801b` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 19 files / 116 pass; `npm run seo:locales` -> OK; `npm run content:validate` -> 144 records, 0 errors; `npm run build` -> OK; локальний crawl 240 URL -> 0 BAD, 0 DUP | Зміни `src/content/articles/*` можуть не з'явитися на проді без re-seed БД (потрібен дозвіл власника); `GUIDES_CACHE_VERSION` -> v9. |
+| 2026-12-28 | 3 | Додано `buildStaticPageSocialMetadata` (`src/lib/static-page-metadata.ts`) з shared `og:image` 1200×630 і `twitter:card=summary_large_image` + page-specific title/description; підключено в about/contact/privacy/terms/password-statistics-2026 (латинські сторінки, CJK реекспорт); unit-тест helper; локальний перевірочний краул 240 URL: 0 BAD, усі og:image віддають 200 image/png, twitter == page metadata | `ff946e5` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 20 files / 118 pass; `npm run seo:locales` -> OK; `npm run build` -> OK; локальний social crawl 240 URL -> 0 BAD | Артефакт перевірки `seo-social.json` у temp. |
 
