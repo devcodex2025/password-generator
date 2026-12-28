@@ -6,6 +6,7 @@ import LocalizedPageShell from '@/components/LocalizedPageShell';
 import { getStaticPageCopy, STATIC_PAGE_LOCALES } from '@/lib/static-pages-i18n';
 import { CONTACT_COPY, FAQ_TITLE } from '@/lib/contact-i18n';
 import { homeHref } from '@/lib/locale-links';
+import { buildStaticPageSocialMetadata } from '@/lib/static-page-metadata';
 
 const baseUrl = 'https://www.generatepasswordto.me';
 const contactEmail = 'support@generatepasswordto.me';
@@ -36,13 +37,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         'x-default': `${baseUrl}/en/contact`,
       },
     },
-    openGraph: {
+    ...buildStaticPageSocialMetadata({
       title: copy.contactMetaTitle,
       description: contactMeta.metaDescription,
-      url: canonical,
-      siteName: 'generatepasswordto.me',
-      type: 'website',
-    },
+      canonical,
+    }),
     robots: {
       index: true,
       follow: true,

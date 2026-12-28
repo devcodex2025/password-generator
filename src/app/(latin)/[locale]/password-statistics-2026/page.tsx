@@ -4,6 +4,7 @@ import LocalizedPageShell from '@/components/LocalizedPageShell';
 import { homeHref } from '@/lib/locale-links';
 import { CJK_LOCALES } from '@/lib/cjk-locales';
 import { getStatsMeta } from '@/lib/stats-meta-i18n';
+import { buildStaticPageSocialMetadata } from '@/lib/static-page-metadata';
 
 const baseUrl = 'https://www.generatepasswordto.me';
 const LOCALES = ['en', 'uk', 'es', 'fr', 'de', 'it', 'pt', 'ru', 'zh', 'ja', 'pl', 'vi'] as const;
@@ -518,13 +519,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         ['x-default', `${baseUrl}/en/${COPY.en.slug}`],
       ]),
     },
-    openGraph: {
+    ...buildStaticPageSocialMetadata({
       title: meta.title,
       description: meta.description,
-      url: canonical,
-      siteName: 'generatepasswordto.me',
+      canonical,
       type: 'article',
-    },
+      imageAlt: 'Password security statistics 2026',
+    }),
     robots: { index: true, follow: true },
   };
 }

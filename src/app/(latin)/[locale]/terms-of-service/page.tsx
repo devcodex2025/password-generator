@@ -6,6 +6,7 @@ import { getStaticPageCopy, STATIC_PAGE_LOCALES } from '@/lib/static-pages-i18n'
 import { LEGAL_COPY } from '@/lib/legal-i18n';
 import { homeHref } from '@/lib/locale-links';
 import { getLegalMetaDescription } from '@/lib/legal-meta';
+import { buildStaticPageSocialMetadata } from '@/lib/static-page-metadata';
 
 const baseUrl = 'https://www.generatepasswordto.me';
 const supportedLangs = ['en', 'uk', 'es', 'fr', 'de', 'it', 'pt', 'ru', 'zh', 'ja', 'pl', 'vi'];
@@ -35,13 +36,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         'x-default': `${baseUrl}/en/terms-of-service`,
       },
     },
-    openGraph: {
+    ...buildStaticPageSocialMetadata({
       title: copy.termsOfService,
       description: metaDescription,
-      url: canonical,
-      siteName: 'generatepasswordto.me',
-      type: 'website',
-    },
+      canonical,
+    }),
     robots: {
       index: true,
       follow: true,
