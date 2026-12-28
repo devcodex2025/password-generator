@@ -31,18 +31,18 @@ const PAGE_UPDATED = {
  * src/content/articles.ts; the unit test fails on drift.
  */
 const ARTICLE_UPDATED = {
-  'how-to-create-strong-passwords': '2026-11-07',
-  'password-manager-vs-manual-storage': '2026-11-07',
-  'passphrase-vs-password-entropy': '2026-11-07',
-  'nist-800-63b-password-rules': '2026-11-07',
-  'pci-dss-password-requirements': '2026-11-07',
-  'what-to-do-after-password-breach': '2026-11-07',
-  'two-factor-authentication-basics': '2026-11-07',
-  'common-password-mistakes': '2026-11-07',
-  'team-password-policy-template': '2026-11-07',
-  'secure-password-generator-guide': '2026-11-07',
-  'vpn-security-privacy-guide': '2026-11-07',
-  'wifi-password-guide': '2026-11-07',
+  'how-to-create-strong-passwords': '2026-12-28',
+  'password-manager-vs-manual-storage': '2026-12-28',
+  'passphrase-vs-password-entropy': '2026-12-28',
+  'nist-800-63b-password-rules': '2026-12-28',
+  'pci-dss-password-requirements': '2026-12-28',
+  'what-to-do-after-password-breach': '2026-12-28',
+  'two-factor-authentication-basics': '2026-12-28',
+  'common-password-mistakes': '2026-12-28',
+  'team-password-policy-template': '2026-12-28',
+  'secure-password-generator-guide': '2026-12-28',
+  'vpn-security-privacy-guide': '2026-12-28',
+  'wifi-password-guide': '2026-12-28',
 };
 
 const LOCALE_SEGMENT = /^[a-z]{2}$/;

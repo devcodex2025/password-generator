@@ -1,4 +1,5 @@
 import { ARTICLE_CATALOG, getArticleBySlug, getArticleContentLocale, getLocalizedArticle } from '@/content/articles';
+import { getArticleSources, type ArticleSource } from '@/content/article-sources';
 import { getMongoDb } from '@/lib/mongodb';
 import { getPostgresPool } from '@/lib/postgres';
 import { normalizeLocale } from '@/lib/locale-normalize';
@@ -16,6 +17,7 @@ export interface GuideArticleDTO {
   seoTitle: string;
   seoDescription: string;
   keywords: string[];
+  sources: ArticleSource[];
   sections: Array<{
     heading: string;
     paragraphs: string[];
@@ -119,6 +121,7 @@ class JsonContentRepository implements ContentRepository {
         seoTitle: localized.seoTitle,
         seoDescription: localized.seoDescription,
         keywords: localized.keywords,
+        sources: getArticleSources(article.slug, contentLocale),
         sections: localized.sections,
       }];
     });
@@ -149,6 +152,7 @@ class JsonContentRepository implements ContentRepository {
       seoTitle: localized.seoTitle,
       seoDescription: localized.seoDescription,
       keywords: localized.keywords,
+      sources: getArticleSources(article.slug, contentLocale),
       sections: localized.sections,
     };
   }
@@ -296,6 +300,7 @@ export class DatabaseContentRepository implements ContentRepository {
       seoTitle: row.seo_title,
       seoDescription: row.seo_description,
       keywords: row.keywords || [],
+      sources: getArticleSources(row.slug, effectiveLocale),
       sections: row.sections_json || [],
     }));
   }
@@ -334,6 +339,7 @@ export class DatabaseContentRepository implements ContentRepository {
       seoTitle: row.seo_title,
       seoDescription: row.seo_description,
       keywords: row.keywords || [],
+      sources: getArticleSources(row.slug, effectiveLocale),
       sections: row.sections_json || [],
     };
   }
@@ -405,6 +411,7 @@ class MongoContentRepository implements ContentRepository {
         seoTitle: doc.seoTitle,
         seoDescription: doc.seoDescription,
         keywords: doc.keywords || [],
+        sources: getArticleSources(doc.slug, effectiveLocale),
         sections,
       };
     });
@@ -445,6 +452,7 @@ class MongoContentRepository implements ContentRepository {
       seoTitle: doc.seoTitle,
       seoDescription: doc.seoDescription,
       keywords: doc.keywords || [],
+      sources: getArticleSources(doc.slug, effectiveLocale),
       sections,
     };
   }

@@ -17,6 +17,7 @@ type GuideUiCopy = {
   minRead: (minutes: number) => string;
   updatedLabel: string;
   authorLabel: string;
+  referencesLabel: string;
   loadingLabel: string;
 };
 
@@ -25,72 +26,84 @@ const GUIDE_UI_COPY: Record<string, GuideUiCopy> = {
     minRead: (minutes) => `${minutes} min read`,
     updatedLabel: 'Updated',
     authorLabel: 'Author',
+    referencesLabel: 'References',
     loadingLabel: 'Loading...',
   },
   uk: {
     minRead: (minutes) => `${minutes} хв читання`,
     updatedLabel: 'Оновлено',
     authorLabel: 'Автор',
+    referencesLabel: 'Джерела',
     loadingLabel: 'Завантаження...',
   },
   es: {
     minRead: (minutes) => `${minutes} min de lectura`,
     updatedLabel: 'Actualizado',
     authorLabel: 'Autor',
+    referencesLabel: 'Referencias',
     loadingLabel: 'Cargando...',
   },
   fr: {
     minRead: (minutes) => `${minutes} min de lecture`,
     updatedLabel: 'Mis à jour',
     authorLabel: 'Auteur',
+    referencesLabel: 'Références',
     loadingLabel: 'Chargement...',
   },
   de: {
     minRead: (minutes) => `${minutes} Min. Lesezeit`,
     updatedLabel: 'Aktualisiert',
     authorLabel: 'Autor',
+    referencesLabel: 'Quellen',
     loadingLabel: 'Wird geladen...',
   },
   it: {
     minRead: (minutes) => `${minutes} min di lettura`,
     updatedLabel: 'Aggiornato',
     authorLabel: 'Autore',
+    referencesLabel: 'Riferimenti',
     loadingLabel: 'Caricamento...',
   },
   pt: {
     minRead: (minutes) => `${minutes} min de leitura`,
     updatedLabel: 'Atualizado',
     authorLabel: 'Autor',
+    referencesLabel: 'Referências',
     loadingLabel: 'Carregando...',
   },
   ru: {
     minRead: (minutes) => `${minutes} мин чтения`,
     updatedLabel: 'Обновлено',
     authorLabel: 'Автор',
+    referencesLabel: 'Источники',
     loadingLabel: 'Загрузка...',
   },
   zh: {
     minRead: (minutes) => `阅读 ${minutes} 分钟`,
     updatedLabel: '更新于',
     authorLabel: '作者',
+    referencesLabel: '参考资料',
     loadingLabel: '加载中...',
   },
   ja: {
     minRead: (minutes) => `読了 ${minutes} 分`,
     updatedLabel: '更新日',
     authorLabel: '著者',
+    referencesLabel: '参考資料',
     loadingLabel: '読み込み中...',
   },
   pl: {
     minRead: (minutes) => `${minutes} min czytania`,
     updatedLabel: 'Zaktualizowano',
     authorLabel: 'Autor',
+    referencesLabel: 'Źródła',
     loadingLabel: 'Ładowanie...',
   },
   vi: {
     minRead: (minutes) => `${minutes} phút đọc`,
     updatedLabel: 'Cập nhật',
     authorLabel: 'Tác giả',
+    referencesLabel: 'Tài liệu tham khảo',
     loadingLabel: 'Đang tải...',
   },
 };
