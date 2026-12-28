@@ -261,6 +261,56 @@ function main() {
     }
   }
 
+  const llmsPath = path.resolve(ROOT, 'public/llms.txt');
+  if (!fs.existsSync(llmsPath)) {
+    errors.push('public/llms.txt: missing');
+  } else {
+    const llms = fs.readFileSync(llmsPath, 'utf8');
+    if (/\/ua(?:\b|[/?#])/i.test(llms)) {
+      errors.push('public/llms.txt: contains legacy /ua path');
+    }
+    if (/11 languages/i.test(llms)) {
+      errors.push('public/llms.txt: contains stale "11 languages" claim');
+    }
+    if (/22 practical/i.test(llms)) {
+      errors.push('public/llms.txt: contains stale "22 practical" claim');
+    }
+    if (!/attribution/i.test(llms)) {
+      errors.push('public/llms.txt: missing attribution/citation policy');
+    }
+    for (const locale of supported) {
+      if (!llms.includes(`/${locale}`)) {
+        errors.push(`public/llms.txt: missing locale link /${locale}`);
+      }
+    }
+    const linkPattern = /\[[^\]]*\]\(([^)]+)\)/g;
+    let match;
+    while ((match = linkPattern.exec(llms)) !== null) {
+      const target = match[1].trim().split(/\s+/)[0];
+      if (/^(https?:|mailto:|#)/i.test(target)) continue;
+      const publicRoot = path.resolve(ROOT, 'public');
+      const resolved = path.resolve(publicRoot, target.replace(/^\/+/, ''));
+      if (!resolved.startsWith(publicRoot) || !fs.existsSync(resolved)) {
+        errors.push(`public/llms.txt: relative link target missing in public/: ${target}`);
+      }
+    }
+  }
+
+  const aiPath = path.resolve(ROOT, 'public/.well-known/ai.txt');
+  if (!fs.existsSync(aiPath)) {
+    errors.push('public/.well-known/ai.txt: missing');
+  } else if (!/attribution/i.test(fs.readFileSync(aiPath, 'utf8'))) {
+    errors.push('public/.well-known/ai.txt: missing attribution policy');
+  }
+
+  const robotsPath = path.resolve(ROOT, 'public/robots.txt');
+  if (fs.existsSync(robotsPath)) {
+    const robots = fs.readFileSync(robotsPath, 'utf8');
+    if (!/Sitemap:\s*https:\/\/www\.generatepasswordto\.me\/sitemap\.xml/i.test(robots)) {
+      errors.push('public/robots.txt: missing canonical Sitemap directive');
+    }
+  }
+
   if (errors.length > 0) {
     console.error('SEO locale check failed:\n');
     for (const error of errors) {

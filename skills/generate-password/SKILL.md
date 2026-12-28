@@ -74,7 +74,7 @@ const result = generate({ mode: 'chars', passwordLength: 20, selectedStandard: '
 node scripts/generate-password.mjs --length 20 --standard nist
 
 # Write to a local file
-node scripts/generate-password.mjs --length 24 --standard pci --out C:\Users\karbi\AppData\Local\Temp\opencode\result.txt
+node scripts/generate-password.mjs --length 24 --standard pci --out ./result.txt
 
 # Explicit plaintext (opt-in)
 node scripts/generate-password.mjs --length 16 --plaintext

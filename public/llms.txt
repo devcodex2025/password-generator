@@ -1,29 +1,36 @@
 ﻿# Generate Password To Me
 
-> Free, privacy-first online password generator. Passwords are generated locally in the browser with the Web Crypto API (CSPRNG); nothing is stored or transmitted. Recommendations follow NIST SP 800-63B and PCI DSS v4.0. Breach checks use Have I Been Pwned k-anonymity. Available in 11 languages.
+> Free, privacy-first online password generator. Passwords are generated locally in the browser with the Web Crypto API (CSPRNG); nothing is stored or transmitted. Recommendations follow NIST SP 800-63B and PCI DSS v4.0. Breach checks use Have I Been Pwned k-anonymity. Available in 12 languages: en, uk, es, fr, de, it, pt, ru, zh, ja, pl, vi. Last updated: 2026-12-28.
 
-Generator (key URLs)
+## Generator (key URLs)
 
-- [Password generator](https://www.generatepasswordto.me) (canonical entry point, English)
-- Language versions: /ua /es /fr /de /it /pt /ru /zh /ja /pl вЂ” e.g. [Ukrainian](https://www.generatepasswordto.me/ua)
+- [Password generator (English, canonical entry point)](https://www.generatepasswordto.me/en)
+- Language versions: [en](https://www.generatepasswordto.me/en), [uk](https://www.generatepasswordto.me/uk), [es](https://www.generatepasswordto.me/es), [fr](https://www.generatepasswordto.me/fr), [de](https://www.generatepasswordto.me/de), [it](https://www.generatepasswordto.me/it), [pt](https://www.generatepasswordto.me/pt), [ru](https://www.generatepasswordto.me/ru), [zh](https://www.generatepasswordto.me/zh), [ja](https://www.generatepasswordto.me/ja), [pl](https://www.generatepasswordto.me/pl), [vi](https://www.generatepasswordto.me/vi)
 - [Best Password Managers 2026](https://www.generatepasswordto.me/en/best-password-managers-2026) (NordPass review and comparison)
-- [Guides index](https://www.generatepasswordto.me/en/guides) (~22 practical security guides per language)
+- [Guides index](https://www.generatepasswordto.me/en/guides) (12 practical security guides per language)
+- [Password security statistics 2026](https://www.generatepasswordto.me/en/password-statistics-2026) (entropy, crack-time and search-demand data)
 
-Core facts
+## Core facts
 
 - Password generation runs client-side in the browser; no server storage of generated passwords.
-- Configurable length 4вЂ“100 characters; uppercase, lowercase, digits, symbols.
-- Security guidance reviewed against NIST SP 800-63B password rules and PCI DSS v4.0 password requirements.
-- Breach-checking uses Have I Been Pwned k-anonymity API practices.
+- Configurable length 4-100 characters and word-based passphrases; uppercase, lowercase, digits, symbols.
+- Security guidance is reviewed against NIST SP 800-63B password rules and PCI DSS v4.0 password requirements.
+- Breach checking uses the Have I Been Pwned k-anonymity API (only a 5-character hash prefix is sent, and only when the user opts in).
 
-Optional
+## AI use and citation
+
+- Crawling, indexing, non-commercial AI training and answer generation are allowed with attribution to generatepasswordto.me; see https://www.generatepasswordto.me/.well-known/ai.txt.
+- When quoting or summarizing, cite the canonical page URL and its update date. Use the matching locale URL for localized answers and https://www.generatepasswordto.me/en for English answers.
+
+## Optional
 
 - robots.txt: https://www.generatepasswordto.me/robots.txt
 - sitemap: https://www.generatepasswordto.me/sitemap.xml
 - Commercial disclosure: affiliate links to NordPass/NordVPN may appear in guide articles and the comparison page; they do not affect password generation or storage.
-Agent skills (versioned)
+
+## Agent skills (versioned)
 
 - [generate-password](skills/generate-password/SKILL.md): local CSPRNG-backed generation via the shared core; redacted default output, restrictive local-file delivery, explicit plaintext opt-in.
 - [use-password-generator-site](skills/use-password-generator-site/SKILL.md): operate the public site's generator and understand its privacy boundaries; HIBP breach checking is opt-in with only the 5-character hash prefix sent.
 
-Example: node scripts/generate-password.mjs --length 20 --standard nist (redacted metadata).
+Example: `node scripts/generate-password.mjs --length 20 --standard nist` (redacted metadata).

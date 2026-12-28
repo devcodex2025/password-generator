@@ -23,7 +23,7 @@ Phrases such as "use the generator site", "operate the website generator", "rege
 
 ## Canonical site and locales
 
-- Canonical: https://www.generatepasswordto.me (English). Locale prefixes: `/ua`, `/es`, `/fr`, `/de`, `/it`, `/pt`, `/ru`, `/zh`, `/ja`, `/pl`.
+- Canonical English entry point: https://www.generatepasswordto.me/en (the root URL redirects to `/en`). Locale prefixes: `/en`, `/uk`, `/es`, `/fr`, `/de`, `/it`, `/pt`, `/ru`, `/zh`, `/ja`, `/pl`, `/vi`.
 - Generator runs client-side; no server storage of generated passwords.
 
 ## Operating the generator
@@ -53,8 +53,8 @@ Phrases such as "use the generator site", "operate the website generator", "rege
 
 ## Examples
 
-- English: open https://www.generatepasswordto.me, set length/standard, click generate, copy the result, verify nothing was sent to the server.
-- Ukrainian: відкрийте https://www.generatepasswordto.me/ua, встановіть параметри, перегенерацію, копію або download — лише за явним запитом користувача.
+- English: open https://www.generatepasswordto.me/en, set length/standard, click generate, copy the result, verify nothing was sent to the server.
+- Ukrainian: відкрийте https://www.generatepasswordto.me/uk, встановіть параметри, перегенерацію, копію або download — лише за явним запитом користувача.
 
 ## Installation and verification
 
@@ -67,7 +67,7 @@ Use the local runner as the reproducible local-generation path; browser/agent ho
 
 ## Ukrainian quick start
 
-Відкрийте https://www.generatepasswordto.me/ua, встановіть параметри генератора, перегенерацію або серію — тільки за явним запитом. Не вставляйте паролі у чат, не зберігайте їх.
+Відкрийте https://www.generatepasswordto.me/uk, встановіть параметри генератора, перегенерацію або серію — тільки за явним запитом. Не вставляйте паролі у чат, не зберігайте їх.
 
 ## Notes
 
