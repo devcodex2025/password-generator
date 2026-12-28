@@ -646,7 +646,7 @@ export const LEGAL_COPY: Record<string, LegalCopy> = {
     },
     terms: {
       intro:
-        '本条款说明您如何使用 Generate Password To Me。访问本站或使用生成器即表示您同意这些条款。如不同意，请勿使用本服务。',
+        '本条款说明您如何使用 Generate Password To Me。访问本站或使用生成器即表示您同意这些条款。请在开始使用前仔细阅读本条款；如不同意，请勿使用本服务。',
       sections: [
         {
           heading: '接受与范围',

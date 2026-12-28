@@ -279,7 +279,7 @@ export const zh: LocalizedArticleContent = {
   title: '双因素认证(2FA)基础知识',
   excerpt: '2FA如何工作，为什么仅密码不够，以及选择正确方法的实用指南：SMS、TOTP、FIDO2/WebAuthn和硬件密钥。',
   seoTitle: '2FA基础：双因素认证实用指南 | generatepasswordto.me',
-  seoDescription: '2FA如何工作，为什么仅密码不够，以及选择正确方法的实用指南：SMS、TOTP、FIDO2/WebAuthn和硬件密钥。',
+  seoDescription: '2FA如何工作，为什么仅密码不够，以及选择正确方法的实用指南：比较SMS、TOTP、FIDO2/WebAuthn和硬件安全密钥，并提供账户保护与设置最佳实践。',
   keywords: ['双因素认证', '2FA指南', 'TOTP对比SMS', 'FIDO2安全密钥', 'WebAuthn详解', '多因素认证'],
   sections: [
     { heading: '为什么仅密码不够', paragraphs: ['即使足够强的密码也可能被钓鱼或服务器泄露捕获。2FA添加了需要物理持有的第二层。', '启用2FA后，拥有您密码的攻击者仍需要第二因素。', '三个认证因素：知识（密码）、持有（手机、密钥）、固有（生物特征）。'] },
@@ -295,7 +295,7 @@ export const ja: LocalizedArticleContent = {
   title: '二要素認証(2FA)の基礎知識',
   excerpt: '2FAの仕組み、パスワードだけでは不十分な理由、正しい方法の選び方：SMS、TOTP、FIDO2/WebAuthnとハードウェアキー。',
   seoTitle: '2FA基礎：二要素認証実践ガイド | generatepasswordto.me',
-  seoDescription: '完全な2FAガイド。 SMS、TOTP、FIDO2/WebAuthn、ハードウェアキーを比較。 パスワード以上のアカウント保護を。',
+  seoDescription: '完全な2FAガイド。SMS、TOTP、FIDO2/WebAuthn、ハードウェアキーを比較し、パスワード以上のアカウント保護を実現するための設定手順と選び方を解説します。',
   keywords: ['二要素認証', '2FAガイド', 'TOTP対SMS', 'FIDO2セキュリティキー', 'WebAuthn解説', '多要素認証'],
   sections: [
     { heading: 'なぜパスワードだけでは不十分か', paragraphs: ['どんなに強いパスワードでもフィッシングやサーバー漏洩で捕捉されます。2FAは物理的な所持を必要とする層を追加します。', '2FA有効時、パスワードを持つ攻撃者はまだ第二要素が必要です。', '3つの要素：知識（パスワード）、所持（電話、キー）、固有性（生体認証）。'] },
@@ -310,8 +310,8 @@ export const ja: LocalizedArticleContent = {
 export const pl: LocalizedArticleContent = {
   title: 'Podstawy uwierzytelniania dwuskładnikowego (2FA)',
   excerpt: 'Jak działa 2FA, dlaczego same hasła nie wystarczą, i praktyczny przewodnik wyboru metody: SMS, TOTP, FIDO2/WebAuthn i klucze sprzętowe. Nawet idealne hasło może zostać przechwycone przez phishing lub wyciek serwera.',
-  seoTitle: 'Podstawy uwierzytelniania dwuskładnikowego (2FA): przewodnik 2FA',
-  seoDescription: 'Jak działa 2FA, dlaczego same hasła nie wystarczą, i praktyczny przewodnik wyboru metody: SMS, TOTP, FIDO2/WebAuthn i klucze sprzętowe. Utwórz unikalne hasło w.',
+  seoTitle: 'Podstawy uwierzytelniania dwuskładnikowego (2FA)',
+  seoDescription: 'Jak działa 2FA, dlaczego same hasła nie wystarczą, i praktyczny przewodnik wyboru metody: SMS, TOTP, FIDO2/WebAuthn i klucze sprzętowe.',
   keywords: ['uwierzytelnianie dwuskładnikowe', 'przewodnik 2FA', 'TOTP vs SMS', 'klucze bezpieczeństwa FIDO2', 'WebAuthn wyjaśnione', 'uwierzytelnianie wieloskładnikowe'],
   sections: [
     { heading: 'Dlaczego same hasła nie wystarczą', paragraphs: ['Nawet idealne hasło może zostać przechwycone przez phishing lub wyciek serwera. 2FA dodaje warstwę wymagającą fizycznego posiadania.', 'Z włączonym 2FA atakujący z Twoim hasłem wciąż potrzebuje drugiego czynnika.', 'Trzy czynniki: wiedza (hasło), posiadanie (telefon, klucz), cecha (biometria).'] },

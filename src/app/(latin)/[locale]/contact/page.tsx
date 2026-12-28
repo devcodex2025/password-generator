@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const contactMeta = CONTACT_COPY[locale] ?? CONTACT_COPY.en;
   const canonical = `${baseUrl}/${locale}/contact`;
   return {
-    title: copy.contact,
-    description: contactMeta.intro.slice(0, 158),
+    title: copy.contactMetaTitle,
+    description: contactMeta.metaDescription,
     alternates: {
       canonical,
       languages: {
@@ -37,8 +37,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       },
     },
     openGraph: {
-      title: copy.contact,
-      description: contactMeta.intro.slice(0, 158),
+      title: copy.contactMetaTitle,
+      description: contactMeta.metaDescription,
       url: canonical,
       siteName: 'generatepasswordto.me',
       type: 'website',

@@ -252,7 +252,7 @@ export const es: LocalizedArticleContent = {
 export const fr: LocalizedArticleContent = {
   title: 'Phrase secrète vs mot de passe : entropie et sécurité expliquées',
   excerpt: 'Comprenez les mathématiques derrière l\'entropie des mots de passe et apprenez quand les phrases secrètes surpassent les mots de passe traditionnels.',
-  seoTitle: 'Phrase secrète vs mot de passe : entropie et sécurité expliquées',
+  seoTitle: 'Phrase secrète vs mot de passe : entropie et sécurité',
   seoDescription: 'Analyse approfondie des phrases secrètes vs mots de passe. Utilisez le générateur pour créer un mot de passe unique et conservez-le en sécurité.',
   keywords: ['phrase secrète vs mot de passe', 'entropie mot de passe expliquée', 'phrase diceware', 'sécurité phrase secrète', 'calcul bits entropie', 'mathématiques force mot de passe'],
   sections: [
@@ -517,7 +517,7 @@ export const vi: LocalizedArticleContent = {
   title: 'Cụm mật khẩu và mật khẩu: entropy và bảo mật',
   excerpt:
     'Hiểu phép toán đằng sau entropy mật khẩu và khi nào cụm mật khẩu vượt trội mật khẩu thường. Gồm cách tính entropy, phương pháp Diceware và khuyến nghị thực tế.',
-  seoTitle: 'Cụm mật khẩu và mật khẩu: entropy và bảo mật: mật khẩu mạnh nhất',
+  seoTitle: 'Cụm mật khẩu và mật khẩu: entropy và bảo mật',
   seoDescription:
     'Hiểu phép toán đằng sau entropy mật khẩu và khi nào cụm mật khẩu vượt trội mật khẩu thường. Gồm cách tính entropy, phương pháp Diceware và khuyến nghị thực tế.',
   keywords: [

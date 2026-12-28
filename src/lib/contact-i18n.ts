@@ -5,6 +5,7 @@ export type ContactFaq = {
 
 export type ContactCopy = {
   intro: string;
+  metaDescription: string;
   before: string;
   faq: ContactFaq[];
 };
@@ -14,6 +15,7 @@ export const CONTACT_COPY: Record<string, ContactCopy> = {
   en: {
     intro:
       'Use this page for questions about the generator, privacy, content corrections, partnership requests, or security reports. We read every message and usually reply within 1–3 business days. Please do not include real passwords, recovery codes, or other secrets.',
+    metaDescription: 'Contact Generate Password To Me about the generator, privacy, content corrections, partnerships, or security reports. We usually reply within 1–3 business days.',
     before:
       'To help us answer faster, include the page URL, your browser and device, and the steps that led to the issue. For security reports, describe the impact and how to reproduce it without sharing live credentials.',
     faq: [
@@ -52,6 +54,7 @@ export const CONTACT_COPY: Record<string, ContactCopy> = {
   uk: {
     intro:
       'Ця сторінка для питань про генератор, приватність, виправлення контенту, партнерство або повідомлень про вразливості. Ми читаємо кожне повідомлення і зазвичай відповідаємо протягом 1–3 робочих днів. Будь ласка, не надсилайте справжні паролі, коди відновлення чи інші секрети.',
+    metaDescription: 'Зв’яжіться з Generate Password To Me щодо генератора, приватності, контенту, партнерства або безпеки. Зазвичай відповідаємо за 1–3 робочі дні.',
     before:
       'Щоб ми відповіли швидше, вкажіть URL сторінки, браузер і пристрій, а також кроки, які привели до проблеми. Для звітів про безпеку опишіть вплив і спосіб відтворення без реальних облікових даних.',
     faq: [
@@ -90,6 +93,7 @@ export const CONTACT_COPY: Record<string, ContactCopy> = {
   ru: {
     intro:
       'Эта страница для вопросов о генераторе, приватности, исправлений контента, партнёрства или сообщений об уязвимостях. Мы читаем каждое сообщение и обычно отвечаем в течение 1–3 рабочих дней. Пожалуйста, не присылайте настоящие пароли, коды восстановления или другие секреты.',
+    metaDescription: 'Свяжитесь с Generate Password To Me по вопросам генератора, конфиденциальности, контента, партнёрства или безопасности. Отвечаем за 1–3 рабочих дня.',
     before:
       'Чтобы мы ответили быстрее, укажите URL страницы, браузер и устройство, а также шаги, которые привели к проблеме. Для отчётов о безопасности опишите влияние и способ воспроизведения без реальных учётных данных.',
     faq: [
@@ -128,6 +132,7 @@ export const CONTACT_COPY: Record<string, ContactCopy> = {
   es: {
     intro:
       'Usa esta página para preguntas sobre el generador, privacidad, correcciones de contenido, colaboraciones o informes de seguridad. Leemos todos los mensajes y solemos responder en 1–3 días hábiles. No incluyas contraseñas reales, códigos de recuperación ni otros secretos.',
+    metaDescription: 'Contacta con Generate Password To Me sobre el generador, privacidad, correcciones, colaboraciones o seguridad. Respondemos en 1–3 días laborables.',
     before:
       'Para ayudarnos a responder más rápido, incluye la URL, tu navegador y dispositivo, y los pasos que provocaron el problema. En informes de seguridad, describe el impacto y cómo reproducirlo sin compartir credenciales reales.',
     faq: [
@@ -166,6 +171,7 @@ export const CONTACT_COPY: Record<string, ContactCopy> = {
   fr: {
     intro:
       'Cette page concerne les questions sur le générateur, la confidentialité, les corrections de contenu, les partenariats ou les signalements de sécurité. Nous lisons chaque message et répondons généralement sous 1 à 3 jours ouvrés. N’incluez pas de mots de passe réels, de codes de récupération ni d’autres secrets.',
+    metaDescription: 'Contactez Generate Password To Me pour le générateur, la confidentialité, les corrections, les partenariats ou la sécurité. Réponse sous 1 à 3 jours ouvrés.',
     before:
       'Pour nous aider à répondre plus vite, indiquez l’URL, votre navigateur et appareil, ainsi que les étapes du problème. Pour un signalement de sécurité, décrivez l’impact et la reproduction sans partager d’identifiants réels.',
     faq: [
@@ -204,6 +210,7 @@ export const CONTACT_COPY: Record<string, ContactCopy> = {
   de: {
     intro:
       'Diese Seite ist für Fragen zum Generator, Datenschutz, Inhaltskorrekturen, Partnerschaften oder Sicherheitsmeldungen. Wir lesen jede Nachricht und antworten in der Regel innerhalb von 1–3 Werktagen. Bitte senden Sie keine echten Passwörter, Wiederherstellungscodes oder andere Geheimnisse.',
+    metaDescription: 'Kontaktieren Sie Generate Password To Me bei Fragen zu Generator, Datenschutz, Korrekturen, Partnerschaften oder Sicherheit. Antwort in 1–3 Werktagen.',
     before:
       'Damit wir schneller antworten können, nennen Sie die URL, Browser und Gerät sowie die Schritte zum Problem. Bei Sicherheitsmeldungen beschreiben Sie Auswirkung und Reproduktion ohne echte Zugangsdaten.',
     faq: [
@@ -242,6 +249,7 @@ export const CONTACT_COPY: Record<string, ContactCopy> = {
   it: {
     intro:
       'Questa pagina è per domande sul generatore, privacy, correzioni di contenuto, partnership o segnalazioni di sicurezza. Leggiamo ogni messaggio e di solito rispondiamo entro 1–3 giorni lavorativi. Non includere password reali, codici di recupero o altri segreti.',
+    metaDescription: 'Contatta Generate Password To Me per il generatore, privacy, correzioni, partnership o segnalazioni di sicurezza. Rispondiamo in 1–3 giorni lavorativi.',
     before:
       'Per aiutarci a rispondere più in fretta, indica l’URL, browser e dispositivo e i passaggi che hanno causato il problema. Per la sicurezza, descrivi impatto e riproduzione senza credenziali reali.',
     faq: [
@@ -280,6 +288,7 @@ export const CONTACT_COPY: Record<string, ContactCopy> = {
   pt: {
     intro:
       'Esta página é para dúvidas sobre o gerador, privacidade, correções de conteúdo, parcerias ou relatos de segurança. Lemos todas as mensagens e costumamos responder em 1–3 dias úteis. Não inclua senhas reais, códigos de recuperação ou outros segredos.',
+    metaDescription: 'Fale com Generate Password To Me sobre o gerador, privacidade, correções de conteúdo, parcerias ou relatos de segurança. Respondemos em 1–3 dias úteis.',
     before:
       'Para ajudar na resposta, inclua a URL, navegador e dispositivo, e os passos que levaram ao problema. Em relatos de segurança, descreva o impacto e a reprodução sem compartilhar credenciais reais.',
     faq: [
@@ -318,6 +327,7 @@ export const CONTACT_COPY: Record<string, ContactCopy> = {
   pl: {
     intro:
       'Ta strona służy do pytań o generator, prywatność, poprawki treści, współpracę lub zgłoszenia bezpieczeństwa. Czytamy każdą wiadomość i zwykle odpowiadamy w ciągu 1–3 dni roboczych. Nie przesyłaj prawdziwych haseł, kodów odzyskiwania ani innych sekretów.',
+    metaDescription: 'Skontaktuj się z Generate Password To Me w sprawie generatora, prywatności, treści, współpracy lub bezpieczeństwa. Odpowiadamy w 1–3 dni robocze.',
     before:
       'Abyśmy odpowiedzieli szybciej, podaj URL strony, przeglądarkę i urządzenie oraz kroki prowadzące do problemu. W zgłoszeniach bezpieczeństwa opisz wpływ i sposób odtworzenia bez prawdziwych danych logowania.',
     faq: [
@@ -356,6 +366,7 @@ export const CONTACT_COPY: Record<string, ContactCopy> = {
   zh: {
     intro:
       '本页用于咨询生成器、隐私、内容更正、合作或报告安全问题。我们会阅读每一条消息，通常在 1–3 个工作日内回复。请勿发送真实密码、恢复码或其他机密信息。',
+    metaDescription: '联系 Generate Password To Me，咨询密码生成器、隐私政策、内容更正、合作或报告安全问题。我们通常会在 1–3 个工作日内回复，请勿发送真实密码或敏感凭据。',
     before:
       '为帮助我们更快回复，请提供页面 URL、浏览器和设备，以及导致问题的步骤。安全报告请描述影响和复现方法，不要提供真实凭据。',
     faq: [
@@ -393,6 +404,7 @@ export const CONTACT_COPY: Record<string, ContactCopy> = {
   ja: {
     intro:
       'このページは、生成ツール、プライバシー、内容の訂正、提携、セキュリティ報告に関するお問い合わせ用です。すべてのメッセージを読み、通常 1〜3 営業日以内に返信します。実際のパスワード、復旧コード、その他の秘密情報は送らないでください。',
+    metaDescription: 'Generate Password To Me へのお問い合わせページです。パスワード生成やプライバシー、内容訂正、提携、セキュリティ報告についてご連絡ください。',
     before:
       '迅速に回答するため、ページの URL、ブラウザと端末、問題に至った手順をお知らせください。セキュリティ報告では、実際の認証情報を含めず、影響と再現方法を記載してください。',
     faq: [
@@ -430,6 +442,7 @@ export const CONTACT_COPY: Record<string, ContactCopy> = {
   vi: {
     intro:
       'Trang này dành cho câu hỏi về công cụ tạo mật khẩu, quyền riêng tư, chỉnh sửa nội dung, hợp tác hoặc báo cáo bảo mật. Chúng tôi đọc mọi tin nhắn và thường trả lời trong 1–3 ngày làm việc. Vui lòng không gửi mật khẩu thật, mã khôi phục hoặc bí mật khác.',
+    metaDescription: 'Liên hệ Generate Password To Me về trình tạo mật khẩu, quyền riêng tư, nội dung, hợp tác hoặc báo cáo bảo mật. Chúng tôi phản hồi trong 1–3 ngày làm việc.',
     before:
       'Để chúng tôi trả lời nhanh hơn, hãy nêu URL, trình duyệt và thiết bị, cùng các bước dẫn đến sự cố. Với báo cáo bảo mật, mô tả tác động và cách tái hiện mà không chia sẻ thông tin đăng nhập thật.',
     faq: [

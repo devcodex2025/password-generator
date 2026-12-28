@@ -7,6 +7,7 @@ export type StaticPageCopy = {
   privacyPolicy: string;
   termsOfService: string;
   contact: string;
+  contactMetaTitle: string;
   privacyTitle: string;
   privacyIntro: string;
   privacyBullets: string[];
@@ -25,6 +26,7 @@ const COPY: Record<StaticPageLocale, StaticPageCopy> = {
     privacyPolicy: 'Privacy Policy',
     termsOfService: 'Terms of Service',
     contact: 'Contact',
+    contactMetaTitle: 'Contact Generate Password To Me',
     privacyTitle: 'Privacy Policy',
     privacyIntro: 'At the heart of this website is a commitment to protect your privacy. We collect only the technical data necessary to operate and maintain the site, to keep it secure, and to continuously improve the user experience. This includes non-personal metadata such as browser type, operating system, device configuration, session duration, page load performance, and error reporting. We do not store or log personal content entered into forms, and generated passwords are never retained on our servers. Cookies are limited to essential site functionality, session continuity, and user preference settings. We do not engage in advertising tracking, third-party profiling, or sales of personal information. You may review, adjust, or disable non-essential cookies at any time through your browser settings or via the site cookie controls. We design our data handling with privacy in mind, minimizing collection, avoiding unnecessary tracking, and ensuring that any information processed is handled securely, transparently, and within the bounds of applicable policies.',
     privacyBullets: [
@@ -53,6 +55,7 @@ const COPY: Record<StaticPageLocale, StaticPageCopy> = {
     privacyPolicy: 'Chính sách quyền riêng tư',
     termsOfService: 'Điều khoản sử dụng',
     contact: 'Liên hệ',
+    contactMetaTitle: 'Liên hệ Generate Password To Me',
     privacyTitle: 'Chính sách quyền riêng tư',
     privacyIntro: 'Chúng tôi tôn trọng quyền riêng tư của bạn và chỉ thu thập dữ liệu kỹ thuật cần thiết để vận hành, bảo vệ và cải thiện trang web: loại trình duyệt, hệ điều hành, cấu hình thiết bị, thời lượng phiên và báo cáo lỗi. Chúng tôi không lưu mật khẩu được tạo và không ghi lại nội dung bạn nhập vào biểu mẫu. Cookie chỉ dùng cho chức năng thiết yếu, duy trì phiên và tùy chọn người dùng. Bạn có thể quản lý hoặc xóa cookie bất cứ lúc nào trong trình duyệt hoặc qua bảng điều khiển cookie của trang.',
     privacyBullets: [
@@ -81,6 +84,7 @@ const COPY: Record<StaticPageLocale, StaticPageCopy> = {
     privacyPolicy: 'Політика конфіденційності',
     termsOfService: 'Умови використання',
     contact: 'Контакти',
+    contactMetaTitle: 'Контакти Generate Password To Me',
     privacyTitle: 'Політика конфіденційності',
     privacyIntro: 'Ми поважаємо вашу конфіденційність і збираємо лише ті технічні дані, які необхідні для роботи сайту, захисту безпеки та покращення взаємодії. Це включає неособисту інформацію, таку як тип браузера, операційна система, конфігурація пристрою, тривалість сеансу, швидкість завантаження сторінок та повідомлення про помилки, що допомагають нам контролювати доступність. Ми не зберігаємо і не реєструємо персональний вміст, введений у форми, і ніколи не зберігаємо згенеровані паролі на серверах. Куки використовуються лише для основних функцій сайту, підтримки сеансу та налаштувань користувача. Ми не застосовуємо відстеження для реклами, профілювання третіх сторін або продажу даних. Ви можете керувати неважливими файлами cookie в будь-який момент через налаштування браузера або інтерфейс сайту. Ми зосереджуємося на мінімізації збору даних, уникненні зайвого відстеження та безпечній, прозорій обробці інформації.',
     privacyBullets: [
@@ -109,6 +113,7 @@ const COPY: Record<StaticPageLocale, StaticPageCopy> = {
     privacyPolicy: 'Política de Privacidad',
     termsOfService: 'Términos del Servicio',
     contact: 'Contacto',
+    contactMetaTitle: 'Contacto con Generate Password To Me',
     privacyTitle: 'Política de Privacidad',
     privacyIntro: 'Respetamos tu privacidad y recopilamos únicamente los datos técnicos necesarios para operar el sitio, proteger la seguridad y mejorar el servicio. Esto incluye información no personal como el tipo de navegador, el sistema operativo, la configuración del dispositivo, la duración de la sesión, el rendimiento de las páginas y los eventos de error que nos ayudan a supervisar la disponibilidad. No registramos ni almacenamos el contenido personal ingresado en los formularios, y las contraseñas generadas nunca se retienen en nuestros servidores. Las cookies se limitan a la funcionalidad esencial del sitio, la continuidad de la sesión y las preferencias del usuario. No utilizamos seguimiento para publicidad, perfilado de terceros ni ventas de datos. Puedes revisar, ajustar u optar por no usar cookies no esenciales en cualquier momento a través de los ajustes del navegador o mediante los controles de cookies del sitio. Diseñamos nuestro tratamiento de datos con la privacidad en mente, minimizando la recolección, evitando el seguimiento innecesario y asegurando que cualquier información procesada se maneje con seguridad, transparencia y dentro de los límites de nuestras políticas aplicables.',
     privacyBullets: [
@@ -137,6 +142,7 @@ const COPY: Record<StaticPageLocale, StaticPageCopy> = {
     privacyPolicy: 'Politique de Confidentialité',
     termsOfService: 'Conditions d’Utilisation',
     contact: 'Contact',
+    contactMetaTitle: 'Contacter Generate Password To Me',
     privacyTitle: 'Politique de Confidentialité',
     privacyIntro: 'Nous respectons votre vie privée et collectons uniquement les données techniques minimales nécessaires au fonctionnement du site, à la protection de la sécurité et à l’amélioration de l’expérience utilisateur. Cela inclut des informations non personnelles telles que le type de navigateur, le système d’exploitation, la configuration de l’appareil, la durée de session, les performances des pages et les événements d’erreur qui nous aident à surveiller la disponibilité. Nous ne conservons ni ne partageons les données personnelles saisies dans les formulaires, et les mots de passe générés ne sont jamais stockés sur nos serveurs. Les cookies sont limités aux fonctionnalités essentielles du site, à la continuité de la session et aux préférences de l’utilisateur. Nous n’utilisons pas de suivi publicitaire, de profilage tiers ou de vente de données. Vous pouvez consulter, ajuster ou refuser les cookies non essentiels à tout moment via les paramètres de votre navigateur ou l’interface de gestion des cookies du site. Nous concevons notre gestion des données avec la confidentialité à l’esprit, en minimisant la collecte, en évitant le suivi inutile et en assurant que toute information traitée est gérée de manière sécurisée, transparente et conforme aux politiques applicables.',
     privacyBullets: [
@@ -165,6 +171,7 @@ const COPY: Record<StaticPageLocale, StaticPageCopy> = {
     privacyPolicy: 'Datenschutzerklärung',
     termsOfService: 'Nutzungsbedingungen',
     contact: 'Kontakt',
+    contactMetaTitle: 'Kontaktieren Sie Generate Password To Me',
     privacyTitle: 'Datenschutzerklärung',
     privacyIntro: 'Wir respektieren Ihre Privatsphäre und erfassen nur die minimalen technischen Daten, die für den Betrieb der Website, den Schutz der Sicherheit und die Verbesserung des Dienstes erforderlich sind. Dazu zählen nicht-personenbezogene Informationen wie Browsertyp, Betriebssystem, Gerätekonfiguration, Sitzungsdauer, Ladezeiten und Fehlerberichte. Wir speichern oder protokollieren keine persönlichen Inhalte, die in Formulare eingegeben werden, und generierte Passwörter werden niemals auf unseren Servern aufbewahrt. Cookies sind auf essenzielle Funktionen, Sitzungsmanagement und Benutzereinstellungen beschränkt. Wir verwenden kein Tracking für Werbung oder Profiling, verkaufen keine Daten und geben keine personenbezogenen Informationen an Dritte weiter. Sie behalten die Kontrolle über Ihre Cookies und können nicht-essenzielle Einstellungen jederzeit anpassen oder ablehnen. Unsere Datenverarbeitung folgt dem Prinzip der Datenminimierung, Transparenz und Sicherheit.',
     privacyBullets: [
@@ -193,6 +200,7 @@ const COPY: Record<StaticPageLocale, StaticPageCopy> = {
     privacyPolicy: 'Informativa sulla Privacy',
     termsOfService: 'Termini di Servizio',
     contact: 'Contatti',
+    contactMetaTitle: 'Contatta Generate Password To Me',
     privacyTitle: 'Informativa sulla Privacy',
     privacyIntro: 'Rispettiamo la tua privacy e raccogliamo solo i dati tecnici minimi necessari per il funzionamento del sito, la protezione della sicurezza e il miglioramento del servizio. Non conserviamo né condividiamo i dati personali inseriti nei moduli.',
     privacyBullets: [
@@ -217,6 +225,7 @@ const COPY: Record<StaticPageLocale, StaticPageCopy> = {
     privacyPolicy: 'Política de Privacidade',
     termsOfService: 'Termos de Serviço',
     contact: 'Contato',
+    contactMetaTitle: 'Fale com Generate Password To Me',
     privacyTitle: 'Política de Privacidade',
     privacyIntro: 'Respeitamos sua privacidade e coletamos apenas os dados técnicos mínimos necessários para operar o site, proteger a segurança e melhorar o serviço. Não armazenamos nem compartilhamos informações pessoais dos formulários.',
     privacyBullets: [
@@ -241,6 +250,7 @@ const COPY: Record<StaticPageLocale, StaticPageCopy> = {
     privacyPolicy: 'Политика конфиденциальности',
     termsOfService: 'Условия использования',
     contact: 'Контакты',
+    contactMetaTitle: 'Связаться с Generate Password To Me',
     privacyTitle: 'Политика конфиденциальности',
     privacyIntro: 'Мы уважаем вашу конфиденциальность и собираем только минимальные технические данные, необходимые для работы сайта, защиты безопасности и улучшения сервиса. Мы не храним и не передаем личную информацию из форм.',
     privacyBullets: [
@@ -265,6 +275,7 @@ const COPY: Record<StaticPageLocale, StaticPageCopy> = {
     privacyPolicy: '隐私政策',
     termsOfService: '服务条款',
     contact: '联系我们',
+    contactMetaTitle: '联系 Generate Password To Me',
     privacyTitle: '隐私政策',
     privacyIntro: '我们尊重您的隐私，仅收集网站运行、安全保护和产品改进所需的最少技术数据。我们不会存储或分享表单中的个人信息，并致力于让您的浏览体验尽可能私密和安全。',
     privacyBullets: [
@@ -289,6 +300,7 @@ const COPY: Record<StaticPageLocale, StaticPageCopy> = {
     privacyPolicy: 'プライバシーポリシー',
     termsOfService: '利用規約',
     contact: 'お問い合わせ',
+    contactMetaTitle: 'Generate Password To Me へのお問い合わせ',
     privacyTitle: 'プライバシーポリシー',
     privacyIntro: '当サイトはプライバシーを尊重し、サイト運用、安全保護、製品改善に必要な最小限の技術データのみを収集します。フォームに入力された個人情報は保存・共有せず、閲覧体験をできるだけプライベートに保つことを目指しています。',
     privacyBullets: [
@@ -313,6 +325,7 @@ const COPY: Record<StaticPageLocale, StaticPageCopy> = {
     privacyPolicy: 'Polityka Prywatności',
     termsOfService: 'Warunki Korzystania',
     contact: 'Kontakt',
+    contactMetaTitle: 'Skontaktuj się z Generate Password To Me',
     privacyTitle: 'Polityka Prywatności',
     privacyIntro: 'Szanujemy Twoją prywatność i zbieramy tylko minimalne dane techniczne potrzebne do działania strony, ochrony bezpieczeństwa i ulepszania usługi. Nie przechowujemy ani nie udostępniamy danych osobowych wpisanych w formularze.',
     privacyBullets: [

@@ -227,7 +227,7 @@ export const es: LocalizedArticleContent = {
 export const fr: LocalizedArticleContent = {
   title: 'Les 6 erreurs de mots de passe les plus courantes et comment les corriger',
   excerpt: 'Erreurs réelles de sécurité des mots de passe qui exposent des millions de comptes. Mots de passe courts, réutilisation, modèles prévisibles et stockage non sécurisé.',
-  seoTitle: 'Les 6 erreurs de mots de passe les plus courantes et comment les',
+  seoTitle: '6 erreurs de mot de passe courantes et comment les corriger',
   seoDescription: 'Erreurs réelles de sécurité des mots de passe qui exposent des millions de comptes. Les 6 erreurs les plus dangereuses et corrections pratiques.',
   keywords: ['erreurs mots de passe courantes', 'sécurité mots de passe', 'réutilisation mots de passe', 'mots de passe faibles', 'bonnes pratiques mots de passe', 'erreurs sécurité'],
   sections: [
@@ -295,7 +295,7 @@ export const pt: LocalizedArticleContent = {
 export const ru: LocalizedArticleContent = {
   title: '6 самых распространённых ошибок с паролями и как их исправить',
   excerpt: 'Реальные ошибки безопасности паролей, из-за которых страдают миллионы аккаунтов. Короткие пароли, повторное использование, предсказуемые шаблоны и небезопасное хранение.',
-  seoTitle: '6 самых распространённых ошибок с паролями и как их исправить',
+  seoTitle: '6 частых ошибок с паролями и как их исправить',
   seoDescription: 'Реальные ошибки безопасности паролей, из-за которых страдают миллионы аккаунтов. 6 самых опасных ошибок с паролями и практические исправления.',
   keywords: ['распространённые ошибки паролей', 'безопасность паролей', 'повторное использование паролей', 'слабые пароли', 'лучшие практики паролей', 'ошибки безопасности паролей'],
   sections: [
@@ -313,7 +313,7 @@ export const zh: LocalizedArticleContent = {
   title: '6个最常见的密码错误及修复方法',
   excerpt: '暴露数百万账户的真实密码安全错误。 短密码、重复使用、可预测模式、个人信息和不安全存储。 8字符密码已不再安全。 现代GPU可在数小时内尝试所有组合。',
   seoTitle: '常见密码错误：2026年安全指南 | generatepasswordto.me',
-  seoDescription: '暴露数百万账户的真实密码安全错误。 短密码、重复使用、可预测模式、个人信息和不安全存储。 6个最危险的密码错误和实用修复。',
+  seoDescription: '暴露数百万账户的真实密码安全错误：短密码、重复使用、可预测模式、个人信息和不安全存储。了解6个最危险的密码错误，以及如何用密码管理器和2FA进行实用修复。',
   keywords: ['常见密码错误', '密码安全', '密码重复使用', '弱密码', '密码最佳实践', '密码安全错误'],
   sections: [
     { heading: '错误#1：密码太短', paragraphs: ['8字符密码已不再安全。现代GPU可在数小时内尝试所有组合。NIST推荐12字符为实际最低值。', '破解时间随长度呈指数增长。'], bullets: ['8字符：数小时可破', '12字符（模式化）：字典攻击数天', '12字符（随机）：能抵御多数攻击', '16+字符（随机）：实际上无法破解', '5+词密码短语：安全且易记'] },

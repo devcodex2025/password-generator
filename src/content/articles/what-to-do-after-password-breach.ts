@@ -178,7 +178,7 @@ export const uk: LocalizedArticleContent = {
 export const es: LocalizedArticleContent = {
   title: 'Qué hacer tras una filtración de contraseñas: guía paso a paso',
   excerpt: 'Una guía de respuesta a incidentes para cuando tus contraseñas se ven comprometidas. Priorización, recuperación de cuentas, prevención y pasos legales.',
-  seoTitle: 'Qué hacer tras una filtración de contraseñas: guía paso a paso',
+  seoTitle: 'Qué hacer tras una filtración de contraseñas',
   seoDescription: 'Guía paso a paso para responder a una filtración de contraseñas. Cubre verificación, priorización de cuentas, recuperación, prevención futura y pasos legales.',
   keywords: ['filtración de contraseñas qué hacer', 'respuesta a violación de contraseñas', 'contraseña comprometida', 'recuperación cuenta hackeada', 'guía respuesta incidente contraseñas', 'verificar filtración datos'],
   sections: [
@@ -210,7 +210,7 @@ export const fr: LocalizedArticleContent = {
 export const de: LocalizedArticleContent = {
   title: 'Was tun nach einem Passwort-Leak: Schritt-für-Schritt-Anleitung',
   excerpt: 'Incident-Response-Leitfaden wenn Ihre Passwörter kompromittiert wurden. Priorisierung, Kontowiederherstellung, Prävention und rechtliche Schritte.',
-  seoTitle: 'Was tun nach einem Passwort-Leak: Schritt-für-Schritt-Anleitung',
+  seoTitle: 'Was tun nach einem Passwort-Leak: Schritt für Schritt',
   seoDescription: 'Schritt-für-Schritt-Anleitung nach einem Passwort-Leak. Verifizierung, Priorisierung, Wiederherstellung, Prävention und rechtliche Schritte.',
   keywords: ['Passwort-Leak was tun', 'Passwort-Verletzung Reaktion', 'Passwort kompromittiert', 'gehacktes Konto wiederherstellen', 'Incident-Response Passwörter', 'Datenleck überprüfen'],
   sections: [
@@ -226,7 +226,7 @@ export const de: LocalizedArticleContent = {
 export const it: LocalizedArticleContent = {
   title: 'Cosa fare dopo una violazione delle password: guida passo-passo',
   excerpt: 'Guida di risposta agli incidenti quando le tue password vengono compromesse. Prioritizzazione, recupero account, prevenzione e passi legali.',
-  seoTitle: 'Cosa fare dopo una violazione delle password: guida passo-passo',
+  seoTitle: 'Cosa fare dopo una violazione delle password',
   seoDescription: 'Guida di risposta agli incidenti quando le tue password vengono compromesse. Prioritizzazione, recupero account, prevenzione e passi legali.',
   keywords: ['violazione password cosa fare', 'risposta violazione password', 'password compromessa', 'recupero account hackerato', 'guida risposta incidente', 'verificare violazione dati'],
   sections: [

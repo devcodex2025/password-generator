@@ -4,7 +4,7 @@ export const en: LocalizedArticleContent = {
   title: 'Secure Password Generator: Full Guide to Safe Online Generation',
   excerpt:
     'How to configure password length, character sets, and standards for safer generated passwords. Covers CSPRNG, browser-based generation, and best practices for using password generators without registration.',
-  seoTitle: 'Secure Password Generator: Full Guide to Safe Online Generation',
+  seoTitle: 'Secure Password Generator: Guide to Safe Generation',
   seoDescription:
     'Complete guide to using secure password generators safely. How to configure password length, character sets, and standards for safer generated passwords.',
   keywords: [
@@ -204,7 +204,7 @@ export const uk: LocalizedArticleContent = {
 export const es: LocalizedArticleContent = {
   title: 'Guía del generador de contraseñas seguro: cómo funciona y por qué importa',
   excerpt: 'Cómo funcionan los generadores de contraseñas seguros por dentro. CSPRNG, Web Crypto API, entropía, generación sin registro y cumplimiento NIST/PCI DSS.',
-  seoTitle: 'Guía del generador de contraseñas seguro: cómo funciona y por',
+  seoTitle: 'Generador de contraseñas seguro: guía completa',
   seoDescription: 'Guía técnica sobre generadores de contraseñas seguros. CSPRNG, Web Crypto API, cálculos de entropía y por qué los generadores sin registro son más seguros.',
   keywords: ['generador contraseñas seguro', 'cómo funciona generador contraseñas', 'CSPRNG explicado', 'Web Crypto API contraseñas', 'generador sin registro', 'entropía contraseñas'],
   sections: [
@@ -222,7 +222,7 @@ export const es: LocalizedArticleContent = {
 export const fr: LocalizedArticleContent = {
   title: 'Guide du générateur de mots de passe sécurisé : comment ça marche',
   excerpt: 'Comment fonctionnent les générateurs de mots de passe sécurisés. CSPRNG, Web Crypto API, entropie, génération sans inscription et conformité NIST/PCI DSS.',
-  seoTitle: 'Guide du générateur de mots de passe sécurisé : comment ça marche',
+  seoTitle: 'Guide du générateur de mots de passe sécurisé',
   seoDescription: 'Guide technique sur les générateurs de mots de passe. CSPRNG, Web Crypto API, calculs d\'entropie et pourquoi les générateurs sans inscription sont plus sûrs.',
   keywords: ['générateur mots de passe sécurisé', 'comment fonctionne générateur', 'CSPRNG expliqué', 'Web Crypto API mots de passe', 'générateur sans inscription', 'entropie mots de passe'],
   sections: [
@@ -240,7 +240,7 @@ export const fr: LocalizedArticleContent = {
 export const de: LocalizedArticleContent = {
   title: 'Leitfaden zum sicheren Passwort-Generator: Wie er funktioniert',
   excerpt: 'Wie sichere Passwort-Generatoren funktionieren. CSPRNG, Web Crypto API, Entropie, Generierung ohne Registrierung und NIST/PCI DSS Konformität.',
-  seoTitle: 'Leitfaden zum sicheren Passwort-Generator: Wie er funktioniert',
+  seoTitle: 'Leitfaden zum sicheren Passwort-Generator',
   seoDescription: 'Technischer Leitfaden zu sicheren Passwort-Generatoren. CSPRNG, Web Crypto API, Entropieberechnungen und warum Generatoren ohne Registrierung sicherer sind.',
   keywords: ['sicherer Passwort-Generator', 'wie Passwort-Generator funktioniert', 'CSPRNG erklärt', 'Web Crypto API Passwörter', 'Generator ohne Registrierung', 'Passwort-Entropie'],
   sections: [
@@ -258,7 +258,7 @@ export const de: LocalizedArticleContent = {
 export const it: LocalizedArticleContent = {
   title: 'Guida al generatore di password sicuro: come funziona e perché è importante',
   excerpt: 'Come funzionano i generatori di password sicuri. CSPRNG, Web Crypto API, entropia, generazione senza registrazione e conformità NIST/PCI DSS.',
-  seoTitle: 'Guida al generatore di password sicuro: come funziona e perché è',
+  seoTitle: 'Guida al generatore di password sicuro',
   seoDescription: 'Guida tecnica sui generatori di password sicuri. CSPRNG, Web Crypto API, calcoli di entropia e perché i generatori senza registrazione sono più sicuri.',
   keywords: ['generatore password sicuro', 'come funziona generatore password', 'CSPRNG spiegato', 'Web Crypto API password', 'generatore senza registrazione', 'entropia password'],
   sections: [
@@ -276,7 +276,7 @@ export const it: LocalizedArticleContent = {
 export const pt: LocalizedArticleContent = {
   title: 'Guia do gerador de senhas seguro: como funciona e por que importa',
   excerpt: 'Como funcionam os geradores de senhas seguros. CSPRNG, Web Crypto API, entropia, geração sem registro e conformidade NIST/PCI DSS. Um gerador seguro usa CSPRNG.',
-  seoTitle: 'Guia do gerador de senhas seguro: como funciona e por que importa',
+  seoTitle: 'Guia do gerador de senhas seguro',
   seoDescription: 'Guia técnico sobre geradores de senhas seguros. CSPRNG, Web Crypto API, cálculos de entropia e por que geradores sem registro são mais seguros.',
   keywords: ['gerador senhas seguro', 'como funciona gerador senhas', 'CSPRNG explicado', 'Web Crypto API senhas', 'gerador sem registro', 'entropia senhas'],
   sections: [
@@ -294,7 +294,7 @@ export const pt: LocalizedArticleContent = {
 export const ru: LocalizedArticleContent = {
   title: 'Руководство по безопасному генератору паролей: как он работает',
   excerpt: 'Как работают безопасные генераторы паролей. CSPRNG, Web Crypto API, энтропия, генерация без регистрации и соответствие NIST/PCI DSS. Безопасный генератор использует CSPRNG.',
-  seoTitle: 'Руководство по безопасному генератору паролей: как он работает',
+  seoTitle: 'Руководство по безопасному генератору паролей',
   seoDescription: 'Техническое руководство по безопасным генераторам паролей. CSPRNG, Web Crypto API, расчёты энтропии и почему генераторы без регистрации безопаснее.',
   keywords: ['безопасный генератор паролей', 'как работает генератор паролей', 'CSPRNG объяснение', 'Web Crypto API пароли', 'генератор без регистрации', 'энтропия паролей'],
   sections: [
@@ -313,7 +313,7 @@ export const zh: LocalizedArticleContent = {
   title: '安全密码生成器指南：工作原理与重要性',
   excerpt: '安全密码生成器的内部工作原理。 CSPRNG、Web Crypto API、熵、无注册生成及NIST/PCI DSS合规。',
   seoTitle: '安全密码生成器：工作原理 | generatepasswordto.me',
-  seoDescription: '安全密码生成器的内部工作原理。 CSPRNG、Web Crypto API、熵、无注册生成及NIST/PCI DSS合规。',
+  seoDescription: '安全密码生成器的内部工作原理：深入解析CSPRNG、Web Crypto API、熵值计算、无需注册的本地生成方式，以及NIST与PCI DSS合规要点和实际应用。',
   keywords: ['安全密码生成器', '密码生成器工作原理', 'CSPRNG详解', 'Web Crypto API密码', '无注册生成器', '密码熵'],
   sections: [
     { heading: '什么使生成器"安全"？', paragraphs: ['安全生成器使用CSPRNG。浏览器中是Web Crypto API（crypto.getRandomValues()）。Math.random()不是加密安全的。', 'CSPRNG从系统硬件获取熵。', '需要均匀分布。'] },
@@ -331,7 +331,7 @@ export const ja: LocalizedArticleContent = {
   title: '安全なパスワード生成器ガイド：仕組みと重要性',
   excerpt: '安全なパスワード生成器の内部動作。 CSPRNG、Web Crypto API、エントロピー、登録不要の生成、NIST/PCI DSS準拠。',
   seoTitle: '安全なパスワード生成器：仕組み | generatepasswordto.me',
-  seoDescription: '安全なパスワード生成器の技術ガイド。 CSPRNG、Web Crypto API、エントロピー計算、登録不要の生成器が安全な理由。',
+  seoDescription: '安全なパスワード生成器の技術ガイド。CSPRNG、Web Crypto API、エントロピー計算、登録不要の生成器が安全な理由とNIST・PCI DSSへの対応を解説します。',
   keywords: ['安全パスワード生成器', 'パスワード生成器の仕組み', 'CSPRNG解説', 'Web Crypto APIパスワード', '登録不要生成器', 'パスワードエントロピー'],
   sections: [
     { heading: '何が生成器を「安全」にするか', paragraphs: ['安全な生成器はCSPRNGを使用。ブラウザではWeb Crypto API（crypto.getRandomValues()）。Math.random()は暗号的に安全ではない。', 'CSPRNGはシステムハードウェアからエントロピーを取得。', '均一分布が必要。'] },

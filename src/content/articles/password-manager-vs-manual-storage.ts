@@ -251,7 +251,7 @@ export const fr: LocalizedArticleContent = {
   title: 'Gestionnaire de mots de passe vs stockage manuel : comparaison complète 2026',
   excerpt:
     'Comparez les meilleurs gestionnaires de mots de passe de 2026 avec les méthodes de stockage manuel. Découvrez quelle approche protège le mieux vos comptes, avec des avantages, inconvénients et conseils de migration.',
-  seoTitle: 'Gestionnaire de mots de passe vs stockage manuel : comparaison',
+  seoTitle: 'Gestionnaire de mots de passe vs stockage manuel',
   seoDescription:
     'Comparaison détaillée 2026 des gestionnaires de mots de passe (1Password, Bitwarden, KeePass, Dashlane, NordPass, Proton Pass) vs stockage manuel.',
   keywords: ['comparaison gestionnaires mots de passe 2026', 'meilleur gestionnaire mots de passe', '1Password vs Bitwarden', 'coffre-fort mots de passe', 'stocker mots de passe en sécurité', 'guide gestionnaires mots de passe'],
@@ -401,7 +401,7 @@ export const it: LocalizedArticleContent = {
   title: 'Gestore di password vs archiviazione manuale: confronto completo 2026',
   excerpt:
     'Confronta i migliori gestori di password del 2026 con i metodi di archiviazione manuale. Scopri quale approccio protegge meglio i tuoi account, con pro, contro e consigli per la migrazione.',
-  seoTitle: 'Gestore di password vs archiviazione manuale: confronto completo',
+  seoTitle: 'Gestore di password vs archiviazione manuale',
   seoDescription:
     'Confronto dettagliato 2026 dei gestori di password (1Password, Bitwarden, KeePass, Dashlane, NordPass, Proton Pass) vs archiviazione manuale.',
   keywords: ['confronto gestori password 2026', 'miglior gestore password', '1Password vs Bitwarden', 'cassaforte password', 'salvare password in sicurezza', 'guida gestori password'],
@@ -628,7 +628,7 @@ export const zh: LocalizedArticleContent = {
     '比较2026年顶级密码管理器与手动存储方法。 了解哪种方式最能保护您的账户，包括优缺点和迁移建议。 2026年，普通人管理着超过100个在线账户。',
   seoTitle: '密码管理器vs手动存储：2026年Top 7对比 | generatepasswordto.me',
   seoDescription:
-    '2026年密码管理器（1Password、Bitwarden、KeePass、Dashlane、NordPass、Proton Pass）与手动存储的详细对比。 功能、安全性、价格和迁移指南。',
+    '2026年密码管理器（1Password、Bitwarden、KeePass、Dashlane、NordPass）与手动存储的详细对比，涵盖功能、安全性、价格与迁移指南。',
   keywords: ['密码管理器对比2026', '最佳密码管理器', '1Password vs Bitwarden', '密码保险库', '安全存储密码', '密码管理器指南'],
   sections: [
     {
@@ -703,7 +703,7 @@ export const ja: LocalizedArticleContent = {
     '2026年のトップパスワードマネージャーと手動保存方法を比較します。 どのアプローチがアカウントを最も保護するか、長所、短所、移行のヒントをご紹介。',
   seoTitle: 'パスワードマネージャーvs手動保存：2026年トップ7比較 | generatepasswordto.me',
   seoDescription:
-    '2026年のパスワードマネージャー（1Password、Bitwarden、KeePass、Dashlane、NordPass、Proton Pass）と手動保存の詳細比較。 機能、セキュリティ、価格、移行ガイド。',
+    '2026年のパスワードマネージャー（1Password、Bitwarden、KeePass、Dashlane、NordPass）と手動保存を比較。機能、安全性、価格を解説します。',
   keywords: ['パスワードマネージャー比較2026', '最良のパスワードマネージャー', '1Password vs Bitwarden', 'パスワード保管庫', 'パスワードを安全に保存', 'パスワードマネージャーガイド'],
   sections: [
     {
@@ -776,7 +776,7 @@ export const pl: LocalizedArticleContent = {
   title: 'Menedżer haseł vs ręczne przechowywanie: pełne porównanie 2026',
   excerpt:
     'Porównaj najlepsze menedżery haseł 2026 z metodami ręcznego przechowywania. Dowiedz się, które podejście najlepiej chroni twoje konta, z uczciwymi zaletami, wadami i wskazówkami migracyjnymi.',
-  seoTitle: 'Menedżer haseł vs ręczne przechowywanie: pełne porównanie 2026',
+  seoTitle: 'Menedżer haseł vs ręczne przechowywanie haseł',
   seoDescription:
     'Szczegółowe porównanie 2026 menedżerów haseł (1Password, Bitwarden, KeePass, Dashlane, NordPass, Proton Pass) z ręcznym przechowywaniem. Utwórz unikalne hasło.',
   keywords: ['porównanie menedżerów haseł 2026', 'najlepszy menedżer haseł', '1Password vs Bitwarden', 'sejf haseł', 'bezpieczne przechowywanie haseł', 'przewodnik menedżerów haseł'],

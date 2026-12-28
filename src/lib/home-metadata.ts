@@ -71,7 +71,7 @@ const localizedMetaDescriptions: Record<string, string> = {
   it: 'Generatore di password gratuito: crea password forti e casuali o passphrase memorabili secondo NIST 800-63B. Generato nel browser, senza salvataggio.',
   pt: 'Gerador de senhas grátis: crie senhas fortes e aleatórias ou frases memoráveis conforme NIST 800-63B. Gerado no navegador, sem armazenamento.',
   ru: 'Бесплатный генератор паролей онлайн: создавайте надёжные случайные пароли и парольные фразы по NIST 800-63B. Генерация локально в браузере.',
-  zh: '免费在线密码生成器：创建符合 NIST 800-63B 的强随机密码或易记口令短语。浏览器本地生成，不上传服务器。',
+  zh: '免费在线密码生成器：创建符合 NIST 800-63B 的强随机密码或易记口令短语。所有数据均在浏览器本地生成，绝不上传服务器，让您的账户更安全。',
   ja: '無料のパスワード生成ツール。NIST 800-63B 準拠の強力なランダムパスワードや覚えやすいパスフレーズを作成。ブラウザ内で生成し、送信しません。',
   pl: 'Darmowy generator haseł online: twórz silne, losowe hasła lub łatwe do zapamiętania frazy zgodnie z NIST 800-63B. Generowane lokalnie w przeglądarce.',
   vi: 'Trình tạo mật khẩu miễn phí: tạo mật khẩu mạnh, ngẫu nhiên hoặc cụm từ dễ nhớ theo NIST 800-63B. Tạo ngay trong trình duyệt, không gửi lên máy chủ.',

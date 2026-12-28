@@ -215,8 +215,8 @@ export const uk: LocalizedArticleContent = {
 export const es: LocalizedArticleContent = {
   title: 'Plantilla de política de contraseñas para equipos: marco listo para usar',
   excerpt: 'Una plantilla de política de contraseñas lista para copiar basada en NIST 800-63B y PCI DSS v4. 0. Cubre gestores de contraseñas, MFA, rotación, respuesta a incidentes y capacitación.',
-  seoTitle: 'Plantilla de política de contraseñas para equipos: marco listo',
-  seoDescription: 'Plantilla de política de contraseñas descargable para equipos. Basada en NIST 800-63B y PCI DSS v4. 0 con secciones sobre gestores, MFA, rotación e incidentes.',
+  seoTitle: 'Plantilla de política de contraseñas para equipos',
+  seoDescription: 'Plantilla de política de contraseñas descargable para equipos. Basada en NIST 800-63B y PCI DSS v4.0 con secciones sobre gestores, MFA, rotación e incidentes.',
   keywords: ['plantilla política contraseñas', 'política contraseñas equipo', 'plantilla seguridad contraseñas', 'política contraseñas NIST', 'plantilla contraseñas PCI DSS', 'política seguridad corporativa'],
   sections: [
     { heading: 'Por qué tu equipo necesita una política de contraseñas formal', paragraphs: ['El costo promedio de una brecha por credenciales comprometidas es de $4.88 millones (IBM 2024). Una política formal reduce este riesgo con expectativas claras.', 'Esta plantilla se basa en NIST 800-63B y PCI DSS v4.0.', 'Está diseñada para equipos de 5 a 500 personas con acceso a datos de clientes, financieros o propiedad intelectual.'] },
@@ -269,8 +269,8 @@ export const de: LocalizedArticleContent = {
 export const it: LocalizedArticleContent = {
   title: 'Template di politica password per team: framework pronto all\'uso',
   excerpt: 'Un template di politica password basato su NIST 800-63B e PCI DSS v4. 0. Copre gestori, MFA, rotazione, risposta agli incidenti e formazione.',
-  seoTitle: 'Template di politica password per team: framework pronto all\'uso',
-  seoDescription: 'Un template di politica password basato su NIST 800-63B e PCI DSS v4. 0. Copre gestori, MFA, rotazione, risposta agli incidenti e formazione.',
+  seoTitle: 'Template di politica password per team',
+  seoDescription: 'Un template di politica password basato su NIST 800-63B e PCI DSS v4.0. Copre gestori, MFA, rotazione, risposta agli incidenti e formazione.',
   keywords: ['template politica password', 'politica password team', 'template sicurezza password', 'politica NIST password', 'template PCI DSS', 'politica sicurezza aziendale'],
   sections: [
     { heading: 'Perché il tuo team ha bisogno di una politica formale', paragraphs: ['Costo medio di una violazione per credenziali compromesse: $4,88M (IBM 2024).', 'Questo template è basato su NIST 800-63B e PCI DSS v4.0.', 'Per team da 5 a 500 persone.'] },
@@ -287,8 +287,8 @@ export const it: LocalizedArticleContent = {
 export const pt: LocalizedArticleContent = {
   title: 'Template de política de senhas para equipes: framework pronto para uso',
   excerpt: 'Template de política de senhas baseado em NIST 800-63B e PCI DSS v4. 0. Cobre gerenciadores, MFA, rotação, resposta a incidentes e treinamento.',
-  seoTitle: 'Template de política de senhas para equipes: framework pronto',
-  seoDescription: 'Template de política de senhas baseado em NIST 800-63B e PCI DSS v4. 0. Cobre gerenciadores, MFA, rotação, resposta a incidentes e treinamento.',
+  seoTitle: 'Template de política de senhas para equipes',
+  seoDescription: 'Template de política de senhas baseado em NIST 800-63B e PCI DSS v4.0. Cobre gerenciadores, MFA, rotação, resposta a incidentes e treinamento.',
   keywords: ['template política senhas', 'política senhas equipe', 'template segurança senhas', 'política NIST senhas', 'template PCI DSS', 'política segurança corporativa'],
   sections: [
     { heading: 'Por que sua equipe precisa de uma política formal', paragraphs: ['Custo médio de vazamento por credenciais: $4,88M (IBM 2024).', 'Este template é baseado em NIST 800-63B e PCI DSS v4.0.', 'Para equipes de 5 a 500 pessoas.'] },
@@ -324,7 +324,7 @@ export const zh: LocalizedArticleContent = {
   title: '团队密码策略模板：即用型框架',
   excerpt: '基于NIST 800-63B和PCI DSS v4. 0的密码策略模板。 涵盖密码管理器、MFA、轮换、事件响应和培训。',
   seoTitle: '团队密码策略模板：NIST/PCI DSS框架 | generatepasswordto.me',
-  seoDescription: '基于NIST 800-63B和PCI DSS v4. 0的密码策略模板。 涵盖密码管理器、MFA、轮换、事件响应和培训。',
+  seoDescription: '基于NIST 800-63B和PCI DSS v4.0的团队密码策略模板，涵盖密码管理器、MFA、轮换策略、事件响应、员工培训和合规检查清单，可直接套用并定制。',
   keywords: ['密码策略模板', '团队密码策略', '密码安全模板', 'NIST密码策略', 'PCI DSS模板', '企业安全策略'],
   sections: [
     { heading: '为什么团队需要正式的密码策略', paragraphs: ['凭证泄露的平均成本：$488万（IBM 2024）。', '本模板基于NIST 800-63B和PCI DSS v4.0。', '适用于5-500人的团队。'] },
@@ -341,8 +341,8 @@ export const zh: LocalizedArticleContent = {
 export const ja: LocalizedArticleContent = {
   title: 'チームパスワードポリシーテンプレート：すぐに使えるフレームワーク',
   excerpt: 'NIST 800-63BとPCI DSS v4. 0に基づくパスワードポリシーテンプレート。 パスワードマネージャー、MFA、ローテーション、インシデント対応、トレーニングを網羅。',
-  seoTitle: 'チームパスワードポリシーテンプレート：NIST/PCI DSSフレームワーク | generatepasswordto.me',
-  seoDescription: 'NIST 800-63BとPCI DSS v4. 0に基づくパスワードポリシーテンプレート。 パスワードマネージャー、MFA、ローテーション、インシデント対応、トレーニングを網羅。',
+  seoTitle: 'チームパスワードポリシーテンプレート：NIST/PCI DSSフレームワーク',
+  seoDescription: 'NIST 800-63BとPCI DSS v4.0に基づくパスワードポリシーテンプレート。パスワードマネージャー、MFA、ローテーション、インシデント対応、トレーニングを網羅。',
   keywords: ['パスワードポリシーテンプレート', 'チームパスワードポリシー', 'パスワードセキュリティテンプレート', 'NISTパスワードポリシー', 'PCI DSSテンプレート', '企業セキュリティポリシー'],
   sections: [
     { heading: 'なぜチームに正式なポリシーが必要か', paragraphs: ['資格情報侵害の平均コスト：$488万（IBM 2024）。', 'このテンプレートはNIST 800-63BとPCI DSS v4.0に基づいています。', '5〜500人のチーム向け。'] },
@@ -378,9 +378,9 @@ export const vi: LocalizedArticleContent = {
   title: 'Mẫu chính sách mật khẩu nhóm: khung sẵn dùng',
   excerpt:
     'Dùng khung chính sách toàn diện này để chuẩn hóa bảo mật mật khẩu trong tổ chức. Gồm mẫu sẵn dùng theo NIST 800-63B, PCI DSS v4. 0 và đào tạo nhân viên.',
-  seoTitle: 'Mẫu chính sách mật khẩu nhóm: khung sẵn dùng, mật khẩu mạnh nhất',
+  seoTitle: 'Mẫu chính sách mật khẩu nhóm: khung sẵn dùng',
   seoDescription:
-    'Mẫu chính sách mật khẩu nhóm sẵn dùng theo NIST 800-63B và PCI DSS v4. 0: tạo mật khẩu mạnh, lưu trữ, xoay vòng, MFA, ứng phó sự cố và đào tạo nhân viên.',
+    'Mẫu chính sách mật khẩu nhóm sẵn dùng theo NIST 800-63B và PCI DSS v4.0: tạo mật khẩu mạnh, lưu trữ, xoay vòng, MFA, ứng phó sự cố và đào tạo nhân viên.',
   keywords: [
     'trình quản lý mật khẩu là gì',
     'mật khẩu mạnh là gì',

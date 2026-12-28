@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
   return {
     title: copy.title,
-    description: copy.intro,
+    description: copy.metaDescription,
     alternates: {
       canonical,
       languages: {
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     openGraph: {
       title: copy.title,
-      description: copy.intro,
+      description: copy.metaDescription,
       url: canonical,
       siteName: 'generatepasswordto.me',
       type: 'website',

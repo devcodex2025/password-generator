@@ -3,6 +3,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import LocalizedPageShell from '@/components/LocalizedPageShell';
 import { homeHref } from '@/lib/locale-links';
 import { CJK_LOCALES } from '@/lib/cjk-locales';
+import { getStatsMeta } from '@/lib/stats-meta-i18n';
 
 const baseUrl = 'https://www.generatepasswordto.me';
 const LOCALES = ['en', 'uk', 'es', 'fr', 'de', 'it', 'pt', 'ru', 'zh', 'ja', 'pl', 'vi'] as const;
@@ -10,8 +11,6 @@ type Locale = (typeof LOCALES)[number];
 
 type StatsCopy = {
   slug: string;
-  title: string;
-  description: string;
   h1: string;
   intro: string;
   home: string;
@@ -41,8 +40,6 @@ const COPY: Record<Locale, StatsCopy> = {
   en: {
     slug: 'password-statistics-2026',
     home: 'Home',
-    title: 'Password security statistics 2026: entropy, crack time and search demand',
-    description: 'Original 2026 data: how password length and passphrase word count translate into entropy and crack time, plus 437 real search queries across 11 languages.',
     h1: 'Password security statistics 2026',
     intro:
       'This page publishes the data behind our generator: how length and word count translate into entropy, how long brute force actually takes against modern hardware, and what people search for across 11 languages. All numbers are reproducible from the formulas below; the query data comes from Google autocomplete collected on 31 October 2026.',
@@ -83,8 +80,6 @@ const COPY: Record<Locale, StatsCopy> = {
   uk: {
     slug: 'password-statistics-2026',
     home: 'Головна',
-    title: 'Статистика безпеки паролів 2026: ентропія, час злому та попит',
-    description: 'Оригінальні дані 2026: як довжина пароля та кількість слів у фразі впливають на ентропію й час злому, плюс 437 реальних запитів 11 мовами.',
     h1: 'Статистика безпеки паролів 2026',
     intro:
       'Ця сторінка публікує дані, на яких працює наш генератор: як довжина та кількість слів перетворюються на ентропію, скільки насправді триває перебір на сучасному обладнанні і що люди шукають 11 мовами. Усі цифри відтворюються за формулами нижче; дані запитів зібрано з Google autocomplete 31 жовтня 2026 року.',
@@ -125,8 +120,6 @@ const COPY: Record<Locale, StatsCopy> = {
   vi: {
     slug: 'password-statistics-2026',
     home: 'Trang chủ',
-    title: 'Thống kê bảo mật mật khẩu 2026: entropy, thời gian bẻ khóa và nhu cầu tìm kiếm',
-    description: 'Dữ liệu gốc năm 2026: độ dài mật khẩu và số từ trong cụm mật khẩu quy đổi thành entropy và thời gian bẻ khóa, cùng 437 truy vấn tìm kiếm thật bằng 11 ngôn ngữ.',
     h1: 'Thống kê bảo mật mật khẩu 2026',
     intro:
       'Trang này công bố dữ liệu đứng sau trình tạo mật khẩu của chúng tôi: độ dài và số từ quy đổi thành entropy thế nào, tấn công vét cạn thực tế mất bao lâu trên phần cứng hiện đại, và mọi người tìm kiếm gì bằng 11 ngôn ngữ. Mọi con số đều tái lập được bằng các công thức bên dưới; dữ liệu truy vấn lấy từ Google autocomplete thu thập ngày 31 tháng 10 năm 2026.',
@@ -167,8 +160,6 @@ const COPY: Record<Locale, StatsCopy> = {
   es: {
     slug: 'password-statistics-2026',
     home: 'Inicio',
-    title: 'Estadísticas de seguridad de contraseñas 2026: entropía, tiempo de descifrado y demanda de búsqueda',
-    description: 'Datos original 2026: cómo la longitud de la contraseña y la cantidad de palabras en la frase de contraseña se traducen en entropía y tiempo de descifrado, más 437 búsquedas reales en 11 idiomas.',
     h1: 'Estadísticas de seguridad de contraseñas 2026',
     intro: 'Esta página publica los datos detrás de nuestro generador: cómo la longitud y el número de palabras se convierten en entropía, cuánto tarda realmente una búsqueda a ciegas con hardware moderno y qué buscan las personas en 11 idiomas. Todas las cifras son reproducibles con las fórmulas de abajo; los datos de búsqueda provienen de Google autocomplete recopilados el 31 de octubre de 2026.',
     lengthTitle: 'Longitud de la contraseña aleatoria vs entropía',
@@ -206,8 +197,6 @@ const COPY: Record<Locale, StatsCopy> = {
   fr: {
     slug: 'password-statistics-2026',
     home: 'Accueil',
-    title: 'Statistiques de sécurité des mots de passe 2026 : entropie, temps de craquage et demande de recherche',
-    description: 'Données originaires 2026 : comment la longueur du mot de passe et le nombre de mots du passe-phrase se traduisent en entropie et en temps de craquage, plus 437 recherches réelles dans 11 langues.',
     h1: 'Statistiques de sécurité des mots de passe 2026',
     intro: 'Cette page publie les données derrière notre générateur : comment la longueur et le nombre de mots se convergent en entropie, combien le brute force prend vraiment avec le matériel moderne et ce que les gens cherchent dans 11 langues. Toutes les chiffres sont reproductibles avec les formules ci-dessous ; le données de recherche proviennent d’Autocomplete Google collectées le 31 octobre 2026.',
     lengthTitle: 'Longueur du mot de passe aléatoire vs entropie',
@@ -245,8 +234,6 @@ const COPY: Record<Locale, StatsCopy> = {
   de: {
     slug: 'password-statistics-2026',
     home: 'Startseite',
-    title: 'Passwort-Sicherheitsstatistik 2026: Entropie, Crack-Zeit und Such-Nachfrage',
-    description: 'Originale 2026-Daten: wie Passwortlänge und Passphrase-Wortzahl in Entropie und Crack-Zeit übersetzt werden, plus 437 echte Such-Anfragen in 11 Sprachen.',
     h1: 'Passwort-Sicherheitsstatistik 2026',
     intro: 'Diese Seite veröffentlicht die Daten hinter unserem Generator: wie Länge und Wortzahl in Entropie übersetzt werden, wie lange Brute-Force wirklich gegen moderne Hardware dauert und was Leute in 11 Sprachen suchen. Alle Zahlen sind aus den Formeln unten reproduzierbar; die Suchdaten stammen aus Google-Autocomplete, gesammelt am 31. Oktober 2026.',
     lengthTitle: 'Länge des zufälligen Passworts vs Entropie',
@@ -284,8 +271,6 @@ const COPY: Record<Locale, StatsCopy> = {
   it: {
     slug: 'password-statistics-2026',
     home: 'Home',
-    title: 'Statistiche di sicurezza delle password 2026: entropia, tempo di crack e domanda di ricerca',
-    description: 'Dati originali 2026: come la lunghezza della password e il numero di parole della passphrase si traducono in entropia e tempo di crack, più 437 query reali in 11 lingue.',
     h1: 'Statistiche di sicurezza delle password 2026',
     intro: 'Questa pagina pubblica le dati alla base del nostro generatore: come la lunghezza e il numero di parole si convertono in entropia, quanto il brute force impiega realmente su hardware moderno e cosa le persone cercano in 11 lingue. Tutti i numeri sono riproducibili con le formule sotto; i dati di ricerca provengono da Google autocomplete raccolti il 31 ottobre 2026.',
     lengthTitle: 'Lunghezza della password casuale vs entropia',
@@ -323,8 +308,6 @@ const COPY: Record<Locale, StatsCopy> = {
   pt: {
     slug: 'password-statistics-2026',
     home: 'Início',
-    title: 'Estatísticas de segurança de senhas 2026: entropia, tempo de quebra e demanda de busca',
-    description: 'Dados originais 2026: como a comprimento da senha e a número de palavras na frase passfrase se traduzem em entropia e tempo de quebra, mais 437 queries reais em 11 idiomas.',
     h1: 'Estatísticas de segurança de senhas 2026',
     intro: 'Esta página publica os dados por trás do nosso gerador: como a comprimento e a número de palavras se convertem em entropia, quanto leva realmente força-bruta com hardware moderno e o que as pessoas buscam em 11 idiomas. Todos os números são reproduzíveis com as fórmulas abaixo; os dados de busca vêm de Google autocomplete coletado em 31 de outubro de 2026.',
     lengthTitle: 'Comprimento da senha aleatória vs entropia',
@@ -362,8 +345,6 @@ const COPY: Record<Locale, StatsCopy> = {
   ru: {
     slug: 'password-statistics-2026',
     home: 'Главная',
-    title: 'Статистика безопасности паролей 2026: энтропия, время взлома и спрос',
-    description: 'Оригинальные данные 2026: как длина пароля и число слов в фразе преобразуются в энтропию и время взлома, а также 437 реальных запросов на 11 языках.',
     h1: 'Статистика безопасности паролей 2026',
     intro: 'Эта страница публикует данные, на которых работает наш генератор: как длина и число слов преобразуются в энтропию, сколько на самом деле занимает перебор на современном оборудовании и что люди ищут на 11 языках. Все цифры воспроизводятся по формулам ниже; данные запросов собраны из Google autocomplete 31 октября 2026 года.',
     lengthTitle: 'Длина случайного пароля против энтропии',
@@ -401,8 +382,6 @@ const COPY: Record<Locale, StatsCopy> = {
   zh: {
     slug: 'password-statistics-2026',
     home: '首页',
-    title: '2026 密码安全统计：熵、破解时间与搜索需求',
-    description: '2026 原始数据：密码长度和密码短语词数如何转化为熵与破解时间，以及 11 种语言中的 437 个真实搜索查询。',
     h1: '2026 密码安全统计',
     intro: '本页发布我们生成器背后的数据：长度和单词数如何转化为熵，现代硬件上暴力破解实际需要多长时间，以及人们在 11 种语言中搜索什么。所有数字可由以下公式复现；查询数据来自 2026 年 10 月 31 日的 Google 自动完成收集。',
     lengthTitle: '随机密码长度 vs 熵',
@@ -440,8 +419,6 @@ const COPY: Record<Locale, StatsCopy> = {
   ja: {
     slug: 'password-statistics-2026',
     home: 'ホーム',
-    title: '2026 パスワードセキュリティ統計: エントロピー、クラック時間と検索需要',
-    description: '2026 の元データ: パスワード長とパスフレーズ単数がエントロピーとクラック時間にどう変換されるか、そして 11 言語で 437 個の実検索クエリ。',
     h1: '2026 パスワードセキュリティ統計',
     intro: 'このページは当サイトの生成器についてのデータを公開します: 長さと単数がエントロピーに変換される仕組み、現代的なハードウェアでのブルートフォースが実際にどれくらいかかるか、そして11言語で人が検索する内容。すべての数字は下記の公式から再現可能です; クエリデータは 2026 年 10 月 31 日に収集された Google オートコンプリートから。',
     lengthTitle: 'ランダムパスワード長 vs エントロピー',
@@ -479,8 +456,6 @@ const COPY: Record<Locale, StatsCopy> = {
   pl: {
     slug: 'password-statistics-2026',
     home: 'Strona główna',
-    title: 'Statystyki bezpieczeństwa haseł 2026: entropia, czas wyłamania i popyt',
-    description: 'Programy 2026: jak długość hasła i liczba słów w frazie przełomowie entropia i czas wyłamania, plus 437 realnych zapytań w 11 językach.',
     h1: 'Statystyki bezpieczeństwa haseł 2026',
     intro: 'Ta strona publikuje dane stojące za naszym generatorem: jak długość i liczba słów zamieniają entropia, ile realne brute-force zużywa na nowoczesnym sprzęcie i co ludzie szukają w 11 językach. Wszystkie liczby są reprodukowalne z wzorów poniżej; dane zapytań pochodzą z Google autocomplete 31 października 2026.',
     lengthTitle: 'Długość hasła losowego vs entropia',
@@ -531,10 +506,11 @@ export function generateStaticParams({ params }: { params?: { locale: string } }
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const copy = COPY[(locale as Locale) in COPY ? (locale as Locale) : 'en'];
+  const meta = getStatsMeta(locale);
   const canonical = `${baseUrl}/${locale}/${copy.slug}`;
   return {
-    title: copy.title,
-    description: copy.description,
+    title: meta.title,
+    description: meta.description,
     alternates: {
       canonical,
       languages: Object.fromEntries([
@@ -543,8 +519,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       ]),
     },
     openGraph: {
-      title: copy.title,
-      description: copy.description,
+      title: meta.title,
+      description: meta.description,
       url: canonical,
       siteName: 'generatepasswordto.me',
       type: 'article',
@@ -556,12 +532,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function PasswordStatisticsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const copy = COPY[(locale as Locale) in COPY ? (locale as Locale) : 'en'];
+  const meta = getStatsMeta(locale);
 
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: copy.h1,
-    description: copy.description,
+    description: meta.description,
     datePublished: '2026-11-02',
     dateModified: '2026-11-02',
     inLanguage: locale,

@@ -5,6 +5,7 @@ import LocalizedPageShell from '@/components/LocalizedPageShell';
 import { getStaticPageCopy, STATIC_PAGE_LOCALES } from '@/lib/static-pages-i18n';
 import { LEGAL_COPY } from '@/lib/legal-i18n';
 import { homeHref } from '@/lib/locale-links';
+import { getLegalMetaDescription } from '@/lib/legal-meta';
 
 const baseUrl = 'https://www.generatepasswordto.me';
 const supportedLangs = ['en', 'uk', 'es', 'fr', 'de', 'it', 'pt', 'ru', 'zh', 'ja', 'pl', 'vi'];
@@ -20,11 +21,11 @@ export function generateStaticParams({ params }: { params: { locale: string } })
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const copy = getStaticPageCopy(locale);
-  const legal = LEGAL_COPY[locale] ?? LEGAL_COPY.en;
+  const metaDescription = getLegalMetaDescription(locale, 'terms');
   const canonical = `${baseUrl}/${locale}/terms-of-service`;
   return {
     title: copy.termsOfService,
-    description: legal.terms.intro.slice(0, 158),
+    description: metaDescription,
     alternates: {
       canonical,
       languages: {
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     openGraph: {
       title: copy.termsOfService,
-      description: legal.terms.intro.slice(0, 158),
+      description: metaDescription,
       url: canonical,
       siteName: 'generatepasswordto.me',
       type: 'website',
