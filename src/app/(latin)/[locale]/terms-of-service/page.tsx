@@ -7,6 +7,7 @@ import { LEGAL_COPY } from '@/lib/legal-i18n';
 import { homeHref } from '@/lib/locale-links';
 import { getLegalMetaDescription } from '@/lib/legal-meta';
 import { buildStaticPageSocialMetadata } from '@/lib/static-page-metadata';
+import { buildBreadcrumbJsonLd } from '@/lib/structured-data';
 
 const baseUrl = 'https://www.generatepasswordto.me';
 const supportedLangs = ['en', 'uk', 'es', 'fr', 'de', 'it', 'pt', 'ru', 'zh', 'ja', 'pl', 'vi'];
@@ -52,9 +53,19 @@ export default async function TermsOfServicePage({ params }: { params: Promise<{
   const { locale } = await params;
   const copy = getStaticPageCopy(locale);
   const legal = LEGAL_COPY[locale] ?? LEGAL_COPY.en;
+  const canonical = `${baseUrl}/${locale}/terms-of-service`;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: copy.home, item: `${baseUrl}/${locale}` },
+    { name: copy.termsOfService, item: canonical },
+  ]);
 
   return (
     <LocalizedPageShell locale={locale}>
+      <script
+        id="terms-breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="max-w-4xl mx-auto px-4 pt-10 pb-16">
         <Breadcrumbs
           language={locale}

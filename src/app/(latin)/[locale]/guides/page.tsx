@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { getCachedGuides } from '@/lib/cached-content';
 import { homeHref } from '@/lib/locale-links';
 import { GUIDES_META_I18N } from '@/lib/guides-meta-i18n';
+import { buildBreadcrumbJsonLd } from '@/lib/structured-data';
 import { getGuideCategoryLabel, getGuidesUiLabels } from '@/lib/guides-i18n';
 import { formatGuideDate, getGuidesUiCopy } from '@/lib/guides-ui';
 import { getStatisticsLinkCopy, hasStatisticsPage } from '@/lib/statistics-link';
@@ -112,8 +113,18 @@ export default async function GuidesIndexPage({ params }: { params: Promise<{ lo
     },
   };
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: labels.home, item: `${baseUrl}/${locale}` },
+    { name: labels.guides, item: canonical },
+  ]);
+
   return (
     <LocalizedPageShell locale={locale}>
+      <script
+        id="guides-breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <script
         id="guides-collection-schema"
         type="application/ld+json"

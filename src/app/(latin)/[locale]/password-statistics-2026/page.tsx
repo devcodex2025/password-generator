@@ -5,6 +5,7 @@ import { homeHref } from '@/lib/locale-links';
 import { CJK_LOCALES } from '@/lib/cjk-locales';
 import { getStatsMeta } from '@/lib/stats-meta-i18n';
 import { buildStaticPageSocialMetadata } from '@/lib/static-page-metadata';
+import { SITE_OG_IMAGE_URL, buildBreadcrumbJsonLd } from '@/lib/structured-data';
 
 const baseUrl = 'https://www.generatepasswordto.me';
 const LOCALES = ['en', 'uk', 'es', 'fr', 'de', 'it', 'pt', 'ru', 'zh', 'ja', 'pl', 'vi'] as const;
@@ -534,24 +535,39 @@ export default async function PasswordStatisticsPage({ params }: { params: Promi
   const { locale } = await params;
   const copy = COPY[(locale as Locale) in COPY ? (locale as Locale) : 'en'];
   const meta = getStatsMeta(locale);
+  const canonical = `${baseUrl}/${locale}/${copy.slug}`;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: copy.home, item: `${baseUrl}/${locale}` },
+    { name: copy.h1, item: canonical },
+  ]);
 
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: copy.h1,
     description: meta.description,
+    image: SITE_OG_IMAGE_URL,
     datePublished: '2026-11-02',
     dateModified: '2026-11-02',
     inLanguage: locale,
     author: { '@type': 'Organization', name: 'GeneratePasswordTo Editorial Team' },
     publisher: { '@type': 'Organization', name: 'generatepasswordto.me', url: baseUrl },
     citation: copy.sources.map((s) => s.href),
-    mainEntityOfPage: `${baseUrl}/${locale}/${copy.slug}`,
+    mainEntityOfPage: canonical,
   };
 
   return (
     <LocalizedPageShell locale={locale}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script
+        id="stats-breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        id="stats-article-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <section className="max-w-4xl mx-auto px-4 pt-10 pb-16">
         <Breadcrumbs
           language={locale}

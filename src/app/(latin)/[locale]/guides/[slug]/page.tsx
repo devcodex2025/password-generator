@@ -31,6 +31,7 @@ import {
 import { getLocalizedInterlinkAnchor } from '@/lib/interlinking-anchors';
 import { getPlacementLabel } from '@/lib/interlinking-placements';
 import { homeHref } from '@/lib/locale-links';
+import { SITE_LOGO_URL } from '@/lib/structured-data';
 import VpnGuideVisualBlocks, {
   type VpnGuideVisualBlockId,
 } from '@/components/guides/VpnGuideVisualBlocks';
@@ -170,7 +171,7 @@ export default async function GuideArticlePage({
       name: 'Generate Password To Me',
       logo: {
         '@type': 'ImageObject',
-        url: `${baseUrl}/images/generate-password-preview.png`,
+        url: SITE_LOGO_URL,
       },
     },
     datePublished: guide.updatedAt,

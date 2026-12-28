@@ -1,5 +1,6 @@
 import lang from '@/components/lang.json';
 import { BASE_URL, HTML_LANG_MAP, getLocalizedMetaDescription } from '@/lib/home-metadata';
+import { SITE_LOGO_URL } from '@/lib/structured-data';
 
 const stripHtml = (s: string) => s.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 
@@ -91,7 +92,7 @@ export function buildHomeJsonLdScripts(locale: string): JsonLdScript[] {
     '@type': 'Organization',
     name: 'Generate Password To Me',
     url: BASE_URL,
-    logo: `${BASE_URL}/images/generate-password-preview.png`,
+    logo: SITE_LOGO_URL,
     sameAs: ['https://github.com/devcodex2025/password-generator'],
   };
 
@@ -125,31 +126,6 @@ export function buildHomeJsonLdScripts(locale: string): JsonLdScript[] {
           ? t('howtouse_step3').replace(/<[^>]*>/g, '')
           : 'Click Generate to create your password, then copy it to your clipboard.',
       },
-    ],
-  };
-
-  const canonical = locale === 'en' ? BASE_URL : `${BASE_URL}/${locale}`;
-
-  const breadcrumbJson = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: BASE_URL,
-      },
-      ...(locale !== 'en'
-        ? [
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: locale.toUpperCase(),
-              item: canonical,
-            },
-          ]
-        : []),
     ],
   };
 
@@ -188,7 +164,6 @@ export function buildHomeJsonLdScripts(locale: string): JsonLdScript[] {
     { id: 'website-schema', payload: websiteJson },
     { id: 'organization-schema', payload: organizationJson },
     { id: 'howto-schema', payload: howToJson },
-    { id: 'breadcrumb-schema', payload: breadcrumbJson },
     { id: 'software-app-schema', payload: softwareAppJson },
   ];
 }

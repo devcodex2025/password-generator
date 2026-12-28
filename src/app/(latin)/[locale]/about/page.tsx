@@ -9,6 +9,7 @@ import { ABOUT_COPY } from '@/lib/about-i18n';
 import { getStaticPageCopy, STATIC_PAGE_LOCALES } from '@/lib/static-pages-i18n';
 import { homeHref } from '@/lib/locale-links';
 import { buildStaticPageSocialMetadata } from '@/lib/static-page-metadata';
+import { buildBreadcrumbJsonLd } from '@/lib/structured-data';
 
 const baseUrl = 'https://www.generatepasswordto.me';
 const contactEmail = 'support@generatepasswordto.me';
@@ -57,9 +58,19 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   const copy = ABOUT_COPY[locale] ?? ABOUT_COPY.en;
   const shellCopy = getStaticPageCopy(locale);
+  const canonical = `${baseUrl}/${locale}/about`;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: shellCopy.home, item: `${baseUrl}/${locale}` },
+    { name: copy.title, item: canonical },
+  ]);
 
   return (
     <LocalizedPageShell locale={locale}>
+      <script
+        id="about-breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="max-w-5xl mx-auto px-4 pt-10 pb-10">
         <Breadcrumbs
           language={locale}

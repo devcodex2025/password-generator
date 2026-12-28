@@ -420,7 +420,6 @@ export default async function BestPasswordManagersPage({
     description: t.nordpassReviewText,
     brand: { '@type': 'Brand', name: 'NordPass' },
     url: 'https://nordpass.com',
-    image: `${baseUrl}/images/generate-password-preview.png`,
     offers: {
       '@type': 'AggregateOffer',
       lowPrice: '0',

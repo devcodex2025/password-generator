@@ -7,6 +7,7 @@ import { getStaticPageCopy, STATIC_PAGE_LOCALES } from '@/lib/static-pages-i18n'
 import { CONTACT_COPY, FAQ_TITLE } from '@/lib/contact-i18n';
 import { homeHref } from '@/lib/locale-links';
 import { buildStaticPageSocialMetadata } from '@/lib/static-page-metadata';
+import { buildBreadcrumbJsonLd } from '@/lib/structured-data';
 
 const baseUrl = 'https://www.generatepasswordto.me';
 const contactEmail = 'support@generatepasswordto.me';
@@ -64,31 +65,22 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
     availableLanguage: supportedLangs,
   };
 
-  const organizationContactSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Generate Password To Me',
-    url: baseUrl,
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'Customer Service',
-      email: contactEmail,
-      url: canonical,
-    },
-    logo: `${baseUrl}/images/generate-password-preview.png`,
-  };
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: copy.home, item: `${baseUrl}/${locale}` },
+    { name: copy.contact, item: canonical },
+  ]);
 
   return (
     <LocalizedPageShell locale={locale}>
       <script
+        id="contact-breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
         id="contact-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
-      />
-      <script
-        id="organization-contact-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationContactSchema) }}
       />
       <section className="max-w-4xl mx-auto px-4 pt-10 pb-16">
         <Breadcrumbs
