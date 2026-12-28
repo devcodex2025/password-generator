@@ -5,8 +5,9 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { ARTICLE_CATALOG, SUPPORTED_CONTENT_LANGUAGES, getArticleBySlug, getArticleContentLocale, getArticleLocales } from '@/content/articles';
+import { ARTICLE_CATALOG, getArticleBySlug, getArticleContentLocale, getArticleLocales } from '@/content/articles';
 import { getCachedGuide, getCachedGuides } from '@/lib/cached-content';
+import { buildGuideMetadata } from '@/lib/guide-metadata';
 import { getGuideCategoryLabel, getGuidesUiLabels } from '@/lib/guides-i18n';
 import { formatGuideDate, getGuidesUiCopy } from '@/lib/guides-ui';
 import {
@@ -84,73 +85,7 @@ export async function generateMetadata({
     return {};
   }
 
-  // A guide is indexable under a locale only when the catalog has a reviewed
-  // translation for it. `guide.locale` stays `en` when a database-backed
-  // deployment has no stored localized row and falls back.
-  const catalogEntry = ARTICLE_CATALOG.find((article) => article.slug === slug);
-  const catalogHasLocale = catalogEntry ? Boolean(getArticleContentLocale(catalogEntry, locale)) : true;
-  const servedLocale = guide.locale.toLowerCase().split(/[-_]/)[0];
-  const hasLocale = catalogHasLocale && servedLocale === locale;
-  const isFallbackLocale = !hasLocale;
-  const canonical = isFallbackLocale
-    ? `${baseUrl}/en/guides/${slug}`
-    : `${baseUrl}/${locale}/guides/${slug}`;
-
-  const alternateLocales = catalogEntry
-    ? SUPPORTED_CONTENT_LANGUAGES.filter((lang) => Boolean(getArticleContentLocale(catalogEntry, lang)))
-    : SUPPORTED_CONTENT_LANGUAGES;
-
-  return {
-    title: guide.seoTitle,
-    description: guide.seoDescription,
-    keywords: guide.keywords,
-    alternates: {
-      canonical,
-      languages: {
-        ...Object.fromEntries(
-          alternateLocales.map((lang) => [
-            hreflangMap[lang] || lang,
-            `${baseUrl}/${lang}/guides/${slug}`,
-          ])
-        ),
-        'x-default': `${baseUrl}/en/guides/${slug}`,
-      },
-    },
-    openGraph: {
-      title: guide.seoTitle,
-      description: guide.seoDescription,
-      url: canonical,
-      siteName: 'generatepasswordto.me',
-      type: 'article',
-      // Explicit size and type: a route handler (unlike the opengraph-image file convention)
-      // does not add og:image:width/height/type on its own.
-      images: [
-        {
-          url: `${baseUrl}/${locale}/guides/${slug}/opengraph-image`,
-          width: 1200,
-          height: 630,
-          type: 'image/png',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: guide.seoTitle,
-      description: guide.seoDescription,
-      images: [`${baseUrl}/${locale}/guides/${slug}/opengraph-image`],
-    },
-    robots: {
-      index: !isFallbackLocale,
-      follow: true,
-      googleBot: {
-        index: !isFallbackLocale,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
-  };
+  return buildGuideMetadata({ slug, locale, guide });
 }
 
 function GuideInterlinkBlock({

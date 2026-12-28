@@ -1,6 +1,7 @@
 import { ARTICLE_CATALOG, getArticleBySlug, getArticleContentLocale, getLocalizedArticle } from '@/content/articles';
 import { getMongoDb } from '@/lib/mongodb';
 import { getPostgresPool } from '@/lib/postgres';
+import { normalizeLocale } from '@/lib/locale-normalize';
 
 export interface GuideArticleDTO {
   slug: string;
@@ -37,6 +38,21 @@ export function localeCandidates(locale: string): string[] {
   if (base === 'uk') candidates.push('ua');
   if (!candidates.includes('en')) candidates.push('en');
   return Array.from(new Set(candidates));
+}
+
+/**
+ * The locale stored on a returned guide. When the requested locale and the
+ * stored row are aliases (`ua`/`uk`), keep the requested alias so metadata
+ * treats it as a real localized row instead of an English fallback.
+ */
+export function resolveRepositoryLocale(requestedLocale: string, foundLocale: string): string {
+  const requested = normalizeLocale(requestedLocale);
+  const found = normalizeLocale(foundLocale);
+  if (requested === 'uk' && found === 'uk') {
+    const rawRequested = String(requestedLocale || '').trim().toLowerCase().split(/[-_]/)[0];
+    return rawRequested === 'ua' ? 'ua' : 'uk';
+  }
+  return found;
 }
 
 function escapeRegExp(value: string): string {
@@ -88,7 +104,7 @@ class JsonContentRepository implements ContentRepository {
 
       return [{
         slug: article.slug,
-        locale,
+        locale: resolveRepositoryLocale(locale, contentLocale),
         image: `/images/guides/${article.slug}.webp`,
         category: article.category,
         readingMinutes: estimateReadingMinutes({
@@ -118,7 +134,7 @@ class JsonContentRepository implements ContentRepository {
     const localized = getLocalizedArticle(article, contentLocale);
     return {
       slug: article.slug,
-      locale,
+      locale: resolveRepositoryLocale(locale, contentLocale),
       image: `/images/guides/${article.slug}.webp`,
       category: article.category,
       readingMinutes: estimateReadingMinutes({
@@ -138,7 +154,7 @@ class JsonContentRepository implements ContentRepository {
   }
 }
 
-class DatabaseContentRepository implements ContentRepository {
+export class DatabaseContentRepository implements ContentRepository {
   private async queryList(locale: string) {
     const pool = getPostgresPool();
 
@@ -257,7 +273,7 @@ class DatabaseContentRepository implements ContentRepository {
     for (const candidate of localeCandidates(locale)) {
       rows = await this.queryList(candidate);
       if (rows.rows.length > 0) {
-        effectiveLocale = candidate;
+        effectiveLocale = resolveRepositoryLocale(locale, candidate);
         break;
       }
     }
@@ -290,7 +306,7 @@ class DatabaseContentRepository implements ContentRepository {
     for (const candidate of localeCandidates(locale)) {
       result = await this.queryOne(slug, candidate);
       if (result.rows.length > 0) {
-        effectiveLocale = candidate;
+        effectiveLocale = resolveRepositoryLocale(locale, candidate);
         break;
       }
     }
@@ -363,7 +379,7 @@ class MongoContentRepository implements ContentRepository {
         .sort({ updatedAt: -1 })
         .toArray();
       if (docs.length > 0) {
-        effectiveLocale = String(docs[0].locale || locale).toLowerCase();
+        effectiveLocale = resolveRepositoryLocale(locale, String(docs[0].locale || locale));
         break;
       }
     }
@@ -401,7 +417,7 @@ class MongoContentRepository implements ContentRepository {
     for (const query of this.localeQueryVariants(locale)) {
       doc = await db.collection<MongoGuideDocument>(this.collectionName).findOne({ slug, ...query });
       if (doc) {
-        effectiveLocale = String(doc.locale || locale).toLowerCase();
+        effectiveLocale = resolveRepositoryLocale(locale, String(doc.locale || locale));
         break;
       }
     }
