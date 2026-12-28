@@ -1,0 +1,390 @@
+# Детальне завдання для агента: SEO / GEO / E-E-A-T / link-building (2026-12-28)
+
+Джерело: `docs/seo-geo-linkbuilding-audit-2026-12-28.md` (живий аудит прода й read-only розбір коду).
+Репозиторій: `C:\Users\karbi\password-generator`, базова гілка `next`, HEAD на старті `fca364a`.
+Формат роботи: окрема гілка, локальні коміти, **без `git push` і без деплою**.
+
+## 0. Обов'язкові правила виконання
+
+Ці правила застосовуються після **кожного великого пункту** (кожного етапу нижче).
+
+1. **Відмітити виконане в цьому файлі**:
+   - усі чекбокси виконаного етапу замінити `[ ]` на `[x]`;
+   - у таблиці прогресу (розділ 1) поставити `[x]`, дату і короткий SHA коміту;
+   - у журналі виконання (розділ 11) додати 1-2 рядки: що зроблено, номери комітів, результат тестів.
+2. **Виконати юніт-тести**:
+   - завжди `npm test` (node tests для `src/**/*.test.mjs`);
+   - якщо змінювались `.ts` / `.tsx` / React / контент статей: додатково `npm run test:components` (vitest);
+   - якщо змінювались metadata / sitemap / локалі: додатково `npm run seo:locales`;
+   - після етапів 1, 3, 5, 6, 9 і у фінальному етапі 10: `npm run build`;
+   - якщо є зміни контенту в `src/content/articles/*`: `npm run content:validate` (якщо придатний до змін; інакше зафіксувати причину);
+   - якщо тест падає: **не відмічати пункт і не робити коміт**, поки не виправлено. Якщо падіння інфраструктурне (наприклад `ENOSPC` на диску), зафіксувати точну помилку в журналі й не маскувати її.
+3. **Зробити локальний коміт**:
+   - `git status --short`, `git diff --stat`, `git diff --cached --stat`;
+   - стейджити тільки файли цього етапу; чужі/незв'язані зміни не чіпати;
+   - повідомлення коміту коротке, конкретне, у стилі репозиторію (наприклад `Fix Ukrainian guide indexation metadata`); у тілі додати `Prepared with an AI coding assistant.`;
+   - коміт локальний. **Не робити `git push`**, не деплоїти, не запускати міграції/seed прод-БД без окремого дозволу власника.
+   - не комітити секрети, ключі, `.env*`, `gsc-service-account.json`, `~/.config/opencode/link-building/identity.json`.
+4. **Оновити таблицю прогресу**:
+   - після коміту вписати короткий SHA у таблицю прогресу;
+   - якщо таблиця оновлюється після вже зробленого коміту, зробити окремий маленький docs-коміт або `git commit --amend --no-edit` (тільки для ще не запушеного локального коміту).
+5. **Короткий звіт після етапу** (у відповіді користувачу): що зроблено, які команди тестів запущені й результат, SHA коміту, що заблоковано або потребує рішення власника.
+
+Технічні правила середовища:
+
+- Windows PowerShell: не використовувати `&&` як роздільник; запускати команди окремо або через `;`.
+- Для шляхів із `[locale]` / `[slug]` використовувати `-LiteralPath` (Get-Content, Select-String) або node-скрипти.
+- PowerShell тут не має `Invoke-WebRequest -SkipHttpErrorCheck`; для live-перевірок використовувати `curl.exe`.
+- Не редагувати `public/sitemap.xml` руками: він генерується `postbuild` через `next-sitemap.config.js` і не комітиться (у `.gitignore`).
+- Контент гайдів у проді може читатися з БД; зміни в `src/content/articles/*` самі по собі можуть не потрапити на прод без re-seed. Це окремий крок власника (див. розділ 10).
+- Якщо завдання неможливо виконати без доступу/даних (GSC, БД, платний сервіс, CAPTCHA) — пункт лишається `[ ]` з позначкою `BLOCKED: причина` в журналі.
+
+## 1. Таблиця прогресу
+
+| # | Етап | Пріоритет | Статус | Дата | Коміт |
+|---|---|---|---|---|---|
+| 0 | Підготовка гілки, baseline-тести, коміт завдань | P0 | [ ] | | |
+| 1 | `/uk/guides/*`: прибрати noindex, вирівняти canonical/hreflang/sitemap | P0 | [ ] | | |
+| 2 | Довжини та дублі title/description (усі 240 URL) | P1 | [ ] | | |
+| 3 | Open Graph і Twitter для 60 URL без `og:image` | P1 | [ ] | | |
+| 4 | Structured data: дублі BreadcrumbList, Article, Product, Organization | P1 | [ ] | | |
+| 5 | GEO: `llms.txt`, хибні числа, биті посилання, `ai.txt` | P1 | [ ] | | |
+| 6 | E-E-A-T: джерела в гайдах, автор/редакція, методологія порівняння | P1 | [ ] | | |
+| 7 | Регресійний live-аудит-скрипт + тести | P1 | [ ] | | |
+| 8 | Гігієна: manifest, README, застарілі audit-output, CWV-план | P2 | [ ] | | |
+| 9 | Link-building кампанія: лог, кандидати, подання, валідація | P1 | [ ] | | |
+| 10 | Фінальна перевірка, build, повний звіт | P0 | [ ] | | |
+
+Позначки в чекбоксах нижче: `[ ]` — не зроблено, `[x]` — зроблено й закомічено, `[~]` — зроблено, але заблоковано на зовнішній дії (описати в журналі).
+
+## 2. Етап 0. Підготовка (P0)
+
+- [ ] Переконатися, що робоче дерево без сторонніх змін: `git status --short`. Уже наявні два нові документи (`docs/seo-geo-linkbuilding-audit-2026-12-28.md`, `docs/agent-task-seo-geo-2026-12-28.md`) — це частина завдання.
+- [ ] Створити гілку: `git switch -c codex/seo-geo-2026-12-28`.
+- [ ] Прогнати baseline-тести й записати результат у журнал: `npm test`; `npm run test:components`; `npm run seo:locales`. (Якщо щось падає ще до змін — зафіксувати окремо й не «лікувати» в цьому етапі, якщо це не інфраструктура.)
+- [ ] Закомітити документи аудиту й цього завдання: `git add docs/seo-geo-linkbuilding-audit-2026-12-28.md docs/agent-task-seo-geo-2026-12-28.md`, коміт `Add SEO/GEO audit and agent task list`.
+- [ ] Відмітити цей етап у таблиці прогресу й закомітити оновлення (docs-коміт).
+
+**Приймання:** гілка створена; baseline-результати в журналі; обидва документи в локальних комітах; `git status --short` чистий.
+
+## 3. Етап 1. P0: `/uk/guides/*` — прибрати noindex і вирівняти canonical/hreflang/sitemap
+
+**Проблема (підтверджено на проді 2026-12-28):** усі 12 URL `/uk/guides/<slug>` віддають `<meta name="robots" content="noindex, follow">`, `canonical` на `/en/guides/<slug>`, але контент український, `Article.inLanguage="uk"`, URL є в `sitemap.xml` (240 URL) і має `hreflang` self + reciprocal.
+
+**Причина в коді (гіпотеза, підтвердити тестом):**
+- `src/app/(latin)/[locale]/guides/[slug]/page.tsx` (рядки ~88-95): `servedLocale = guide.locale.toLowerCase().split(/[-_]/)[0]`, `hasLocale = catalogHasLocale && servedLocale === locale`, `isFallbackLocale = !hasLocale`; canonical і robots залежать від `isFallbackLocale`.
+- `src/app/(cjk)/cjk/[locale]/guides/[slug]/page.tsx` — перевірити аналогічну логіку (для cjk локалей, щоб не зламати).
+- `src/lib/content-repository.ts`: `localeCandidates` для `uk` повертає `['uk', 'ua', 'en']`; `getGuide`/`listGuides` повертають `effectiveLocale` = фактична локаль рядка БД. Якщо в БД рядок під `ua`, `effectiveLocale === 'ua'`, порівняння з `'uk'` не проходить.
+- `next-sitemap.config.js`: `SITEMAP_LANGUAGES`, `ALL_LANGUAGES`, `viTranslatedGuideSlugs`, `guideLocaleAvailability` — після фіксу переконатися, що sitemap не суперечить фактичному стану (12 укр. гайдів мають лишатися в sitemap).
+
+**Що зробити:**
+- [ ] Прочитати `src/lib/content-repository.ts` і `src/content/articles.ts` (`getArticleContentLocale`, `getArticleLocales`, `normalizeContentLocale` — точні назви з коду) та зрозуміти, де саме виникає `effectiveLocale='ua'` для запиту `uk`.
+- [ ] Нормалізувати аліас на рівні репозиторію: якщо запит `uk`, а рядок знайдено під `ua`, повертати `locale: 'uk'` (і навпаки для сумісності). Не ламати сумісність з рядками БД, які реально мають `ua`.
+- [ ] У `guides/[slug]/page.tsx` (latin і cjk) порівнювати нормалізовані локалі (наприклад, через єдину функцію `normalizeLocale`), щоб `ua`/`uk` ніколи не вважалися fallback один для одного. Переконатися, що справжній fallback (немає перекладу) й далі дає `noindex` + canonical на `/en`, як задумано.
+- [ ] Додати юніт-тести (node test або vitest, залежно від того, що імпортується без БД; для репозиторію — mock/фейкові рядки):
+  - `getGuide('how-to-create-strong-passwords', 'uk')` з рядом БД `locale='ua'` повертає `locale === 'uk'`;
+  - metadata для `uk`-гайда: `robots.index !== false` (тобто `index, follow`), canonical === self URL, hreflang містить `uk` self і `x-default`;
+  - регрес: для локалі без перекладу (наприклад `vi` для гайда, якого немає в `viTranslatedGuideSlugs`) metadata лишається `noindex` і canonical на `/en`.
+- [ ] Не змінювати БД у цьому етапі. Міграцію `content_article_locales.locale: ua -> uk` (Postgres/Mongo) підготувати окремим описом у звіті й чекати дозволу власника.
+- [ ] Після змін: `npm test`; `npm run test:components`; `npm run seo:locales`; `npm run build`. Перевірити локально (якщо можливо) HTML `/uk/guides/how-to-create-strong-passwords`.
+- [ ] Локальний коміт: `Fix Ukrainian guide indexation metadata` (тіло: причина, що змінено, тести, `Prepared with an AI coding assistant.`).
+- [ ] Відмітити чекбокси й таблицю прогресу, звіт користувачу. **Прод-перевірка після деплою — етап 10/10А, не тут.**
+
+**Приймання етапу:** тести зелені; unit-тест доводить `uk` + `ua`-рядок БД => `index, follow` + self-canonical; справжні fallback-локалі досі `noindex`; sitemap-конфіг не суперечить; коміт є.
+
+**Ризики:** якщо в проді контент читається з БД, а не з `src/content/articles/*`, код-фікс у репозиторії спрацює після деплою; перевірити, чи `getGuide` у проді взагалі доходить до `ua`-рядка (це видно з `Article.inLanguage`/HTML). Якщо ні — причина може бути в іншому місці (наприклад у кеші `cached-content.ts`, `GUIDES_CACHE_VERSION`), і це треба зафіксувати в журналі.
+
+## 4. Етап 2. P1: довжини та дублі title / description
+
+**Факти аудиту:** title > 60 символів — 60 з 240 URL; description > 160 — 24 URL; description < 70 — 18 URL (переважно `ja`/`zh`); дублі title: `Contact` (2) і `Kontakt` (2).
+
+**Де правити (перевірити кожен файл перед зміною):**
+- статичні: `src/app/(latin)/[locale]/about/page.tsx`, `contact/page.tsx`, `privacy-policy/page.tsx`, `terms-of-service/page.tsx`, `password-statistics-2026/page.tsx`; дзеркала в `src/app/(cjk)/cjk/[locale]/...`;
+- порівняння: `.../best-password-managers-2026/page.tsx` (latin + cjk);
+- індекс гайдів: `.../guides/page.tsx` (latin + cjk), словники `guidesMetaI18n` / `guides-i18n`;
+- статті: `seoTitle` / `seoDescription` у `src/content/articles/*.ts` (усі 12 слотів × локалі, де є переклади);
+- шаблони: `src/lib/static-pages-i18n.ts` (`contactTitle: 'Contact'` тощо).
+
+**Що зробити:**
+- [ ] Виписати точний список проблемних URL з живого краулу (або повторно зібрати краулом за інструкцією з `docs/agent-task-seo-geo-2026-12-28.md` / скриптом етапу 7, коли він буде) і зберегти як робочий артефакт поза комітом (наприклад у temp) або в `docs/` як таблицю.
+- [ ] About: description зараз 273-356 символів на 10 локалях (використовується `copy.intro`). Додати окреме коротке `metaDescription` (120-160) на локаль, не ламаючи видимий текст сторінки.
+- [ ] Contact: title `Contact`/`Kontakt` -> унікальний з брендом і наміром (наприклад `Contact Generate Password To Me` / локалізований варіант), <= 60 символів.
+- [ ] `password-statistics-2026`: title 72-75 символів -> скоротити до <= 60; description 169-195 -> 120-160.
+- [ ] `best-password-managers-2026`: title 63 -> <= 60; description 161-182 -> 120-160 (5 локалей).
+- [ ] `guides` index: title 62 -> <= 60; description 163-179 -> 120-160 (3 локалі).
+- [ ] Статті з title 61-75 і description 161-169 або < 70: виправити в `src/content/articles/*.ts`; для `ja`/`zh` орієнтуватись на ~70-90 символів (CJK компактніші), не роздувати штучно.
+- [ ] Перевірити, що немає дублів title/description по всьому sitemap (крім свідомих винятків, якщо є).
+- [ ] Тести: додати/оновити unit-перевірку довжин (наприклад `src/lib/home-seo.test.mjs` або новий `seo-metadata.test.mjs`), якщо метадані доступні без Next-рантайму; інакше — перевірка на рівні даних/словників. Запустити `npm test`, `npm run test:components`, `npm run seo:locales`, `npm run build`.
+- [ ] Локальний коміт `Tighten titles and descriptions across locales`.
+- [ ] Відмітити чекбокси й таблицю прогресу.
+
+**Важливо:** якщо прод віддає контент із БД (не з `src/content/articles/*`), зміни `seoTitle`/`seoDescription` в репозиторії можуть не з'явитися на проді без re-seed. Зафіксувати це в звіті як залежність від власника.
+
+**Приймання:** на всіх 240 URL title <= 60 (CJK — за погодженим лімітом), description у 120-160 (CJK 70-90), без дублів серед локалей; тести й build зелені; коміт є.
+
+## 5. Етап 3. P1: Open Graph і Twitter для 60 URL без `og:image`
+
+**Факти аудиту:** `og:image` відсутній на 60 URL: шаблони `about`, `contact`, `privacy-policy`, `terms-of-service`, `password-statistics-2026` × 12 локалей. На цих шаблонах `twitter:title`/`twitter:description` беруться з головної, а `og:title` правильний.
+
+**Де правити:**
+- `src/app/(latin)/[locale]/about/page.tsx`, `contact/page.tsx`, `privacy-policy/page.tsx`, `terms-of-service/page.tsx`, `password-statistics-2026/page.tsx`;
+- дзеркала: `src/app/(cjk)/cjk/[locale]/...`;
+- за потреби спільний helper (наприклад `src/lib/metadata.ts` або наявний `src/lib/home-metadata.ts` / `static-pages-*`), щоб не дублювати код у 10 файлах.
+
+**Що зробити:**
+- [ ] Знайти наявний OG-генератор/маршрут (`opengraph-image` для гайдів/головної, `public/images/generate-password-preview.png`, `src/app/**/opengraph-image.*`) і вирішити: один спільний fallback 1200×630 для статичних сторінок або окремі зображення. Не плодити зайві динамічні OG-роути без потреби.
+- [ ] Додати `openGraph.images` (URL, width 1200, height 630, alt) на всі 5 шаблонів у latin і cjk деревах. Перевірити, що `metadataBase`/абсолютний URL коректний.
+- [ ] Додати/виправити `twitter`: `card: 'summary_large_image'`, `title` = title сторінки, `description` = description сторінки, `image` = той самий OG. Переконатися, що шаблонне наслідування з layout не перекриває сторінкові значення (у Next.js metadata у дочірньому сегменті має пріоритет; перевірити фактичний HTML).
+- [ ] Перевірити `password-statistics-2026`: `og:type=article` — додати `og:image` і `article` metadata за наявності.
+- [ ] Юніт-тест (за можливості): експортувати спільний helper і перевірити, що повертає `openGraph.images` і `twitter.card`; якщо metadata генерується в server component без експорту — винести побудову в чисту функцію й покрити тестом.
+- [ ] Тести: `npm test`, `npm run test:components`, `npm run build`. За можливості локально `npm start` і `curl.exe` HTML 5 шаблонів.
+- [ ] Локальний коміт `Add Open Graph and Twitter metadata to static pages`.
+- [ ] Відмітити чекбокси й таблицю прогресу.
+
+**Приймання:** у HTML усіх 60 URL є `og:image` (URL віддає 200, `content-type: image/*`), `twitter:title` == `<title>`, `twitter:description` == `<meta name="description">`; тести й build зелені; коміт є.
+
+## 6. Етап 4. P1: structured data — дублі та дрібні прогалини
+
+**Факти аудиту:**
+- на 144 сторінках статей два `BreadcrumbList`: загальний з layout (1 елемент) і статейний (3 елементи);
+- `Article` на `/en/password-statistics-2026` без `image` і без `mainEntityOfPage`;
+- `Product` на порівнянні використовує загальний прев'ю сайту як `image`;
+- `Organization.logo` вказує на OG-прев'ю 1200×630 (`generate-password-preview.png`) замість квадратного логотипу;
+- `FAQPage` валідний (10 питань, усі видимі), `HowTo` присутній.
+
+**Де правити:**
+- `src/app/(latin)/[locale]/guides/[slug]/page.tsx`, `src/app/(cjk)/cjk/[locale]/guides/[slug]/page.tsx`;
+- `src/app/(latin)/[locale]/password-statistics-2026/page.tsx`, `best-password-managers-2026/page.tsx` і cjk-дзеркала;
+- загальний JSON-LD layout (знайти `BreadcrumbList` / `Organization` у `src/components` / `src/lib` / `src/app/**/layout.tsx`).
+
+**Що зробити:**
+- [ ] Прибрати дубль `BreadcrumbList` на статтях: layout не має емітити breadcrumb для сторінок, де є власний breadcrumb (або прибрати загальний зовсім, якщо він ніде не потрібен). Перевірити головну й статичні сторінки, щоб breadcrumb там не зник, якщо потрібен.
+- [ ] `password-statistics-2026`: додати `image` (реальне або спільний OG 1200×630) і `mainEntityOfPage`; `author` узгодити з етапом 6 (не робити розбіжності з видимим byline).
+- [ ] `Product` на порівнянні: або реальне зображення продукту (перевірити ліцензію/наявність), або прибрати поле `image` / зайві поля, щоб не було маніпулятивної розмітки. Не вигадувати рейтинги/відгуки, яких немає на сторінці.
+- [ ] `Organization.logo`: підготувати квадратний логотип (наприклад `public/images/logo-512.png` або наявний) і вказати його; перевірити, що файл існує і віддається 200.
+- [ ] Перевірити валідність JSON-LD (JSON.parse кожного блоку, `@context`, `@type`), відсутність порожніх полів і дублів типів (окрім законних, як FAQ + WebSite).
+- [ ] Тести: додати перевірку, що на сторінці гайда рівно один `BreadcrumbList` (можна юніт-тестом на функцію побудови JSON-LD, якщо вона є, або в скрипті етапу 7). Запустити `npm test`, `npm run test:components`, `npm run build`.
+- [ ] Локальний коміт `Clean up structured data duplicates and gaps`.
+- [ ] Відмітити чекбокси й таблицю прогресу.
+
+**Приймання:** 1 `BreadcrumbList` на статтю/порівняння/статичні сторінки (де він потрібен), валідний JSON-LD на всіх 240 URL, `Organization.logo` існує, Article статистики має `image`/`mainEntityOfPage`; тести й build зелені; коміт є.
+
+## 7. Етап 5. P1: GEO — актуалізувати `llms.txt` і прибрати биті посилання
+
+**Факти аудиту (живий `https://www.generatepasswordto.me/llms.txt`, HTTP 200):**
+- «Available in 11 languages» — фактично 12 локалей: `en, uk, es, fr, de, it, pt, ru, zh, ja, pl, vi`;
+- «canonical entry point» вказано `https://www.generatepasswordto.me` (301 -> `/en`), а не `/en`;
+- список мов містить `/ua` (301 -> `/uk`), немає `/uk` і `/vi`;
+- «~22 practical security guides per language» — фактично 12 гайдів;
+- посилання `skills/generate-password/SKILL.md` і `skills/use-password-generator-site/SKILL.md` повертають **404** (тека `skills/` не в `public/`);
+- `public/.well-known/ai.txt` коректний, але політику варто узгодити з `llms.txt`.
+
+**Що зробити:**
+- [ ] Перевірити актуальний `public/llms.txt` і `public/.well-known/ai.txt` (і `public/robots.txt` на узгодженість).
+- [ ] Переписати `llms.txt`: 12 мов, канонічна головна `/en`, перелічити `/uk` і `/vi` (без `/ua`), 12 практичних гайдів, дата оновлення; прибрати неправдиві числа.
+- [ ] Вирішити долю двох `skills/*/SKILL.md`: або скопіювати/опублікувати їх у `public/skills/...` (і додати в sitemap? ні, це не HTML-сторінки — просто статичні файли), або прибрати рядки з `llms.txt`. Не публікувати те, що містить внутрішні інструкції/секрети — спочатку прочитати файли.
+- [ ] Перевірити ВСІ URL, згадані в `llms.txt`, `ai.txt`, `robots.txt` (sitemap) на 200 (можна скриптом із етапу 7).
+- [ ] Зафіксувати політику AI-доступу: `ai.txt` дозволяє навчання з атрибуцією, `llms.txt` описує цитування — переконатися, що немає суперечності.
+- [ ] Додати unit-тест/перевірку в `seo:locales` або новий скрипт: `llms.txt` не містить `/ua`, «11 languages», «22 practical»; усі відносні посилання з нього існують у `public/`.
+- [ ] Тести: `npm test`; `npm run seo:locales`; за потреби `npm run build`.
+- [ ] Локальний коміт `Update llms.txt facts and remove dead skill links`.
+- [ ] Відмітити чекбокси й таблицю прогресу.
+
+**Приймання:** `llms.txt` фактично точний (12 мов, 12 гайдів, `/en` canonical, `/uk` і `/vi`), жодного битого посилання; перевірка автоматизована; коміт є.
+
+## 8. Етап 6. P1: E-E-A-T — джерела, автор/редакція, методологія
+
+**Факти аудиту:**
+- у 12 гайдах лише 1 зовнішнє посилання (GitHub у футері), попри згадки NIST SP 800-63B, OWASP, PCI DSS v4.0, HIBP, EFF;
+- автор усюди `Organization` («GeneratePasswordTo Editorial Team»), немає людини/редакції з ім'ям, біо, сторінкою авторів; JSON-LD `author` — Organization;
+- на `/en/best-password-managers-2026` є «We tested three leading solutions side by side», але немає методології, дати тестування, автора;
+- `datePublished`/`dateModified` усіх гайдів = 2026-11-07; після реальних правок треба оновлювати `updatedAt` і `sitemap-lastmod.js` (тест `sitemap-lastmod.test.mjs` стежить за синхронністю).
+
+**Що зробити (крок за кроком, можна розбити на підкоміти в межах етапу):**
+
+### 6.1. Джерела в гайдах
+- [ ] Додати в кожен гайд (мінімум EN і UK як пріоритет; решта локалей — за можливості) 3-5 авторитетних зовнішніх джерел: NIST SP 800-63B, OWASP Authentication / Password Storage Cheat Sheet, PCI DSS v4.0, Have I Been Pwned, EFF Diceware тощо. Посилання інлайнові або секція «References»; `target="_blank"` за наявною конвенцією, `rel="noopener noreferrer"`.
+- [ ] Використовувати лише реальні, стабільні URL (перевірити 200 перед комітом).
+- [ ] Якщо контент гайдів живе в `src/content/articles/*.ts` — правити там; перевірити `npm run content:validate` і відповідні тести.
+
+### 6.2. Автор / редакція
+- [ ] Створити сторінку або секцію редакції (наприклад `/en/about#editorial` або окрему `/en/editorial`) з описом процесу рев'ю, контактом (`support@generatepasswordto.me`), за можливості іменем/родлю редактора. **Не вигадувати реальних людей і ступенів** — узгодити з власником; якщо рішення немає, залишити `[~] BLOCKED: потрібне рішення власника щодо публічної авторської ідентичності`.
+- [ ] Узгодити видимий byline з `Article.author` у JSON-LD: або `Organization` з `url` на сторінку редакції, або `Person` (якщо власник погодить ім'я). Додати `author.url` / `sameAs` за наявності.
+- [ ] Додати посилання на редакційну сторінку у футер/про гайд.
+
+### 6.3. Методологія порівняння
+- [ ] На сторінці `best-password-managers-2026` (latin + cjk, де є переклад) додати блок «How we evaluated»: дата тестування, критерії (безпека, ціна, платформи, відновлення, приватність), що саме перевіряли, коли оновлено ціни; вказати автора й дату оновлення. Прибрати безумовне «We tested», якщо тестування не проводилося — замінити на чесне формулювання (наприклад «ми проаналізували публічну документацію та ціни на <дата>»).
+- [ ] Переконатися, що affiliate-розкриття залишається видимим і не суперечить методології.
+
+### 6.4. Дати й тести
+- [ ] Після змістовних правок оновити `updatedAt`/`dateModified` лише там, де контент справді змінився; синхронізувати `sitemap-lastmod.js` (тест).
+- [ ] Тести: `npm test`; `npm run test:components`; `npm run content:validate` (за наявності змін контенту); `npm run build`.
+- [ ] Локальні коміти: окремо `Add authoritative sources to security guides`, `Add comparison methodology`, `Add editorial transparency page` (або один коміт, якщо зміни малі; краще 2-3 дрібні).
+- [ ] Відмітити чекбокси й таблицю прогресу; у звіті чітко вказати, що заблоковано рішенням власника.
+
+**Приймання:** кожен гайд має >=3 валідні зовнішні джерела (мінімум EN/UK); byline узгоджений зі schema; порівняння має методологію/дату/критерії; дати й `sitemap-lastmod.js` синхронні; тести й build зелені; коміти є.
+
+## 9. Етап 7. P1: регресійний live-аудит-скрипт + тести
+
+**Мета:** після кожного релізу мати автоматичну перевірку, щоб P0/P1 не повернулися.
+
+**Що зробити:**
+- [ ] Додати `scripts/seo-live-audit.mjs` (або розширити наявний `scripts/validate-seo-locales.mjs` / додати `scripts/seo-audit-live.mjs`): читає `sitemap.xml` (URL можна передати аргументом, за замовчуванням прод або `http://localhost:3000`), для кожного URL перевіряє: HTTP 200; `meta robots` без `noindex` (для URL зі sitemap); canonical == self; hreflang reciprocal і self; `<title>` 1..60 (CJK окремо); description у межах; `og:image` 200; `twitter:card`; JSON-LD парситься, рівно один `BreadcrumbList` на статтях; `html lang` відповідає локалі. Підсумок + ненульовий exit code на порушеннях.
+- [ ] Додати `npm`-скрипт (наприклад `seo:live-audit`) і, за бажання, режим `--fixtures` для офлайн-тесту без мережі.
+- [ ] Юніт-тести на логіку перевірок (`src/**/*.test.mjs` або `scripts/lib` + тест): мінімум на `noindex`, canonical mismatch, дубль BreadcrumbList, довжини title/description, відсутній og:image. Не залежати від мережі в unit-тестах.
+- [ ] Тести: `npm test`, `npm run seo:locales`, `npm run build`.
+- [ ] Локальний коміт `Add live SEO regression audit script`.
+- [ ] Відмітити чекбокси й таблицю прогресу.
+
+**Приймання:** скрипт детермінований, має тести, падає з ненульовим кодом на регресіях; на проді після деплою етапу 1 проходить без порушень (запуск на проді — у етапі 10, якщо є доступ; інакше зафіксувати `BLOCKED`).
+
+## 10. Етап 8. P2: гігієна репозиторію та документації
+
+- [ ] `public/manifest.json`: `short_name: "React App"` -> осмислена назва (`Generate Password To Me` або коротка версія); перевірити `name`, `icons` (файли існують).
+- [ ] `public/site.webmanifest`: порожні `name`/`short_name` і дублювання з `manifest.json`. Лишити один маніфест (перевірити, який підключений у layout metadata), другий прибрати або привести до ладу; не зламати 200 на посиланнях.
+- [ ] `README.md`: виправити твердження, що англійська головна канонічна на `/`, а `/en` 301 -> `/`; насправді `/` 301 -> `/en`. Оновити таблицю мов (`/ua` -> `/uk`, додати `/vi`, якщо є) і будь-які інші застарілі факти про локалі.
+- [ ] `audit-output/` (2026-12-13): позначити як застарілий (наприклад `audit-output/README.md` з «Superseded by `docs/seo-geo-linkbuilding-audit-2026-12-28.md`») або перемістити в архів; не видаляти історію без потреби.
+- [ ] CWV: спробувати виміряти через GSC/PSI (якщо є доступ і квота). Якщо квота вичерпана — зафіксувати `BLOCKED: PageSpeed API quota`, не вигадувати цифри. Важкі JS-чанки (228 KB + 159 KB) і рекламу не чіпати без польових даних.
+- [ ] Тести: `npm test`, `npm run test:components` (якщо змінювався layout/manifest), `npm run build`.
+- [ ] Локальний коміт `Clean up manifest and outdated SEO docs` (можна розділити на 2 коміти: manifest і docs).
+- [ ] Відмітити чекбокси й таблицю прогресу.
+
+**Приймання:** один коректний маніфест, README відповідає реальності, `audit-output` позначено як застарілий, тести й build зелені, коміт є.
+
+## 11. Етап 9. P1: link-building кампанія (за скілом `link-building` v3.3.0)
+
+**Старт:** після деплою етапу 1 (P0) власником; до деплою можна готувати лог і кандидатів. **Без push/деплою з боку агента.** Не обходити CAPTCHA/Cloudflare/ToS; CAPTCHA/SMS/ID -> пауза й handoff оператору.
+
+**Поточний стан (2026-12-28):**
+- 2 referring domains: `tools.org.ua` (11 dofollow, HTTP 200, noindex=false) і `telegra.ph` (10 nofollow, HTTP 200); більше нічого не підтверджено.
+- `docs/backlink-sources.csv`: 256 записів; `todo` 108, `tested-fail` 73, `verify` 39, `blocked` 19, `avoid` 12, `done` 5. Tier S: 58 (39 `todo`).
+- `docs/link-building-tracking.json` має стару схему статусів (`verified`, `analysis`, `blocked`, ...); обов'язковий за скілом `link_building_results.json` відсутній.
+- Persistent identity: `~/.config/opencode/link-building/identity.json` існує (поза репозиторієм). **Не читати вміст у логи, не комітити, не друкувати.**
+- Останній GSC baseline (2026-11-07): 16 індексованих з 231, 1 клік / 17 показів за 28 днів; сьогодні sitemap 240 URL — потрібен свіжий замір.
+
+### 9.1. Stage 0-1: лог і відбір кандидатів
+- [ ] Створити/змігрувати `link_building_results.json` у корені репо (або в `docs/`, якщо так вимагає скіл; перевірити інструкцію скіла) за схемою v3.3.0: `timestamp`, `site_url`, `donor_type`, `action`, `target_url`, `status` (`success|pending|rejected|failed|skipped|candidate`), `http_status`, `link_rel`, `anchor_text`, `screenshot`, `notes`. Старі записи з `docs/link-building-tracking.json` перенести як `success`/`failed`/`skipped` з поясненням у `notes`; не втратити історію. Не дублювати два джерела правди: один головний лог, другий — позначити як legacy.
+- [ ] Відібрати 12-15 релевантних донорів із `docs/backlink-sources.csv` / `docs/backlink-queue.md`, пріоритет Tier S (тематика password security/privacy, безкоштовні, без складного логіну): PrivacyTools, awesome-privacy GitHub PR, SaaSHub, DevHunt, Indie Hackers, dev.to (canonical), DOU.ua, Security StackExchange, Hashnode, Dev.ua тощо. Для кожного зафіксувати: URL подання, тип донора, вимоги, очікуваний `rel`, чи потрібен акаунт.
+- [ ] Оцінити кожного 0-10: topic (4) + audience (3) + link quality (2) + friction (1). Відсіяти noindex/login-only/paid-only/link-farm/duplicate/reciprocal-only. Не витрачати час на 10+ сторінок одного безкоштовного майданчика (Telegraph уже вичерпано).
+- [ ] Записати відібраних кандидатів у лог зі `status: candidate` і `notes` з оцінкою.
+
+### 9.2. Stage 2-4: підготовка й подання
+- [ ] Для кожного кандидата підготувати чесний контекстний текст 3-8 речень під конкретний донор (не шаблонний спам), 1 посилання на доречну сторінку сайту (не все на головну): `/en/password-statistics-2026` (дані — найкращий лінк-бейт), `nist-800-63b-password-rules`, `secure-password-generator-guide`, `how-to-create-strong-passwords`, порівняння менеджерів, українські версії для DOU.ua/Dev.ua.
+- [ ] Анкори природні: branded, partial-match, descriptive; exact-match <=2 разів за кампанію. Без over-optimization.
+- [ ] Реєстрація — через persistent inbox (скіл), не створювати нових персональних даних понад необхідне; не використовувати реальні паролі/секрети в текстах.
+- [ ] Публікація: дотримуватися ToS донора. CAPTCHA/SMS/ID -> `blocked` + handoff оператору (записати в лог і звіт). Платні розміщення — тільки за дозволом власника (за замовчуванням ні).
+- [ ] Після кожного подання відкривати/закривати вкладки браузера; не залишати відкритих сесій.
+
+### 9.3. Stage 5-6: верифікація й лог
+- [ ] Для кожного `posted_url`: HTTP 2xx, `noindex=false`, посилання на ціль присутнє в HTML, зафіксувати `rel` (`dofollow`/`nofollow`/`ugc`/`sponsored`), анкор, скріншот/шлях, дату. Записати `status: success` тільки після підтвердження; інакше `failed`/`rejected` з причиною.
+- [ ] Валідувати лог скриптом скіла (`validate_results.py` з теки скіла, якщо доступний; інакше власна перевірка JSON-схеми + unit-тест у репо).
+- [ ] Не комітити cookies, токени, session id, identity.json, персональні дані.
+
+### 9.4. Stage 7: звіт
+- [ ] Підготувати `docs/link-building-report-2026-12-28.md` (або оновити наявний): спроби/бюджет, успіхи/очікування/відмови, dofollow/nofollow, причини skip, нові referring domains, наступні дії.
+- [ ] Локальний коміт `Log link-building campaign results` (тільки логи/звіт, без секретів).
+- [ ] Відмітити чекбокси й таблицю прогресу.
+
+**Приймання кампанії:** >=10 валідованих кандидатів у лозі; >=5 реальних спроб подання; >=3 підтверджені живі посилання з >=3 нових доменів (dofollow бажано, але nofollow теж рахується як бренд-сигнал); 0 порушень ToS/anti-bot; усі вкладки закриті; лог валідний; коміт є. Якщо частина заблокована CAPTCHA — чесно зафіксувати `[~] BLOCKED` і передати оператору, не вдавати успіх.
+
+## 12. Етап 10. Фінальна перевірка, build і звіт (P0)
+
+- [ ] Прогнати повний набір: `npm test`; `npm run test:components`; `npm run seo:locales`; `npm run content:validate` (за потреби); `npm run build`; `npm run secrets:scan`.
+- [ ] Локально (якщо можливо) підняти `npm start` або `npm run dev` і прогнати `seo:live-audit` на локальному сервері. Якщо локальний запуск неможливий — зафіксувати причину.
+- [ ] Після деплою власником (або якщо прод уже оновлено): прогнати live-краул 240 URL (скрипт етапу 7) і зафіксувати результат: 240/240 HTTP 200, 0 `noindex` у sitemap, self-canonical, hreflang reciprocal, title/description у межах, `og:image` 200, 1 `BreadcrumbList` на статтях, `llms.txt` без битих URL.
+- [ ] Перевірити 12 URL `/uk/guides/*` на проді: `index, follow`, self-canonical, `html lang="uk"`, `Article.inLanguage="uk"`.
+- [ ] Перевірити редиректи: `http://generatepasswordto.me` -> `https://www...` -> `/en`; `/ua` -> `/uk`; `/EN` -> 404. Якщо є доступ до GSC — перевірити, що apex-URL консолідуються, і що sitemap без помилок/попереджень.
+- [ ] Оновити GSC baseline: після деплою зняти `npm run gsc` / `npm run gsc -- --submit` (якщо є сервісний акаунт; не комітити ключі) і зберегти свіжий JSON у `docs/` або зафіксувати `BLOCKED: немає доступу до GSC`.
+- [ ] `npm run indexnow` (Bing/Yandex/Naver/Seznam) після деплою P0/P1 — якщо є ключ і доступ; не робити без деплою.
+- [ ] Оновити таблицю прогресу (усі етапи `[x]` або `[~] BLOCKED` з причиною), заповнити журнал виконання, підготувати фінальний звіт у відповіді користувачу.
+- [ ] Фінальний docs-коміт `Update SEO/GEO task progress and final report` (локальний).
+- [ ] **Не робити push і не деплоїти** — передати власнику список локальних комітів і інструкцію подальших дій.
+
+**Приймання всього завдання:** див. Definition of Done нижче.
+
+## 13. Definition of Done (для всього завдання)
+
+- [ ] Усі етапи 0-10 або `[x]`, або `[~] BLOCKED` з конкретною причиною й тим, хто має розблокувати.
+- [ ] `npm test`, `npm run test:components`, `npm run seo:locales`, `npm run build` проходять (або інфраструктурне падіння чесно задокументоване).
+- [ ] Жодного URL зі sitemap із `noindex`; 12 `/uk/guides/*` індексуються; canonical/hreflang/sitemap узгоджені.
+- [ ] Title <= 60 (CJK за домовленістю), description у межах, без дублів.
+- [ ] 240/240 URL мають `og:image`, `twitter:title` == `<title>`, `twitter:description` == description.
+- [ ] Валідний JSON-LD, 1 `BreadcrumbList` на статті/порівнянні, Article статистики з `image`, `Organization.logo` існує.
+- [ ] `llms.txt` фактично точний, усі посилання з нього живі.
+- [ ] Гайди мають >=3 джерела (мін. EN/UK); порівняння має методологію; byline узгоджений зі schema; дати синхронні з `sitemap-lastmod.js`.
+- [ ] `scripts/seo-live-audit.mjs` (або аналог) існує, має тести, падає на регресіях.
+- [ ] Link-building лог валідний, кампанія має >=3 нових підтверджених доменів (або `[~] BLOCKED` через оператора).
+- [ ] Усі коміти локальні; `git status --short` чистий; жодних секретів у дифі; `secrets:scan` зелений.
+- [ ] Фінальний звіт користувачу з SHA комітів, результатами тестів і списком дій власника.
+
+## 14. Що потребує власника / зовнішніх дій (handoff)
+
+| Дія | Хто | Коли | Ризик якщо не зробити |
+|---|---|---|---|
+| Деплой гілки в прод | власник | після етапу 1 і після всіх P1 | виправлення не бачать користувачі/краулери |
+| Дозвіл і запуск міграції `ua -> uk` у БД (Postgres/Mongo) та/або re-seed контенту | власник | після етапу 1/2, якщо прод читає БД | зміни в `src/content` не потраплять на прод |
+| Свіжий GSC baseline + `Request indexing` для 12 `/uk/guides/*` та оновлених сторінок | власник | після деплою | невідомо, чи Google переіндексував |
+| Рішення щодо публічної авторської ідентичності (ім'я/біо редакції) | власник | до етапу 6.2 | E-E-A-T лишається слабким |
+| Оператор для CAPTCHA/SMS/логінів у link-building | власник/оператор | етап 9 | частина донорів заблокована |
+| Дозвіл на платні розміщення (за замовчуванням — ні) | власник | до етапу 9 | — |
+| Доступ до PageSpeed/CrUX або GSC CWV | власник | етап 8/10 | CWV не виміряно |
+
+## 15. Шаблон журналу виконання
+
+Додавати рядок після кожного етапу:
+
+| Дата | Етап | Що зроблено | Коміт(и) | Тести (команда -> результат) | Блокери / нотатки |
+|---|---|---|---|---|---|
+| 2026-12-28 | 0 | ... | `abc1234` | `npm test` -> 0 fail | ... |
+
+## 16. Шаблон фінального звіту агента
+
+```md
+# Звіт про виконання SEO/GEO/link-building завдання (YYYY-MM-DD)
+
+## Виконано
+- Етап 1 (P0): ... (коміт `xxxxxxx`), тести: `npm test` -> OK, `npm run build` -> OK.
+- Етап 2: ...
+...
+
+## Тести
+- `npm test`: ...
+- `npm run test:components`: ...
+- `npm run seo:locales`: ...
+- `npm run build`: ...
+- `npm run secrets:scan`: ...
+- `seo:live-audit`: ... (локально / прод / BLOCKED)
+
+## Коміти (локальні, не запушені)
+- `xxxxxxx` — ...
+- `yyyyyyy` — ...
+
+## Що заблоковано / потрібно від власника
+- ...
+```
+
+## 17. Додаткові команди-довідники
+
+```powershell
+git status --short
+git diff --stat
+git diff --cached --stat
+npm test
+npm run test:components
+npm run seo:locales
+npm run content:validate
+npm run build
+npm run secrets:scan
+npm run indexnow
+npm run gsc
+npm run gsc -- --submit
+npm run backlinks
+```
+
+Для live-перевірок (після деплою або на проді):
+
+```powershell
+curl.exe -sS -I https://www.generatepasswordto.me/uk/guides/how-to-create-strong-passwords
+curl.exe -sS https://www.generatepasswordto.me/uk/guides/how-to-create-strong-passwords | Select-String -Pattern 'noindex|canonical|hreflang'
+```
+
