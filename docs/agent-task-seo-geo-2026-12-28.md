@@ -45,7 +45,7 @@
 |---|---|---|---|---|---|
 | 0 | Підготовка гілки, baseline-тести, коміт завдань | P0 | [x] | 2026-12-28 | 30ae794 |
 | 1 | `/uk/guides/*`: прибрати noindex, вирівняти canonical/hreflang/sitemap | P0 | [x] | 2026-12-28 | 8540be2 |
-| 2 | Довжини та дублі title/description (усі 240 URL) | P1 | [ ] | | |
+| 2 | Довжини та дублі title/description (усі 240 URL) | P1 | [x] | 2026-12-28 | 111801b |
 | 3 | Open Graph і Twitter для 60 URL без `og:image` | P1 | [ ] | | |
 | 4 | Structured data: дублі BreadcrumbList, Article, Product, Organization | P1 | [ ] | | |
 | 5 | GEO: `llms.txt`, хибні числа, биті посилання, `ai.txt` | P1 | [ ] | | |
@@ -106,17 +106,17 @@
 - шаблони: `src/lib/static-pages-i18n.ts` (`contactTitle: 'Contact'` тощо).
 
 **Що зробити:**
-- [ ] Виписати точний список проблемних URL з живого краулу (або повторно зібрати краулом за інструкцією з `docs/agent-task-seo-geo-2026-12-28.md` / скриптом етапу 7, коли він буде) і зберегти як робочий артефакт поза комітом (наприклад у temp) або в `docs/` як таблицю.
-- [ ] About: description зараз 273-356 символів на 10 локалях (використовується `copy.intro`). Додати окреме коротке `metaDescription` (120-160) на локаль, не ламаючи видимий текст сторінки.
-- [ ] Contact: title `Contact`/`Kontakt` -> унікальний з брендом і наміром (наприклад `Contact Generate Password To Me` / локалізований варіант), <= 60 символів.
-- [ ] `password-statistics-2026`: title 72-75 символів -> скоротити до <= 60; description 169-195 -> 120-160.
-- [ ] `best-password-managers-2026`: title 63 -> <= 60; description 161-182 -> 120-160 (5 локалей).
-- [ ] `guides` index: title 62 -> <= 60; description 163-179 -> 120-160 (3 локалі).
-- [ ] Статті з title 61-75 і description 161-169 або < 70: виправити в `src/content/articles/*.ts`; для `ja`/`zh` орієнтуватись на ~70-90 символів (CJK компактніші), не роздувати штучно.
-- [ ] Перевірити, що немає дублів title/description по всьому sitemap (крім свідомих винятків, якщо є).
-- [ ] Тести: додати/оновити unit-перевірку довжин (наприклад `src/lib/home-seo.test.mjs` або новий `seo-metadata.test.mjs`), якщо метадані доступні без Next-рантайму; інакше — перевірка на рівні даних/словників. Запустити `npm test`, `npm run test:components`, `npm run seo:locales`, `npm run build`.
-- [ ] Локальний коміт `Tighten titles and descriptions across locales`.
-- [ ] Відмітити чекбокси й таблицю прогресу.
+- [x] Виписати точний список проблемних URL з живого краулу (або повторно зібрати краулом за інструкцією з `docs/agent-task-seo-geo-2026-12-28.md` / скриптом етапу 7, коли він буде) і зберегти як робочий артефакт поза комітом (наприклад у temp) або в `docs/` як таблицю.
+- [x] About: description зараз 273-356 символів на 10 локалях (використовується `copy.intro`). Додати окреме коротке `metaDescription` (120-160) на локаль, не ламаючи видимий текст сторінки.
+- [x] Contact: title `Contact`/`Kontakt` -> унікальний з брендом і наміром (наприклад `Contact Generate Password To Me` / локалізований варіант), <= 60 символів.
+- [x] `password-statistics-2026`: title 72-75 символів -> скоротити до <= 60; description 169-195 -> 120-160.
+- [x] `best-password-managers-2026`: title 63 -> <= 60; description 161-182 -> 120-160 (5 локалей).
+- [x] `guides` index: title 62 -> <= 60; description 163-179 -> 120-160 (3 локалі).
+- [x] Статті з title 61-75 і description 161-169 або < 70: виправити в `src/content/articles/*.ts`; для `ja`/`zh` орієнтуватись на ~70-90 символів (CJK компактніші), не роздувати штучно.
+- [x] Перевірити, що немає дублів title/description по всьому sitemap (крім свідомих винятків, якщо є).
+- [x] Тести: додати/оновити unit-перевірку довжин (наприклад `src/lib/home-seo.test.mjs` або новий `seo-metadata.test.mjs`), якщо метадані доступні без Next-рантайму; інакше — перевірка на рівні даних/словників. Запустити `npm test`, `npm run test:components`, `npm run seo:locales`, `npm run build`.
+- [x] Локальний коміт `Tighten titles and descriptions across locales`.
+- [x] Відмітити чекбокси й таблицю прогресу.
 
 **Важливо:** якщо прод віддає контент із БД (не з `src/content/articles/*`), зміни `seoTitle`/`seoDescription` в репозиторії можуть не з'явитися на проді без re-seed. Зафіксувати це в звіті як залежність від власника.
 
@@ -394,4 +394,5 @@ curl.exe -sS https://www.generatepasswordto.me/uk/guides/how-to-create-strong-pa
 |---|---|---|---|---|---|
 | 2026-12-28 | 0 | Створено гілку `codex/seo-geo-2026-12-28`; baseline без змін; закомічено аудит і завдання; оновлено прогрес | `30ae794` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 16 files / 102 pass; `npm run seo:locales` -> OK (12 locales) | Baseline зелений. |
 | 2026-12-28 | 1 | Нормалізовано ua/uk в репозиторії (Postgres/Mongo/JSON) і винесено `buildGuideMetadata`; сторінки /uk/guides більше не fallback; додано регресійні тести репозиторію й metadata | `8540be2` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 18 files / 111 pass; `npm run seo:locales` -> OK; `npm run build` -> OK | Міграція БД `ua -> uk` не виконувалась: потрібен дозвіл власника; прод-перевірка після деплою. |
+| 2026-12-28 | 2 | Виправлено довжини/дублі title і description для всіх 240 URL (about, contact, stats, managers, guides index, 12 статей × локалі, legal meta, home zh, OG locale zh); винесено `guides-meta-i18n`, `stats-meta-i18n`, `legal-meta`; додано `seo-metadata.test.ts`; локальний краул 240 URL: 0 порушень, 0 дублів; артефакти краулу в temp (`seo-current.json`, `seo-local.json`) | `111801b` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 19 files / 116 pass; `npm run seo:locales` -> OK; `npm run content:validate` -> 144 records, 0 errors; `npm run build` -> OK; локальний crawl 240 URL -> 0 BAD, 0 DUP | Зміни `src/content/articles/*` можуть не з'явитися на проді без re-seed БД (потрібен дозвіл власника); `GUIDES_CACHE_VERSION` -> v9. |
 
