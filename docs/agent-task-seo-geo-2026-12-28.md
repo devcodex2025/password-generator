@@ -47,7 +47,7 @@
 | 1 | `/uk/guides/*`: прибрати noindex, вирівняти canonical/hreflang/sitemap | P0 | [x] | 2026-12-28 | 8540be2 |
 | 2 | Довжини та дублі title/description (усі 240 URL) | P1 | [x] | 2026-12-28 | 111801b |
 | 3 | Open Graph і Twitter для 60 URL без `og:image` | P1 | [x] | 2026-12-28 | ff946e5 |
-| 4 | Structured data: дублі BreadcrumbList, Article, Product, Organization | P1 | [ ] | | |
+| 4 | Structured data: дублі BreadcrumbList, Article, Product, Organization | P1 | [x] | 2026-12-28 | 9337032 |
 | 5 | GEO: `llms.txt`, хибні числа, биті посилання, `ai.txt` | P1 | [ ] | | |
 | 6 | E-E-A-T: джерела в гайдах, автор/редакція, методологія порівняння | P1 | [ ] | | |
 | 7 | Регресійний live-аудит-скрипт + тести | P1 | [ ] | | |
@@ -158,14 +158,14 @@
 - загальний JSON-LD layout (знайти `BreadcrumbList` / `Organization` у `src/components` / `src/lib` / `src/app/**/layout.tsx`).
 
 **Що зробити:**
-- [ ] Прибрати дубль `BreadcrumbList` на статтях: layout не має емітити breadcrumb для сторінок, де є власний breadcrumb (або прибрати загальний зовсім, якщо він ніде не потрібен). Перевірити головну й статичні сторінки, щоб breadcrumb там не зник, якщо потрібен.
-- [ ] `password-statistics-2026`: додати `image` (реальне або спільний OG 1200×630) і `mainEntityOfPage`; `author` узгодити з етапом 6 (не робити розбіжності з видимим byline).
-- [ ] `Product` на порівнянні: або реальне зображення продукту (перевірити ліцензію/наявність), або прибрати поле `image` / зайві поля, щоб не було маніпулятивної розмітки. Не вигадувати рейтинги/відгуки, яких немає на сторінці.
-- [ ] `Organization.logo`: підготувати квадратний логотип (наприклад `public/images/logo-512.png` або наявний) і вказати його; перевірити, що файл існує і віддається 200.
-- [ ] Перевірити валідність JSON-LD (JSON.parse кожного блоку, `@context`, `@type`), відсутність порожніх полів і дублів типів (окрім законних, як FAQ + WebSite).
-- [ ] Тести: додати перевірку, що на сторінці гайда рівно один `BreadcrumbList` (можна юніт-тестом на функцію побудови JSON-LD, якщо вона є, або в скрипті етапу 7). Запустити `npm test`, `npm run test:components`, `npm run build`.
-- [ ] Локальний коміт `Clean up structured data duplicates and gaps`.
-- [ ] Відмітити чекбокси й таблицю прогресу.
+- [x] Прибрати дубль `BreadcrumbList` на статтях: layout не має емітити breadcrumb для сторінок, де є власний breadcrumb (або прибрати загальний зовсім, якщо він ніде не потрібен). Перевірити головну й статичні сторінки, щоб breadcrumb там не зник, якщо потрібен.
+- [x] `password-statistics-2026`: додати `image` (реальне або спільний OG 1200×630) і `mainEntityOfPage`; `author` узгодити з етапом 6 (не робити розбіжності з видимим byline).
+- [x] `Product` на порівнянні: або реальне зображення продукту (перевірити ліцензію/наявність), або прибрати поле `image` / зайві поля, щоб не було маніпулятивної розмітки. Не вигадувати рейтинги/відгуки, яких немає на сторінці.
+- [x] `Organization.logo`: підготувати квадратний логотип (наприклад `public/images/logo-512.png` або наявний) і вказати його; перевірити, що файл існує і віддається 200.
+- [x] Перевірити валідність JSON-LD (JSON.parse кожного блоку, `@context`, `@type`), відсутність порожніх полів і дублів типів (окрім законних, як FAQ + WebSite).
+- [x] Тести: додати перевірку, що на сторінці гайда рівно один `BreadcrumbList` (можна юніт-тестом на функцію побудови JSON-LD, якщо вона є, або в скрипті етапу 7). Запустити `npm test`, `npm run test:components`, `npm run build`.
+- [x] Локальний коміт `Clean up structured data duplicates and gaps`.
+- [x] Відмітити чекбокси й таблицю прогресу.
 
 **Приймання:** 1 `BreadcrumbList` на статтю/порівняння/статичні сторінки (де він потрібен), валідний JSON-LD на всіх 240 URL, `Organization.logo` існує, Article статистики має `image`/`mainEntityOfPage`; тести й build зелені; коміт є.
 
@@ -396,4 +396,5 @@ curl.exe -sS https://www.generatepasswordto.me/uk/guides/how-to-create-strong-pa
 | 2026-12-28 | 1 | Нормалізовано ua/uk в репозиторії (Postgres/Mongo/JSON) і винесено `buildGuideMetadata`; сторінки /uk/guides більше не fallback; додано регресійні тести репозиторію й metadata | `8540be2` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 18 files / 111 pass; `npm run seo:locales` -> OK; `npm run build` -> OK | Міграція БД `ua -> uk` не виконувалась: потрібен дозвіл власника; прод-перевірка після деплою. |
 | 2026-12-28 | 2 | Виправлено довжини/дублі title і description для всіх 240 URL (about, contact, stats, managers, guides index, 12 статей × локалі, legal meta, home zh, OG locale zh); винесено `guides-meta-i18n`, `stats-meta-i18n`, `legal-meta`; додано `seo-metadata.test.ts`; локальний краул 240 URL: 0 порушень, 0 дублів; артефакти краулу в temp (`seo-current.json`, `seo-local.json`) | `111801b` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 19 files / 116 pass; `npm run seo:locales` -> OK; `npm run content:validate` -> 144 records, 0 errors; `npm run build` -> OK; локальний crawl 240 URL -> 0 BAD, 0 DUP | Зміни `src/content/articles/*` можуть не з'явитися на проді без re-seed БД (потрібен дозвіл власника); `GUIDES_CACHE_VERSION` -> v9. |
 | 2026-12-28 | 3 | Додано `buildStaticPageSocialMetadata` (`src/lib/static-page-metadata.ts`) з shared `og:image` 1200×630 і `twitter:card=summary_large_image` + page-specific title/description; підключено в about/contact/privacy/terms/password-statistics-2026 (латинські сторінки, CJK реекспорт); unit-тест helper; локальний перевірочний краул 240 URL: 0 BAD, усі og:image віддають 200 image/png, twitter == page metadata | `ff946e5` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 20 files / 118 pass; `npm run seo:locales` -> OK; `npm run build` -> OK; локальний social crawl 240 URL -> 0 BAD | Артефакт перевірки `seo-social.json` у temp. |
+| 2026-12-28 | 4 | Прибрано глобальний `BreadcrumbList` з layout; додано `buildBreadcrumbJsonLd` і breadcrumb JSON-LD на about/contact/privacy/terms/stats/guides index (гайди й порівняння мають власний рівно 1); `Organization.logo` -> `android-chrome-512x512.png` (home/guides/contact); `Product.image` прибрано; stats `Article` отримав `image` і `mainEntityOfPage`; прибрано дубль Organization на contact; unit-тест `structured-data.test.ts`; локальний JSON-LD краул 240 URL: 0 BAD, 0 порожніх полів, 0 дублів top-level типів, обидва image URL -> 200 image/png | `9337032` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 21 files / 121 pass; `npm run seo:locales` -> OK; `npm run build` -> OK; локальний JSON-LD crawl 240 URL -> 0 BAD | Артефакт `seo-jsonld.json` у temp. |
 
