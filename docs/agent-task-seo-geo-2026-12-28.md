@@ -48,7 +48,7 @@
 | 2 | Довжини та дублі title/description (усі 240 URL) | P1 | [x] | 2026-12-28 | 111801b |
 | 3 | Open Graph і Twitter для 60 URL без `og:image` | P1 | [x] | 2026-12-28 | ff946e5 |
 | 4 | Structured data: дублі BreadcrumbList, Article, Product, Organization | P1 | [x] | 2026-12-28 | 9337032 |
-| 5 | GEO: `llms.txt`, хибні числа, биті посилання, `ai.txt` | P1 | [ ] | | |
+| 5 | GEO: `llms.txt`, хибні числа, биті посилання, `ai.txt` | P1 | [x] | 2026-12-28 | cdbd1a2 |
 | 6 | E-E-A-T: джерела в гайдах, автор/редакція, методологія порівняння | P1 | [ ] | | |
 | 7 | Регресійний live-аудит-скрипт + тести | P1 | [ ] | | |
 | 8 | Гігієна: manifest, README, застарілі audit-output, CWV-план | P2 | [ ] | | |
@@ -180,15 +180,15 @@
 - `public/.well-known/ai.txt` коректний, але політику варто узгодити з `llms.txt`.
 
 **Що зробити:**
-- [ ] Перевірити актуальний `public/llms.txt` і `public/.well-known/ai.txt` (і `public/robots.txt` на узгодженість).
-- [ ] Переписати `llms.txt`: 12 мов, канонічна головна `/en`, перелічити `/uk` і `/vi` (без `/ua`), 12 практичних гайдів, дата оновлення; прибрати неправдиві числа.
-- [ ] Вирішити долю двох `skills/*/SKILL.md`: або скопіювати/опублікувати їх у `public/skills/...` (і додати в sitemap? ні, це не HTML-сторінки — просто статичні файли), або прибрати рядки з `llms.txt`. Не публікувати те, що містить внутрішні інструкції/секрети — спочатку прочитати файли.
-- [ ] Перевірити ВСІ URL, згадані в `llms.txt`, `ai.txt`, `robots.txt` (sitemap) на 200 (можна скриптом із етапу 7).
-- [ ] Зафіксувати політику AI-доступу: `ai.txt` дозволяє навчання з атрибуцією, `llms.txt` описує цитування — переконатися, що немає суперечності.
-- [ ] Додати unit-тест/перевірку в `seo:locales` або новий скрипт: `llms.txt` не містить `/ua`, «11 languages», «22 practical»; усі відносні посилання з нього існують у `public/`.
-- [ ] Тести: `npm test`; `npm run seo:locales`; за потреби `npm run build`.
-- [ ] Локальний коміт `Update llms.txt facts and remove dead skill links`.
-- [ ] Відмітити чекбокси й таблицю прогресу.
+- [x] Перевірити актуальний `public/llms.txt` і `public/.well-known/ai.txt` (і `public/robots.txt` на узгодженість).
+- [x] Переписати `llms.txt`: 12 мов, канонічна головна `/en`, перелічити `/uk` і `/vi` (без `/ua`), 12 практичних гайдів, дата оновлення; прибрати неправдиві числа.
+- [x] Вирішити долю двох `skills/*/SKILL.md`: або скопіювати/опублікувати їх у `public/skills/...` (і додати в sitemap? ні, це не HTML-сторінки — просто статичні файли), або прибрати рядки з `llms.txt`. Не публікувати те, що містить внутрішні інструкції/секрети — спочатку прочитати файли.
+- [x] Перевірити ВСІ URL, згадані в `llms.txt`, `ai.txt`, `robots.txt` (sitemap) на 200 (можна скриптом із етапу 7).
+- [x] Зафіксувати політику AI-доступу: `ai.txt` дозволяє навчання з атрибуцією, `llms.txt` описує цитування — переконатися, що немає суперечності.
+- [x] Додати unit-тест/перевірку в `seo:locales` або новий скрипт: `llms.txt` не містить `/ua`, «11 languages», «22 practical»; усі відносні посилання з нього існують у `public/`.
+- [x] Тести: `npm test`; `npm run seo:locales`; за потреби `npm run build`.
+- [x] Локальний коміт `Update llms.txt facts and remove dead skill links`.
+- [x] Відмітити чекбокси й таблицю прогресу.
 
 **Приймання:** `llms.txt` фактично точний (12 мов, 12 гайдів, `/en` canonical, `/uk` і `/vi`), жодного битого посилання; перевірка автоматизована; коміт є.
 
@@ -397,4 +397,5 @@ curl.exe -sS https://www.generatepasswordto.me/uk/guides/how-to-create-strong-pa
 | 2026-12-28 | 2 | Виправлено довжини/дублі title і description для всіх 240 URL (about, contact, stats, managers, guides index, 12 статей × локалі, legal meta, home zh, OG locale zh); винесено `guides-meta-i18n`, `stats-meta-i18n`, `legal-meta`; додано `seo-metadata.test.ts`; локальний краул 240 URL: 0 порушень, 0 дублів; артефакти краулу в temp (`seo-current.json`, `seo-local.json`) | `111801b` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 19 files / 116 pass; `npm run seo:locales` -> OK; `npm run content:validate` -> 144 records, 0 errors; `npm run build` -> OK; локальний crawl 240 URL -> 0 BAD, 0 DUP | Зміни `src/content/articles/*` можуть не з'явитися на проді без re-seed БД (потрібен дозвіл власника); `GUIDES_CACHE_VERSION` -> v9. |
 | 2026-12-28 | 3 | Додано `buildStaticPageSocialMetadata` (`src/lib/static-page-metadata.ts`) з shared `og:image` 1200×630 і `twitter:card=summary_large_image` + page-specific title/description; підключено в about/contact/privacy/terms/password-statistics-2026 (латинські сторінки, CJK реекспорт); unit-тест helper; локальний перевірочний краул 240 URL: 0 BAD, усі og:image віддають 200 image/png, twitter == page metadata | `ff946e5` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 20 files / 118 pass; `npm run seo:locales` -> OK; `npm run build` -> OK; локальний social crawl 240 URL -> 0 BAD | Артефакт перевірки `seo-social.json` у temp. |
 | 2026-12-28 | 4 | Прибрано глобальний `BreadcrumbList` з layout; додано `buildBreadcrumbJsonLd` і breadcrumb JSON-LD на about/contact/privacy/terms/stats/guides index (гайди й порівняння мають власний рівно 1); `Organization.logo` -> `android-chrome-512x512.png` (home/guides/contact); `Product.image` прибрано; stats `Article` отримав `image` і `mainEntityOfPage`; прибрано дубль Organization на contact; unit-тест `structured-data.test.ts`; локальний JSON-LD краул 240 URL: 0 BAD, 0 порожніх полів, 0 дублів top-level типів, обидва image URL -> 200 image/png | `9337032` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 21 files / 121 pass; `npm run seo:locales` -> OK; `npm run build` -> OK; локальний JSON-LD crawl 240 URL -> 0 BAD | Артефакт `seo-jsonld.json` у temp. |
+| 2026-12-28 | 5 | Переписано `public/llms.txt` (12 мов, `/en` canonical, `/uk` і `/vi`, 12 гайдів, дата 2026-12-28, AI/citation policy узгоджена з `ai.txt`, без `/ua` і хибних чисел); опубліковано очищені `public/skills/*/SKILL.md` (прибрано персональний шлях, виправлено локалі) і синхронізовано `skills/*`; `scripts/validate-seo-locales.mjs` тепер перевіряє факти, відносні посилання в `public/`, `ai.txt` і `robots.txt`; локальний перевірочний скрипт: 20 URL з `llms.txt`/`robots.txt`/`ai.txt` -> 200 | `cdbd1a2` | `npm test` -> 96 pass / 0 fail; `npm run seo:locales` -> OK; `npm run build` -> OK; локальна перевірка GEO-посилань -> 20 links, 0 BAD | `ai.txt` не змінювався: політика вже дозволяє non-commercial training/answer generation з атрибуцією, `llms.txt` посилається на нього. |
 
