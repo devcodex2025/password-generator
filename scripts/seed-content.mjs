@@ -125,7 +125,7 @@ async function upsertArticle(client, article) {
 }
 
 async function main() {
-  const filePath = process.argv[2] || 'docs/content-agent-output.sample.json';
+  const filePath = process.argv[2] || 'docs/content-articles-export.json';
   const databaseUrl = getDatabaseUrl();
 
   if (!databaseUrl) {

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import { descriptionBounds } from './lib/seo-live-audit-core.mjs';
 
 function readJson(filePath) {
   const abs = path.resolve(process.cwd(), filePath);
@@ -74,7 +75,7 @@ function jaccard(aSet, bSet) {
 
 function parseArgs(argv) {
   const args = {
-    content: 'docs/content-agent-output.sample.json',
+    content: 'docs/content-articles-export.json',
     brief: 'docs/content-agent-brief.json',
     semantic: 'docs/semantic-core.json',
     profile: 'agent',
@@ -175,16 +176,19 @@ function validate() {
     const seoDescLen = String(item.seoDescription || '').length;
     const isCjkLocale = item.locale === 'zh' || item.locale === 'ja';
     const excerptMin = isSiteProfile ? (isCjkLocale ? 60 : 100) : 140;
-    const titleMin = isSiteProfile ? (isCjkLocale ? 20 : 40) : 50;
-    const descMin = isSiteProfile ? (isCjkLocale ? 60 : 100) : 140;
+    const descBounds = descriptionBounds(item.locale);
     if (excerptLen < excerptMin || excerptLen > 220) {
       addQuality(`[excerpt-length] ${pairKey} has ${excerptLen}, required ${excerptMin}-220`);
     }
-    if (seoTitleLen < titleMin || seoTitleLen > 65) {
-      addQuality(`[seo-title-length] ${pairKey} has ${seoTitleLen}, required ${titleMin}-65`);
+    // Metadata limits match scripts/lib/seo-live-audit-core.mjs so regressions
+    // fail validation instead of waiting for the production audit.
+    if (seoTitleLen < 1 || seoTitleLen > 60) {
+      errors.push(`[seo-title-length] ${pairKey} has ${seoTitleLen}, required 1-60`);
     }
-    if (seoDescLen < descMin || seoDescLen > 160) {
-      addQuality(`[seo-description-length] ${pairKey} has ${seoDescLen}, required ${descMin}-160`);
+    if (seoDescLen < descBounds.min || seoDescLen > descBounds.max) {
+      errors.push(
+        `[seo-description-length] ${pairKey} has ${seoDescLen}, required ${descBounds.min}-${descBounds.max}`,
+      );
     }
 
     const briefArticle = articleBySlug.get(item.slug);
