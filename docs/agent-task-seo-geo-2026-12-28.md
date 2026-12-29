@@ -50,7 +50,7 @@
 | 4 | Structured data: дублі BreadcrumbList, Article, Product, Organization | P1 | [x] | 2026-12-28 | 9337032 |
 | 5 | GEO: `llms.txt`, хибні числа, биті посилання, `ai.txt` | P1 | [x] | 2026-12-28 | cdbd1a2 |
 | 6 | E-E-A-T: джерела в гайдах, автор/редакція, методологія порівняння | P1 | [~] | 2026-12-28 | f71e182, 379f588, 018aef4 |
-| 7 | Регресійний live-аудит-скрипт + тести | P1 | [ ] | | |
+| 7 | Регресійний live-аудит-скрипт + тести | P1 | [x] | 2026-12-28 | 1a9043f |
 | 8 | Гігієна: manifest, README, застарілі audit-output, CWV-план | P2 | [ ] | | |
 | 9 | Link-building кампанія: лог, кандидати, подання, валідація | P1 | [ ] | | |
 | 10 | Фінальна перевірка, build, повний звіт | P0 | [ ] | | |
@@ -230,12 +230,12 @@
 **Мета:** після кожного релізу мати автоматичну перевірку, щоб P0/P1 не повернулися.
 
 **Що зробити:**
-- [ ] Додати `scripts/seo-live-audit.mjs` (або розширити наявний `scripts/validate-seo-locales.mjs` / додати `scripts/seo-audit-live.mjs`): читає `sitemap.xml` (URL можна передати аргументом, за замовчуванням прод або `http://localhost:3000`), для кожного URL перевіряє: HTTP 200; `meta robots` без `noindex` (для URL зі sitemap); canonical == self; hreflang reciprocal і self; `<title>` 1..60 (CJK окремо); description у межах; `og:image` 200; `twitter:card`; JSON-LD парситься, рівно один `BreadcrumbList` на статтях; `html lang` відповідає локалі. Підсумок + ненульовий exit code на порушеннях.
-- [ ] Додати `npm`-скрипт (наприклад `seo:live-audit`) і, за бажання, режим `--fixtures` для офлайн-тесту без мережі.
-- [ ] Юніт-тести на логіку перевірок (`src/**/*.test.mjs` або `scripts/lib` + тест): мінімум на `noindex`, canonical mismatch, дубль BreadcrumbList, довжини title/description, відсутній og:image. Не залежати від мережі в unit-тестах.
-- [ ] Тести: `npm test`, `npm run seo:locales`, `npm run build`.
-- [ ] Локальний коміт `Add live SEO regression audit script`.
-- [ ] Відмітити чекбокси й таблицю прогресу.
+- [x] Додати `scripts/seo-live-audit.mjs` (або розширити наявний `scripts/validate-seo-locales.mjs` / додати `scripts/seo-audit-live.mjs`): читає `sitemap.xml` (URL можна передати аргументом, за замовчуванням прод або `http://localhost:3000`), для кожного URL перевіряє: HTTP 200; `meta robots` без `noindex` (для URL зі sitemap); canonical == self; hreflang reciprocal і self; `<title>` 1..60 (CJK окремо); description у межах; `og:image` 200; `twitter:card`; JSON-LD парситься, рівно один `BreadcrumbList` на статтях; `html lang` відповідає локалі. Підсумок + ненульовий exit code на порушеннях.
+- [x] Додати `npm`-скрипт (наприклад `seo:live-audit`) і, за бажання, режим `--fixtures` для офлайн-тесту без мережі.
+- [x] Юніт-тести на логіку перевірок (`src/**/*.test.mjs` або `scripts/lib` + тест): мінімум на `noindex`, canonical mismatch, дубль BreadcrumbList, довжини title/description, відсутній og:image. Не залежати від мережі в unit-тестах.
+- [x] Тести: `npm test`, `npm run seo:locales`, `npm run build`.
+- [x] Локальний коміт `Add live SEO regression audit script`.
+- [x] Відмітити чекбокси й таблицю прогресу.
 
 **Приймання:** скрипт детермінований, має тести, падає з ненульовим кодом на регресіях; на проді після деплою етапу 1 проходить без порушень (запуск на проді — у етапі 10, якщо є доступ; інакше зафіксувати `BLOCKED`).
 
@@ -400,4 +400,5 @@ curl.exe -sS https://www.generatepasswordto.me/uk/guides/how-to-create-strong-pa
 | 2026-12-28 | 4 | Прибрано глобальний `BreadcrumbList` з layout; додано `buildBreadcrumbJsonLd` і breadcrumb JSON-LD на about/contact/privacy/terms/stats/guides index (гайди й порівняння мають власний рівно 1); `Organization.logo` -> `android-chrome-512x512.png` (home/guides/contact); `Product.image` прибрано; stats `Article` отримав `image` і `mainEntityOfPage`; прибрано дубль Organization на contact; unit-тест `structured-data.test.ts`; локальний JSON-LD краул 240 URL: 0 BAD, 0 порожніх полів, 0 дублів top-level типів, обидва image URL -> 200 image/png | `9337032` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 21 files / 121 pass; `npm run seo:locales` -> OK; `npm run build` -> OK; локальний JSON-LD crawl 240 URL -> 0 BAD | Артефакт `seo-jsonld.json` у temp. |
 | 2026-12-28 | 5 | Переписано `public/llms.txt` (12 мов, `/en` canonical, `/uk` і `/vi`, 12 гайдів, дата 2026-12-28, AI/citation policy узгоджена з `ai.txt`, без `/ua` і хибних чисел); опубліковано очищені `public/skills/*/SKILL.md` (прибрано персональний шлях, виправлено локалі) і синхронізовано `skills/*`; `scripts/validate-seo-locales.mjs` тепер перевіряє факти, відносні посилання в `public/`, `ai.txt` і `robots.txt`; локальний перевірочний скрипт: 20 URL з `llms.txt`/`robots.txt`/`ai.txt` -> 200 | `cdbd1a2` | `npm test` -> 96 pass / 0 fail; `npm run seo:locales` -> OK; `npm run build` -> OK; локальна перевірка GEO-посилань -> 20 links, 0 BAD | `ai.txt` не змінювався: політика вже дозволяє non-commercial training/answer generation з атрибуцією, `llms.txt` посилається на нього. |
 | 2026-12-28 | 6 | Додано по 4 перевірені зовнішні джерела (19 унікальних URL, усі 200) для 12 гайдів EN/UK через `src/content/article-sources.ts`, секція References з `target="_blank" rel="noopener noreferrer"`, `citation` у Article JSON-LD, sources у всіх content repository; додано локалізований блок «How we evaluated» на `best-password-managers-2026` з датою 2026-12-28, критеріями, автором і посиланням на редакцію, прибрано безумовне «We tested» в усіх локалях; додано секцію `/about#editorial` з 12 локалей, посилання у футері, byline гайдів/статистики, `author.url` у Article JSON-LD; оновлено `updatedAt`/`dateModified` і `sitemap-lastmod.js`, `GUIDES_CACHE_VERSION` -> v10 | `f71e182`, `379f588`, `018aef4` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 24 files / 128 pass; `npm run seo:locales` -> OK; `npm run content:validate` -> OK; `npm run build` -> OK; перевірка URL джерел -> 19 URLs, 0 BAD | `[~] BLOCKED`: публічна авторська ідентичність (ім'я/біо редактора) потребує рішення власника; 6.2 byline узгоджено як Organization з url на `/about#editorial`. |
+| 2026-12-28 | 7 | Додано `scripts/seo-live-audit.mjs` + `scripts/lib/seo-live-audit-core.mjs` (перевірки HTTP 200, robots/noindex, canonical, reciprocal hreflang, title/description меж, og:image 200, twitter:card, `html lang`, JSON-LD, кількість `BreadcrumbList`, Article/Product вимоги), `npm run seo:live-audit` (`--base`, `--origin`, `--sitemap`, `--json`), офлайн-тести `src/lib/seo-live-audit.test.mjs` | `1a9043f` | `npm test` -> 107 pass / 0 fail; `npm run seo:locales` -> OK; `npm run build` -> OK; локальний `seo:live-audit` на `http://localhost:3100` -> 240 URLs, 240 passed, 0 failed, 0 issues | Прод-запуск після деплою — у етапі 10 (BLOCKED до деплою власником). |
 
