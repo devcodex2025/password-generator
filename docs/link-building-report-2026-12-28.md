@@ -15,11 +15,11 @@
 
 ## Blockers
 
-`[~] BLOCKED: production still serves the old build.` On 2026-12-29 `https://www.generatepasswordto.me/uk/guides/how-to-create-strong-passwords` still returned `<meta name="robots" content="noindex, follow">` and canonical `https://www.generatepasswordto.me/en/guides/how-to-create-strong-passwords`. The task starts the live campaign only after the owner deploys stage 1, and no link should be planted pointing at an indexation-broken page. No push or deploy was performed by the agent.
+`[x] RESOLVED 2026-12-29: production deploy done.` The release was pushed to `origin/next` and Vercel Production deployment succeeded. Production now returns `<meta name="robots" content="index, follow">` and a self-canonical URL for `/uk/guides/*` (12/12 checked). The live audit still has 51 guide metadata length failures caused by stale DB content awaiting an owner re-seed, not indexation; the Ukrainian guides themselves are indexable.
 
-`[~] BLOCKED: operator needed for accounts and anti-bot checks.` The selected donors need an existing account, GitHub OAuth, or editorial email outreach; several of them showed CAPTCHA or bot protection during the 2026-11-02 audit (SaaSHub, dev.to, etc.). Per the skill and task rules, CAPTCHA/SMS/ID checks were not bypassed.
+`[~] BLOCKED: operator needed for accounts and anti-bot checks.` The selected donors need an existing account, GitHub OAuth, or editorial email outreach; several of them showed CAPTCHA or bot protection during the 2026-11-02 audit (SaaSHub, dev.to, etc.). Per the skill and task rules, CAPTCHA/SMS/ID checks were not bypassed, so live submissions were not attempted.
 
-Once the owner deploys, the operator should work through the candidate list below, log each real attempt with `status: pending`/`success`/`failed`/`skipped`, and verify every live URL before counting it.
+The operator should work through the candidate list below when available, log each real attempt with `status: pending`/`success`/`failed`/`skipped`, and verify every live URL before counting it. Ideally wait for the owner's DB re-seed so guide metadata is final before outreach.
 
 ## Selected candidates (15, status `candidate`)
 
@@ -52,8 +52,8 @@ Excluded: login-only/paid-only listings, reciprocal-only directories, link farms
 
 ## Next actions after owner deploy
 
-1. Re-run the live audit on production to confirm `/uk/guides/*` is indexable.
-2. Re-check the two existing domains and confirm the 11 migrated placements still resolve.
+1. `[x]` Re-run the live audit on production to confirm `/uk/guides/*` is indexable: 12/12 pass; full audit 189/240 pending DB re-seed.
+2. `[x]` Re-check the two existing domains and confirm the 11 migrated placements still resolve: all 200, `noindex=false`, link present.
 3. Operator completes account/CAPTCHA steps and publishes the prepared drafts, appending one validated record per attempt.
 4. Re-verify every `posted_url` for HTTP 2xx, indexability and link `rel`; only then change `status` to `success`.
 5. Write a fresh report with actual attempts and new referring domains.

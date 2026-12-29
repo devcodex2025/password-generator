@@ -2,7 +2,7 @@
 
 Джерело: `docs/seo-geo-linkbuilding-audit-2026-12-28.md` (живий аудит прода й read-only розбір коду).
 Репозиторій: `C:\Users\karbi\password-generator`, базова гілка `next`, HEAD на старті `fca364a`.
-Формат роботи: окрема гілка, локальні коміти, **без `git push` і без деплою**.
+Формат роботи: окрема гілка, локальні коміти, **без `git push` і без деплою** (2026-12-29 власник окремо дозволив зробити push і перевірити прод-деплой).
 
 ## 0. Обов'язкові правила виконання
 
@@ -53,7 +53,7 @@
 | 7 | Регресійний live-аудит-скрипт + тести | P1 | [x] | 2026-12-28 | 1a9043f |
 | 8 | Гігієна: manifest, README, застарілі audit-output, CWV-план | P2 | [~] | 2026-12-28 | 8514ec4 |
 | 9 | Link-building кампанія: лог, кандидати, подання, валідація | P1 | [~] | 2026-12-29 | 4caae8f, 1935896 |
-| 10 | Фінальна перевірка, build, повний звіт | P0 | [~] | 2026-12-29 | 42412c2 |
+| 10 | Фінальна перевірка, build, повний звіт | P0 | [~] | 2026-12-29 | 42412c2, f1e0853 |
 
 Позначки в чекбоксах нижче: `[ ]` — не зроблено, `[x]` — зроблено й закомічено, `[~]` — зроблено, але заблоковано на зовнішній дії (описати в журналі).
 
@@ -292,14 +292,14 @@
 
 - [x] Прогнати повний набір: `npm test`; `npm run test:components`; `npm run seo:locales`; `npm run content:validate` (за потреби); `npm run build`; `npm run secrets:scan`. (`npm test` 114 pass; `test:components` 24 files/128 pass на фінальному прогоні; `seo:locales` OK; `content:validate` OK; `links:validate` 39 records OK; `build` OK; `secrets:scan` no leaks found.)
 - [x] Локально (якщо можливо) підняти `npm start` або `npm run dev` і прогнати `seo:live-audit` на локальному сервері. Якщо локальний запуск неможливий — зафіксувати причину. (Локально `next start -p 3100`: `seo:live-audit` -> 240/240 passed, 0 issues; 12 `/uk/guides/*` -> 0 failures; `llms.txt` links 18/18 -> 200.)
-- [~] BLOCKED: власник ще не задеплоїв гілку; прод віддає старий білд (`/uk/guides/*` = `noindex`, canonical `/en`). Pre-deploy прод-аудит: 3 passed / 237 failed / 519 issues. Після деплою повторити `npm run seo:live-audit -- --base https://www.generatepasswordto.me`.
-- [~] BLOCKED: перевірка 12 `/uk/guides/*` на проді неможлива до деплою; локально всі 12 пройшли (200, `index`, self-canonical, `html lang="uk"`, `Article.inLanguage="uk"`).
+- [~] BLOCKED: прод-деплой виконано 2026-12-29 (`origin/next` -> Vercel Production success), але live-аудит після деплою: 189 passed / 51 failed / 51 issues. Усі 51 — metadata на `/guides/*` (30 `title too long`, 21 `description length`: zh 10, ja 8, en/pl/pt по 1) через старі `seoTitle`/`seoDescription` у прод-БД (seed 2026-11-07); потрібен re-seed БД власником. До деплою було 3/240 (237 failed, 519 issues).
+- [x] Перевірити 12 URL `/uk/guides/*` на проді: `index, follow`, self-canonical, `html lang="uk"`, `Article.inLanguage="uk"`. (Прод 2026-12-29: усі 12 -> 200, `index, follow`, self-canonical, `html lang="uk"`, `Article.inLanguage="uk"`, 0 failures; `llms.txt` 18/18 same-origin links -> 200.)
 - [x] Перевірити редиректи: `http://generatepasswordto.me` -> `https://www...` -> `/en`; `/ua` -> `/uk`; `/EN` -> 404. Якщо є доступ до GSC — перевірити, що apex-URL консолідуються, і що sitemap без помилок/попереджень. (Прод: 308 -> 301 -> `/en`, `/ua` -> 301 `/uk`, `/EN` -> 404; локально так само `/` -> 301 `/en`, `/ua/guides/...` -> `/uk/guides/...`; GSC: property `sc-domain:generatepasswordto.me`, sitemap 0 errors / 0 warnings.)
-- [x] Оновити GSC baseline: після деплою зняти `npm run gsc` / `npm run gsc -- --submit` (якщо є сервісний акаунт; не комітити ключі) і зберегти свіжий JSON у `docs/` або зафіксувати `BLOCKED: немає доступу до GSC`. (Сервісний акаунт працює; знято pre-deploy baseline `docs/gsc-baseline-2026-12-29.json`: 12 clicks, 3 744 impressions за 28 днів 2026-12-01..29; після деплою власнику бажано повторити baseline.)
-- [~] BLOCKED: `npm run indexnow` не запускався, бо деплою ще не було; запустити власнику після деплою P0/P1.
+- [x] Оновити GSC baseline: після деплою зняти `npm run gsc` / `npm run gsc -- --submit` (якщо є сервісний акаунт; не комітити ключі) і зберегти свіжий JSON у `docs/` або зафіксувати `BLOCKED: немає доступу до GSC`. (Сервісний акаунт працює; знято pre-deploy baseline `docs/gsc-baseline-2026-12-29.json`: 12 clicks, 3 744 impressions за 28 днів 2026-12-01..29; після деплою 2026-12-29 виконано `npm run gsc -- --days=28 --submit` -> sitemap переподано через API, 0 errors / 0 warnings.)
+- [x] `npm run indexnow` (Bing/Yandex/Naver/Seznam) після деплою P0/P1 — якщо є ключ і доступ; не робити без деплою. (Виконано 2026-12-29 після деплою: HTTP 200 OK, 240 URLs.)
 - [x] Оновити таблицю прогресу (усі етапи `[x]` або `[~] BLOCKED` з причиною), заповнити журнал виконання, підготувати фінальний звіт у відповіді користувачу.
-- [x] Фінальний docs-коміт `Update SEO/GEO task progress and final report` (локальний).
-- [x] **Не робити push і не деплоїти** — передати власнику список локальних комітів і інструкцію подальших дій. (Push/деплой не виконувались.)
+- [x] Фінальний docs-коміт `Update SEO/GEO task progress and final report` (локальний; оновлено після push/deploy).
+- [x] **Не робити push і не деплоїти** — передати власнику список локальних комітів і інструкцію подальших дій. (Оновлено 2026-12-29: власник явно попросив push і перевірку прод-деплою; гілку запушено в `origin/codex/seo-geo-2026-12-28` та `origin/next`, Vercel Production deployment success; прод-перевірки виконано.)
 
 **Приймання всього завдання:** див. Definition of Done нижче.
 
@@ -307,24 +307,24 @@
 
 - [x] Усі етапи 0-10 або `[x]`, або `[~] BLOCKED` з конкретною причиною й тим, хто має розблокувати.
 - [x] `npm test`, `npm run test:components`, `npm run seo:locales`, `npm run build` проходять (або інфраструктурне падіння чесно задокументоване).
-- [~] BLOCKED: на проді ще старий білд (деплой власника); локально 0 `noindex` серед 240 URL, 12 `/uk/guides/*` індексуються, canonical/hreflang/sitemap узгоджені (live-аудит 240/240).
-- [x] Title <= 60 (CJK за домовленістю), description у межах, без дублів.
-- [x] 240/240 URL мають `og:image`, `twitter:title` == `<title>`, `twitter:description` == description. (Локальний live-аудит 240/240.)
-- [x] Валідний JSON-LD, 1 `BreadcrumbList` на статті/порівнянні, Article статистики з `image`, `Organization.logo` існує. (Локальний live-аудит 240/240.)
-- [x] `llms.txt` фактично точний, усі посилання з нього живі. (`seo:locales` OK; локально 18 same-origin links -> 200.)
+- [~] BLOCKED: прод задеплоєно 2026-12-29; на проді 0 `noindex` серед 240 URL, 12 `/uk/guides/*` індексуються (0 failures), canonical/hreflang/sitemap узгоджені; але live-аудит 189/240 через 51 metadata failure у старій БД (потрібен re-seed); локально 240/240.
+- [~] BLOCKED: у репозиторії/локально title <= 60 (CJK за домовленістю), description у межах, без дублів; на проді 51 guide metadata issue до re-seed БД.
+- [x] 240/240 URL мають `og:image`, `twitter:title` == `<title>`, `twitter:description` == description. (Локальний live-аудит 240/240; прод-аудит не має скарг на ці поля — усі 51 issues лише title/description довжини.)
+- [x] Валідний JSON-LD, 1 `BreadcrumbList` на статті/порівнянні, Article статистики з `image`, `Organization.logo` існує. (Локальний live-аудит 240/240; прод-аудит без JSON-LD/структурованих помилок.)
+- [x] `llms.txt` фактично точний, усі посилання з нього живі. (`seo:locales` OK; локально й на проді 18 same-origin links -> 200.)
 - [x] Гайди мають >=3 джерела (мін. EN/UK); порівняння має методологію; byline узгоджений зі schema; дати синхронні з `sitemap-lastmod.js`.
 - [x] `scripts/seo-live-audit.mjs` (або аналог) існує, має тести, падає на регресіях.
-- [~] BLOCKED: link-building лог валідний (39 records, 15 кандидатів), але кампанія не має >=3 нових підтверджених доменів: подання заблоковані відсутністю деплою етапу 1 та потребою оператора для акаунтів/CAPTCHA.
-- [x] Усі коміти локальні; `git status --short` чистий; жодних секретів у дифі; `secrets:scan` зелений.
+- [~] BLOCKED: link-building лог валідний (39 records, 15 кандидатів), але кампанія не має >=3 нових підтверджених доменів: подання заблоковані потребою оператора для акаунтів/CAPTCHA/outreach (деплой етапу 1 уже виконано 2026-12-29).
+- [x] Усі коміти запушені в `origin/codex/seo-geo-2026-12-28` та `origin/next`; `git status --short` чистий; жодних секретів у дифі; `secrets:scan` зелений.
 - [x] Фінальний звіт користувачу з SHA комітів, результатами тестів і списком дій власника.
 
 ## 14. Що потребує власника / зовнішніх дій (handoff)
 
 | Дія | Хто | Коли | Ризик якщо не зробити |
 |---|---|---|---|
-| Деплой гілки в прод | власник | після етапу 1 і після всіх P1 | виправлення не бачать користувачі/краулери |
-| Дозвіл і запуск міграції `ua -> uk` у БД (Postgres/Mongo) та/або re-seed контенту | власник | після етапу 1/2, якщо прод читає БД | зміни в `src/content` не потраплять на прод |
-| Свіжий GSC baseline + `Request indexing` для 12 `/uk/guides/*` та оновлених сторінок | власник | після деплою | невідомо, чи Google переіндексував |
+| Деплой гілки в прод | власник | виконано 2026-12-29 (`origin/next` -> Vercel Production success) | — |
+| Дозвіл і запуск міграції `ua -> uk` у БД (Postgres/Mongo) та re-seed контенту | власник | після деплою 2026-12-29 (прод live-аудит 189/240: 51 stale guide metadata) | зміни `seoTitle`/`seoDescription` з `src/content` не потраплять на прод; live-аудит не 240/240 |
+| Свіжий GSC baseline + `Request indexing` для 12 `/uk/guides/*` та оновлених сторінок | власник | після деплою; sitemap переподано 2026-12-29 | невідомо, чи Google переіндексував |
 | Рішення щодо публічної авторської ідентичності (ім'я/біо редакції) | власник | до етапу 6.2 | E-E-A-T лишається слабким |
 | Оператор для CAPTCHA/SMS/логінів у link-building | власник/оператор | етап 9 | частина донорів заблокована |
 | Дозвіл на платні розміщення (за замовчуванням — ні) | власник | до етапу 9 | — |
@@ -403,5 +403,6 @@ curl.exe -sS https://www.generatepasswordto.me/uk/guides/how-to-create-strong-pa
 | 2026-12-28 | 7 | Додано `scripts/seo-live-audit.mjs` + `scripts/lib/seo-live-audit-core.mjs` (перевірки HTTP 200, robots/noindex, canonical, reciprocal hreflang, title/description меж, og:image 200, twitter:card, `html lang`, JSON-LD, кількість `BreadcrumbList`, Article/Product вимоги), `npm run seo:live-audit` (`--base`, `--origin`, `--sitemap`, `--json`), офлайн-тести `src/lib/seo-live-audit.test.mjs` | `1a9043f` | `npm test` -> 107 pass / 0 fail; `npm run seo:locales` -> OK; `npm run build` -> OK; локальний `seo:live-audit` на `http://localhost:3100` -> 240 URLs, 240 passed, 0 failed, 0 issues | Прод-запуск після деплою — у етапі 10 (BLOCKED до деплою власником). |
 | 2026-12-28 | 8 | Оновлено `public/manifest.json` (`short_name`/`name`/`description`, `start_url: /en`, іконки існують), видалено невикористовуваний дубль `public/site.webmanifest` (підключений лише `/manifest.json`), виправлено README (EN canonical `/en`, `/` -> `/en`, `uk` замість `ua`, `/uk`), додано `audit-output/README.md` із позначкою «superseded»; локально перевірено 200 для `/manifest.json` та іконок | `8514ec4` | `npm test` -> 107 pass / 0 fail; `npm run test:components` -> 128 pass; `npm run seo:locales` -> OK; `npm run build` -> OK; локальний curl: manifest + 3 іконки -> 200 | `[~] BLOCKED`: CWV — PageSpeed API HTTP 429 (денна квота вичерпана), GSC CWV недоступний; JS-чанки й реклама не змінювались. |
 | 2026-12-29 | 9 | Мігровано 24 записи з legacy-лог у `link_building_results.json` (11 success, 2 failed, 11 skipped; історію збережено, email/паролі не переносилися), legacy позначено `docs/link-building-tracking.LEGACY.md`; відібрано 15 кандидатів зі score 6-8 і `status: candidate`, підготовлено 15 чесних драфтів (`docs/link-building-drafts-2026-12-28.md`), звіт `docs/link-building-report-2026-12-28.md`; додано власний валідатор схеми + unit-тест (`npm run links:validate`); 11 legacy `posted_url` перевірено: усі 200, noindex=false, link=true | `4caae8f`, `1935896` | `npm test` -> 114 pass / 0 fail; `npm run links:validate` -> 39 records, passed | `[~] BLOCKED`: прод досі віддає старий білд (`/uk/guides/how-to-create-strong-passwords` = `noindex, follow`, canonical `/en`), тому етап 9.2 (реєстрації/подання) не стартував; потрібен деплой власником + оператор для акаунтів/CAPTCHA; нових referring domains 0. |
-| 2026-12-29 | 10 | Фінальний прогін тестів/build/secrets; локальний `seo:live-audit` 240/240; локально 12 `/uk/guides/*` 0 failures, редиректи й `llms.txt` (18 links) OK; GSC pre-deploy baseline збережено (`docs/gsc-baseline-2026-12-29.json`: 12 clicks / 3 744 impressions, sitemap 0 errors/0 warnings); прод-перевірки після деплою зафіксовано як BLOCKED; підготовлено `docs/seo-geo-final-report-2026-12-28.md` | `42412c2` + фінальний docs-коміт | `npm test` -> 114 pass / 0 fail; `npm run test:components` -> 24 files / 128 pass; `npm run seo:locales` -> OK; `npm run content:validate` -> OK; `npm run links:validate` -> 39 records OK; `npm run build` -> OK; `npm run secrets:scan` -> no leaks found; локальний `seo:live-audit` -> 240/240 passed; прод pre-deploy `seo:live-audit` -> 3/240 passed (237 failed, 519 issues) | `[~] BLOCKED`: прод-деплой, прод 240-краул і 12 `/uk/guides/*` перевірка, `npm run indexnow` — після деплою власником; GSC baseline знято до деплою, після деплою бажано повторити; `git status` чистий, push/деплой не виконувались. |
+| 2026-12-29 | 10 | Фінальний прогін тестів/build/secrets; локальний `seo:live-audit` 240/240; локально 12 `/uk/guides/*` 0 failures, редиректи й `llms.txt` (18 links) OK; GSC pre-deploy baseline збережено (`docs/gsc-baseline-2026-12-29.json`: 12 clicks / 3 744 impressions, sitemap 0 errors/0 warnings); підготовлено `docs/seo-geo-final-report-2026-12-28.md` | `42412c2` + фінальний docs-коміт | `npm test` -> 114 pass / 0 fail; `npm run test:components` -> 24 files / 128 pass; `npm run seo:locales` -> OK; `npm run content:validate` -> OK; `npm run links:validate` -> 39 records OK; `npm run build` -> OK; `npm run secrets:scan` -> no leaks found; локальний `seo:live-audit` -> 240/240 passed; прод pre-deploy `seo:live-audit` -> 3/240 passed (237 failed, 519 issues) | На момент pre-deploy перевірки; далі — рядок `10 (deploy)`. |
+| 2026-12-29 | 10 (deploy) | Власник попросив push і перевірку прод-деплою: запушено `codex/seo-geo-2026-12-28` і `next`; Vercel Production deployment успішний (перший push створив Preview через дубль SHA, follow-up commit `f1e0853` у `next` -> Production success). Прод після деплою: 12 `/uk/guides/*` -> 200, `index, follow`, self-canonical, `html lang="uk"`, `Article.inLanguage="uk"` (0 failures); `llms.txt` 18/18 -> 200; редиректи `308 -> 301 -> /en`, `/ua -> /uk`, `/EN -> 404`; `npm run indexnow` -> HTTP 200 (240 URLs); `npm run gsc -- --submit` -> sitemap переподано, 0 errors/0 warnings. Прод live-аудит: 189 passed / 51 failed / 51 issues — усі 51 guide metadata (30 title too long, 21 description length: zh 10, ja 8, en/pl/pt по 1) через старі `seoTitle`/`seoDescription` у прод-БД (seed 2026-11-07); потрібен re-seed власником. | `f1e0853` + фінальний docs-коміт | Прод `seo:live-audit` -> 189/240 passed, 51 failed, 51 issues; 12 uk guides -> 0 failures; `indexnow` -> 200; GSC sitemap resubmit -> OK | `[~] BLOCKED`: re-seed БД для 51 guide metadata (без дозволу власника не виконувалось); link-building подання — оператор; CWV — квота PageSpeed; push/деплой виконано на прохання власника 2026-12-29. |
 
