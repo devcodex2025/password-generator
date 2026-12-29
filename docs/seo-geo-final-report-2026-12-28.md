@@ -29,7 +29,7 @@
 - GSC (`npm run gsc`, 28 днів, 2026-12-01..2026-12-29): 12 clicks, 3 744 impressions, avg position 33.6; sitemap: 0 errors, 0 warnings; збережено `docs/gsc-baseline-2026-12-29.json` (pre-deploy).
 - Прод live-аудит до деплою: `[~] BLOCKED` — 3 passed / 237 failed / 519 issues (прод досі віддає старий білд; після деплою власник має повторити `npm run seo:live-audit -- --base https://www.generatepasswordto.me`).
 
-## Коміти (локальні, не запушені)
+## Коміти (запушені в `origin/codex/seo-geo-2026-12-28` та `origin/next` 2026-12-29)
 
 - `30ae794` — Add SEO/GEO audit and agent task list
 - `b51384a` — Mark SEO/GEO stage 0 complete
