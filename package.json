@@ -76,7 +76,8 @@
     "keywords:deep": "node scripts/keyword-research-deep.mjs",
     "keywords:map": "node scripts/keyword-map.mjs",
     "keywords:cloud": "node scripts/keyword-cloud.mjs",
-    "keywords:brief": "node scripts/update-content-brief-keywords.mjs"
+    "keywords:brief": "node scripts/update-content-brief-keywords.mjs",
+    "links:validate": "node scripts/validate-link-building-results.mjs link_building_results.json"
   },
   "eslintConfig": {
     "extends": [
