@@ -1,0 +1,1899 @@
+{
+  "generatedAt": "2026-12-29T12:54:54.021Z",
+  "property": "sc-domain:generatepasswordto.me",
+  "domain": "generatepasswordto.me",
+  "days": 28,
+  "range": {
+    "start": "2026-12-01",
+    "end": "2026-12-29"
+  },
+  "totals": {
+    "clicks": 12,
+    "impressions": 3746,
+    "ctr": 0.0032,
+    "position": 33.6
+  },
+  "siteTopQueries": [
+    {
+      "query": "meilleur gestionnaire de mots de passe 2026",
+      "clicks": 2,
+      "impressions": 5,
+      "ctr": 0.4,
+      "position": 10.2
+    },
+    {
+      "query": "password generator",
+      "clicks": 1,
+      "impressions": 226,
+      "ctr": 0.0044,
+      "position": 10.7
+    },
+    {
+      "query": "15-character password generator",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 16
+    },
+    {
+      "query": "1password vs bitwarden vs nordpass",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 8.7
+    },
+    {
+      "query": "1password vs nordpass 2026",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 19
+    },
+    {
+      "query": "1password vs nordpass vs bitwarden",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+    },
+    {
+      "query": "1password 密码生成",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 13
+    },
+    {
+      "query": "2026 password cracking times",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 51
+    },
+    {
+      "query": "2fa codes",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 26
+    },
+    {
+      "query": "2fa hardware",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
+    },
+    {
+      "query": "2fa key",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 60.7
+    },
+    {
+      "query": "2fa secret",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 66
+    },
+    {
+      "query": "32位密钥生成",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "account generator",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 19
+    },
+    {
+      "query": "are passphrases better than passwords",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 27
+    },
+    {
+      "query": "are passphrases stronger than passwords",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 26
+    },
+    {
+      "query": "auth0 breached passwords",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "best alternative to nordpass",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 69
+    },
+    {
+      "query": "best password manager 2026",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 38
+    },
+    {
+      "query": "best practices for creating strong passwords 2025 2026",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 41.5
+    }
+  ],
+  "notes": [
+    "Locales are derived from the first path segment of each landing page.",
+    "Query-level rows are site-wide; per-locale query rows are included when GSC exposes them."
+  ],
+  "locales": [
+    {
+      "locale": "en",
+      "clicks": 2,
+      "impressions": 2592,
+      "ctr": 0.0008,
+      "position": 34.1,
+      "topQueries": [
+        {
+          "query": "генератор паролей",
+          "clicks": 0,
+          "impressions": 273,
+          "ctr": 0,
+          "position": 44.5
+        },
+        {
+          "query": "password generator",
+          "clicks": 1,
+          "impressions": 203,
+          "ctr": 0.0049,
+          "position": 8.9
+        },
+        {
+          "query": "generate password",
+          "clicks": 0,
+          "impressions": 194,
+          "ctr": 0,
+          "position": 56.6
+        },
+        {
+          "query": "генератор паролей онлайн",
+          "clicks": 0,
+          "impressions": 89,
+          "ctr": 0,
+          "position": 40
+        },
+        {
+          "query": "strong password generator",
+          "clicks": 0,
+          "impressions": 81,
+          "ctr": 0,
+          "position": 62
+        },
+        {
+          "query": "онлайн генератор паролей",
+          "clicks": 0,
+          "impressions": 63,
+          "ctr": 0,
+          "position": 41.5
+        },
+        {
+          "query": "генератор паролів",
+          "clicks": 0,
+          "impressions": 58,
+          "ctr": 0,
+          "position": 28.8
+        },
+        {
+          "query": "nist sp 800-63b password recommendations summary",
+          "clicks": 0,
+          "impressions": 56,
+          "ctr": 0,
+          "position": 7.3
+        },
+        {
+          "query": "password policy template",
+          "clicks": 0,
+          "impressions": 37,
+          "ctr": 0,
+          "position": 59.7
+        },
+        {
+          "query": "company password policy sample",
+          "clicks": 0,
+          "impressions": 28,
+          "ctr": 0,
+          "position": 80
+        },
+        {
+          "query": "generate secure password",
+          "clicks": 0,
+          "impressions": 26,
+          "ctr": 0,
+          "position": 60.4
+        },
+        {
+          "query": "strong pass gen",
+          "clicks": 0,
+          "impressions": 24,
+          "ctr": 0,
+          "position": 63.5
+        },
+        {
+          "query": "how to create a strong password",
+          "clicks": 0,
+          "impressions": 21,
+          "ctr": 0,
+          "position": 43.3
+        },
+        {
+          "query": "генератор безопасных паролей",
+          "clicks": 0,
+          "impressions": 17,
+          "ctr": 0,
+          "position": 8.8
+        },
+        {
+          "query": "strong password gen",
+          "clicks": 0,
+          "impressions": 17,
+          "ctr": 0,
+          "position": 51.5
+        },
+        {
+          "query": "password breach agent",
+          "clicks": 0,
+          "impressions": 16,
+          "ctr": 0,
+          "position": 17.2
+        },
+        {
+          "query": "pcidss パスワード 要件",
+          "clicks": 0,
+          "impressions": 15,
+          "ctr": 0,
+          "position": 5.5
+        },
+        {
+          "query": "generate strong password",
+          "clicks": 0,
+          "impressions": 14,
+          "ctr": 0,
+          "position": 46.6
+        },
+        {
+          "query": "pci password requirements",
+          "clicks": 0,
+          "impressions": 13,
+          "ctr": 0,
+          "position": 69.3
+        },
+        {
+          "query": "онлайн генератор надежных паролей",
+          "clicks": 0,
+          "impressions": 11,
+          "ctr": 0,
+          "position": 11.4
+        }
+      ],
+      "topPages": [
+        {
+          "page": "https://www.generatepasswordto.me/en",
+          "clicks": 1,
+          "impressions": 736,
+          "ctr": 0.0014,
+          "position": 37.9
+        },
+        {
+          "page": "https://www.generatepasswordto.me/ua",
+          "clicks": 0,
+          "impressions": 695,
+          "ctr": 0,
+          "position": 35.8
+        },
+        {
+          "page": "https://www.generatepasswordto.me/en/guides/nist-800-63b-password-rules",
+          "clicks": 0,
+          "impressions": 330,
+          "ctr": 0,
+          "position": 31.6
+        },
+        {
+          "page": "https://www.generatepasswordto.me/en/guides/passphrase-vs-password-entropy",
+          "clicks": 1,
+          "impressions": 172,
+          "ctr": 0.0058,
+          "position": 11.8
+        },
+        {
+          "page": "https://www.generatepasswordto.me/en/guides/how-to-create-strong-passwords",
+          "clicks": 0,
+          "impressions": 140,
+          "ctr": 0,
+          "position": 34.7
+        },
+        {
+          "page": "https://www.generatepasswordto.me/en/guides/pci-dss-password-requirements",
+          "clicks": 0,
+          "impressions": 116,
+          "ctr": 0,
+          "position": 42.6
+        },
+        {
+          "page": "https://www.generatepasswordto.me/en/guides/team-password-policy-template",
+          "clicks": 0,
+          "impressions": 82,
+          "ctr": 0,
+          "position": 60.7
+        },
+        {
+          "page": "https://www.generatepasswordto.me/en/guides/what-to-do-after-password-breach",
+          "clicks": 0,
+          "impressions": 69,
+          "ctr": 0,
+          "position": 24.2
+        },
+        {
+          "page": "https://www.generatepasswordto.me/",
+          "clicks": 0,
+          "impressions": 67,
+          "ctr": 0,
+          "position": 17.7
+        },
+        {
+          "page": "https://www.generatepasswordto.me/en/guides/secure-password-generator-guide",
+          "clicks": 0,
+          "impressions": 45,
+          "ctr": 0,
+          "position": 28.9
+        }
+      ]
+    },
+    {
+      "locale": "uk",
+      "clicks": 1,
+      "impressions": 431,
+      "ctr": 0.0023,
+      "position": 37,
+      "topQueries": [
+        {
+          "query": "генератор паролей",
+          "clicks": 0,
+          "impressions": 144,
+          "ctr": 0,
+          "position": 49.5
+        },
+        {
+          "query": "generator password online",
+          "clicks": 0,
+          "impressions": 54,
+          "ctr": 0,
+          "position": 22.9
+        },
+        {
+          "query": "generator password",
+          "clicks": 0,
+          "impressions": 52,
+          "ctr": 0,
+          "position": 27.8
+        },
+        {
+          "query": "онлайн генератор паролей",
+          "clicks": 0,
+          "impressions": 34,
+          "ctr": 0,
+          "position": 51.4
+        },
+        {
+          "query": "generate password",
+          "clicks": 0,
+          "impressions": 29,
+          "ctr": 0,
+          "position": 25.1
+        },
+        {
+          "query": "генератор паролей онлайн",
+          "clicks": 0,
+          "impressions": 27,
+          "ctr": 0,
+          "position": 55.5
+        },
+        {
+          "query": "password generator",
+          "clicks": 0,
+          "impressions": 23,
+          "ctr": 0,
+          "position": 26.4
+        },
+        {
+          "query": "online generate password",
+          "clicks": 0,
+          "impressions": 11,
+          "ctr": 0,
+          "position": 33.3
+        },
+        {
+          "query": "pass generator",
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 33.3
+        },
+        {
+          "query": "pass generate",
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 46
+        },
+        {
+          "query": "gen password online",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 35.8
+        },
+        {
+          "query": "генератор паролів",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 17
+        },
+        {
+          "query": "genpassword",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 34
+        },
+        {
+          "query": "рандом пароль",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 39.5
+        },
+        {
+          "query": "gen password",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 3
+        },
+        {
+          "query": "password maker",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "query": "what is parsimonious password",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 6
+        },
+        {
+          "query": "генератор надійних паролів",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "query": "генратор паролей",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "query": "надійний пароль генератор",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 23
+        }
+      ],
+      "topPages": [
+        {
+          "page": "https://www.generatepasswordto.me/uk",
+          "clicks": 1,
+          "impressions": 413,
+          "ctr": 0.0024,
+          "position": 38.3
+        },
+        {
+          "page": "https://www.generatepasswordto.me/uk/guides",
+          "clicks": 0,
+          "impressions": 12,
+          "ctr": 0,
+          "position": 6.9
+        },
+        {
+          "page": "https://www.generatepasswordto.me/uk/about",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 6.3
+        },
+        {
+          "page": "https://www.generatepasswordto.me/uk/best-password-managers-2026",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 7
+        }
+      ]
+    },
+    {
+      "locale": "es",
+      "clicks": 0,
+      "impressions": 71,
+      "ctr": 0,
+      "position": 36.4,
+      "topQueries": [
+        {
+          "query": "generador de contraseñas wifi",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 24.5
+        },
+        {
+          "query": "contraseñas para wifi",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 52.5
+        },
+        {
+          "query": "encriptar wifi",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 58
+        },
+        {
+          "query": "contraseña para internet",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 30.3
+        },
+        {
+          "query": "contraseña wifi",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 39
+        },
+        {
+          "query": "contraseña para wifi",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 67
+        },
+        {
+          "query": "clave internet",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 69
+        },
+        {
+          "query": "generador wpa",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 72.5
+        },
+        {
+          "query": "generate password",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "query": "generate step online",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "query": "part password online",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "query": "mejor gestor de contraseñas 2026",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "query": "obtainable password",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 8
+        },
+        {
+          "query": "generatepassword",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "query": "oriented password online",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "query": "gen password",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "query": "general password",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 49
+        },
+        {
+          "query": "wireless password",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 52
+        },
+        {
+          "query": "contraseñas wifi por defecto",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 53
+        },
+        {
+          "query": "clave seguridad de red",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 55
+        }
+      ],
+      "topPages": [
+        {
+          "page": "https://www.generatepasswordto.me/es/guides/wifi-password-guide",
+          "clicks": 0,
+          "impressions": 56,
+          "ctr": 0,
+          "position": 43
+        },
+        {
+          "page": "https://www.generatepasswordto.me/es",
+          "clicks": 0,
+          "impressions": 13,
+          "ctr": 0,
+          "position": 12.5
+        },
+        {
+          "page": "https://www.generatepasswordto.me/es/best-password-managers-2026",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "page": "https://www.generatepasswordto.me/es/guides/passphrase-vs-password-entropy",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        }
+      ]
+    },
+    {
+      "locale": "fr",
+      "clicks": 2,
+      "impressions": 182,
+      "ctr": 0.011,
+      "position": 41.7,
+      "topQueries": [
+        {
+          "query": "generateur de mot de passe",
+          "clicks": 0,
+          "impressions": 20,
+          "ctr": 0,
+          "position": 58.7
+        },
+        {
+          "query": "generateur mot de passe",
+          "clicks": 0,
+          "impressions": 14,
+          "ctr": 0,
+          "position": 47.9
+        },
+        {
+          "query": "générateur de mot de passe",
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 46.9
+        },
+        {
+          "query": "generate password",
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 58
+        },
+        {
+          "query": "meilleur gestionnaire de mots de passe 2026",
+          "clicks": 2,
+          "impressions": 5,
+          "ctr": 0.4,
+          "position": 10.2
+        },
+        {
+          "query": "générateurs de mot de passe",
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "query": "passwords generate",
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 39.8
+        },
+        {
+          "query": "generation de mot de passe",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 38.5
+        },
+        {
+          "query": "generateur mot de passe gratuit",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 42.3
+        },
+        {
+          "query": "generateur mot de passe robuste",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 52.5
+        },
+        {
+          "query": "générateur mot de passe sécurisé",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 54.8
+        },
+        {
+          "query": "le générateur de mot de passe",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 61
+        },
+        {
+          "query": "generator mdp",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 46.7
+        },
+        {
+          "query": "generateur mot de passe securise",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 52
+        },
+        {
+          "query": "générateur mot de passe",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 31.5
+        },
+        {
+          "query": "password gen",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 31.5
+        },
+        {
+          "query": "générer mdp",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 37
+        },
+        {
+          "query": "generate password based on word",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 41
+        },
+        {
+          "query": "mot de passe generator",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 49
+        },
+        {
+          "query": "generateur mdp gratuit",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 52.5
+        }
+      ],
+      "topPages": [
+        {
+          "page": "https://www.generatepasswordto.me/fr",
+          "clicks": 0,
+          "impressions": 159,
+          "ctr": 0,
+          "position": 46
+        },
+        {
+          "page": "https://www.generatepasswordto.me/fr/guides/wifi-password-guide",
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 18.7
+        },
+        {
+          "page": "https://www.generatepasswordto.me/fr/guides/common-password-mistakes",
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 8.7
+        },
+        {
+          "page": "https://www.generatepasswordto.me/fr/best-password-managers-2026",
+          "clicks": 2,
+          "impressions": 5,
+          "ctr": 0.4,
+          "position": 10.2
+        },
+        {
+          "page": "https://www.generatepasswordto.me/fr/password-statistics-2026",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 5.5
+        },
+        {
+          "page": "https://www.generatepasswordto.me/fr/guides/passphrase-vs-password-entropy",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 6
+        },
+        {
+          "page": "https://www.generatepasswordto.me/fr/guides/what-to-do-after-password-breach",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 8
+        }
+      ]
+    },
+    {
+      "locale": "de",
+      "clicks": 0,
+      "impressions": 37,
+      "ctr": 0,
+      "position": 40,
+      "topQueries": [
+        {
+          "query": "wlan passwort generator",
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 34.8
+        },
+        {
+          "query": "bester passwortmanager",
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 43.2
+        },
+        {
+          "query": "bestes passwort manager",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 60
+        },
+        {
+          "query": "gerätepasswort",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 91.5
+        },
+        {
+          "query": "wlan passwort ändern",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 39
+        },
+        {
+          "query": "wlan passwort generieren",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 41
+        },
+        {
+          "query": "bester passwort-manager für teams",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 51
+        },
+        {
+          "query": "wifi password",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 57
+        },
+        {
+          "query": "passwort internet",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 63
+        },
+        {
+          "query": "wlan passwort",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 82
+        },
+        {
+          "query": "wifi passwort",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 92
+        },
+        {
+          "query": "was ist wlan passwort",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 98
+        }
+      ],
+      "topPages": [
+        {
+          "page": "https://www.generatepasswordto.me/de/guides/wifi-password-guide",
+          "clicks": 0,
+          "impressions": 25,
+          "ctr": 0,
+          "position": 41.4
+        },
+        {
+          "page": "https://www.generatepasswordto.me/de/best-password-managers-2026",
+          "clicks": 0,
+          "impressions": 11,
+          "ctr": 0,
+          "position": 39.9
+        },
+        {
+          "page": "https://www.generatepasswordto.me/de",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 6
+        }
+      ]
+    },
+    {
+      "locale": "it",
+      "clicks": 0,
+      "impressions": 42,
+      "ctr": 0,
+      "position": 40.8,
+      "topQueries": [
+        {
+          "query": "dove trovare chiave di sicurezza di rete",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 65.7
+        },
+        {
+          "query": "password2026!",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "query": "chiave di rete wifi",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 47.5
+        },
+        {
+          "query": "dove trovo la chiave di sicurezza di rete",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 48.5
+        },
+        {
+          "query": "chiavi di rete",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 64.5
+        },
+        {
+          "query": "cos'è la chiave di sicurezza di rete",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 71.5
+        },
+        {
+          "query": "generatore di password wifi",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "query": "chiave cifratura rete wireless",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 42
+        },
+        {
+          "query": "chiave rete wifi",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 45
+        },
+        {
+          "query": "modificare password wifi",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 52
+        },
+        {
+          "query": "quale la chiave di sicurezza di rete",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 56
+        },
+        {
+          "query": "chiave wpa wifi dove si trova",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 58
+        },
+        {
+          "query": "chiave wpa",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 59
+        },
+        {
+          "query": "chiave di rete",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 60
+        },
+        {
+          "query": "chiave di rete wireless",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 70
+        },
+        {
+          "query": "chiave di sicurezza di rete",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 72
+        },
+        {
+          "query": "come modificare la password del wifi",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 73
+        },
+        {
+          "query": "dove trovo chiave di sicurezza di rete",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 82
+        }
+      ],
+      "topPages": [
+        {
+          "page": "https://www.generatepasswordto.me/it/guides/wifi-password-guide",
+          "clicks": 0,
+          "impressions": 38,
+          "ctr": 0,
+          "position": 44.3
+        },
+        {
+          "page": "https://www.generatepasswordto.me/it/best-password-managers-2026",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "page": "https://www.generatepasswordto.me/it/guides/nist-800-63b-password-rules",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 4
+        },
+        {
+          "page": "https://www.generatepasswordto.me/it/guides/what-to-do-after-password-breach",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        }
+      ]
+    },
+    {
+      "locale": "pt",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 44.1,
+      "topQueries": [
+        {
+          "query": "senha para wifi",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 56.8
+        },
+        {
+          "query": "senhas para wifi",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 52.7
+        },
+        {
+          "query": "gerador de senha wifi",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 31.5
+        },
+        {
+          "query": "gerador de senhas wifi",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 39
+        },
+        {
+          "query": "chave de segurança da rede",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 50
+        }
+      ],
+      "topPages": [
+        {
+          "page": "https://www.generatepasswordto.me/pt/guides/wifi-password-guide",
+          "clicks": 0,
+          "impressions": 17,
+          "ctr": 0,
+          "position": 44.1
+        }
+      ]
+    },
+    {
+      "locale": "ru",
+      "clicks": 2,
+      "impressions": 33,
+      "ctr": 0.0606,
+      "position": 12,
+      "topQueries": [
+        {
+          "query": "генератор паролей вай фай",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 27.5
+        }
+      ],
+      "topPages": [
+        {
+          "page": "https://www.generatepasswordto.me/ru/guides/wifi-password-guide",
+          "clicks": 2,
+          "impressions": 29,
+          "ctr": 0.069,
+          "position": 12.5
+        },
+        {
+          "page": "https://www.generatepasswordto.me/ru/password-statistics-2026",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 6.3
+        },
+        {
+          "page": "https://www.generatepasswordto.me/ru/about",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 15
+        }
+      ]
+    },
+    {
+      "locale": "zh",
+      "clicks": 0,
+      "impressions": 87,
+      "ctr": 0,
+      "position": 14,
+      "topQueries": [
+        {
+          "query": "密码生成器",
+          "clicks": 0,
+          "impressions": 22,
+          "ctr": 0,
+          "position": 15.9
+        },
+        {
+          "query": "密码生成",
+          "clicks": 0,
+          "impressions": 14,
+          "ctr": 0,
+          "position": 14.3
+        },
+        {
+          "query": "密碼生成器",
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 11.4
+        },
+        {
+          "query": "密码字典生成器",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 1.7
+        },
+        {
+          "query": "在线密码",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 17
+        },
+        {
+          "query": "qiangmima",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 9.5
+        },
+        {
+          "query": "密码生成工具",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 15.5
+        },
+        {
+          "query": "强密码生成",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 1
+        },
+        {
+          "query": "enlist password online",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 4
+        },
+        {
+          "query": "密钥生成器",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "query": "32位密钥生成",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "query": "tear password online",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "query": "在线生成密码",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "query": "强密码生成器",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "query": "1password 密码生成",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 13
+        },
+        {
+          "query": "在线密码生成",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 23
+        },
+        {
+          "query": "安全密码生成",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 91
+        }
+      ],
+      "topPages": [
+        {
+          "page": "https://www.generatepasswordto.me/zh",
+          "clicks": 0,
+          "impressions": 75,
+          "ctr": 0,
+          "position": 15
+        },
+        {
+          "page": "https://www.generatepasswordto.me/zh/guides/wifi-password-guide",
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 3.8
+        },
+        {
+          "page": "https://www.generatepasswordto.me/zh/best-password-managers-2026",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 13
+        },
+        {
+          "page": "https://www.generatepasswordto.me/zh/guides/how-to-create-strong-passwords",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 7.5
+        },
+        {
+          "page": "https://www.generatepasswordto.me/zh/guides/pci-dss-password-requirements",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        }
+      ]
+    },
+    {
+      "locale": "ja",
+      "clicks": 2,
+      "impressions": 135,
+      "ctr": 0.0148,
+      "position": 32,
+      "topQueries": [
+        {
+          "query": "パスワード生成",
+          "clicks": 0,
+          "impressions": 19,
+          "ctr": 0,
+          "position": 19.5
+        },
+        {
+          "query": "パスワード 自動 生成",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 37.3
+        },
+        {
+          "query": "パスワード 自動",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 89.3
+        },
+        {
+          "query": "パス発行",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 29.5
+        },
+        {
+          "query": "bitwarden secrets manager",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 34
+        },
+        {
+          "query": "パスワード 生成",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 43
+        },
+        {
+          "query": "パスワード作成",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 47.5
+        },
+        {
+          "query": "password generation",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 62
+        },
+        {
+          "query": "pci dss 4.0 多要素認証 要件",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 72
+        },
+        {
+          "query": "パスワード 自動生成",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 76.5
+        },
+        {
+          "query": "パスワード 自動 作成",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 86
+        },
+        {
+          "query": "安全なパスワードを自動生成 無料",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 86
+        },
+        {
+          "query": "パスワード生成 eset",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 2
+        },
+        {
+          "query": "ウイルスバスター パスワード生成",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "query": "pasuwa-doseisei",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "query": "パスワードジェネレーター",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "query": "パスワード生成 サイト",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "query": "パスワード 暗号化 ツール",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 13
+        },
+        {
+          "query": "パスーワード生成",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 14
+        },
+        {
+          "query": "password 生成",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 18
+        }
+      ],
+      "topPages": [
+        {
+          "page": "https://www.generatepasswordto.me/ja/",
+          "clicks": 1,
+          "impressions": 89,
+          "ctr": 0.0112,
+          "position": 29.1
+        },
+        {
+          "page": "https://www.generatepasswordto.me/ja/guides/pci-dss-password-requirements",
+          "clicks": 1,
+          "impressions": 40,
+          "ctr": 0.025,
+          "position": 36.9
+        },
+        {
+          "page": "https://www.generatepasswordto.me/ja/best-password-managers-2026",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 17.7
+        },
+        {
+          "page": "https://www.generatepasswordto.me/ja/guides/wifi-password-guide",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 56.5
+        },
+        {
+          "page": "https://www.generatepasswordto.me/ja",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 89
+        }
+      ]
+    },
+    {
+      "locale": "pl",
+      "clicks": 2,
+      "impressions": 57,
+      "ctr": 0.0351,
+      "position": 14.9,
+      "topQueries": [
+        {
+          "query": "nist sp 800-63b",
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 7.4
+        },
+        {
+          "query": "jak założyć hasło na wifi",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 59.7
+        },
+        {
+          "query": "jak zmienić hasło do wifi",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 12.5
+        },
+        {
+          "query": "jak zabezpieczyć router hasłem",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 41
+        },
+        {
+          "query": "jak zmienic haslo w routerze",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 43
+        },
+        {
+          "query": "lamacz hasel wifi",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 54
+        },
+        {
+          "query": "najlepsze menedżery haseł",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 62
+        }
+      ],
+      "topPages": [
+        {
+          "page": "https://www.generatepasswordto.me/pl/guides/nist-800-63b-password-rules",
+          "clicks": 1,
+          "impressions": 36,
+          "ctr": 0.0278,
+          "position": 5.8
+        },
+        {
+          "page": "https://www.generatepasswordto.me/pl/guides/wifi-password-guide",
+          "clicks": 0,
+          "impressions": 17,
+          "ctr": 0,
+          "position": 33.3
+        },
+        {
+          "page": "https://www.generatepasswordto.me/pl/guides/password-manager-vs-manual-storage",
+          "clicks": 1,
+          "impressions": 1,
+          "ctr": 1,
+          "position": 6
+        },
+        {
+          "page": "https://www.generatepasswordto.me/pl/guides/passphrase-vs-password-entropy",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 1
+        },
+        {
+          "page": "https://www.generatepasswordto.me/pl/guides/common-password-mistakes",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 6
+        },
+        {
+          "page": "https://www.generatepasswordto.me/pl/best-password-managers-2026",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 62
+        }
+      ]
+    },
+    {
+      "locale": "vi",
+      "clicks": 1,
+      "impressions": 62,
+      "ctr": 0.0161,
+      "position": 9.9,
+      "topQueries": [
+        {
+          "query": "nist sp 800-63b",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 1
+        },
+        {
+          "query": "execute pass online",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 8
+        },
+        {
+          "query": "tạo mật khẩu",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "query": "nist 800-63b",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "query": "sp 800-63b",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 30
+        },
+        {
+          "query": "passwords must have at least one non alphanumeric character",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 61
+        },
+        {
+          "query": "mật khẩu mạnh",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 76
+        }
+      ],
+      "topPages": [
+        {
+          "page": "https://www.generatepasswordto.me/vi/guides/nist-800-63b-password-rules",
+          "clicks": 1,
+          "impressions": 37,
+          "ctr": 0.027,
+          "position": 4.4
+        },
+        {
+          "page": "https://www.generatepasswordto.me/vi/guides/common-password-mistakes",
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 17.8
+        },
+        {
+          "page": "https://www.generatepasswordto.me/vi/guides/pci-dss-password-requirements",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 6
+        },
+        {
+          "page": "https://www.generatepasswordto.me/vi/guides/two-factor-authentication-basics",
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 17.3
+        },
+        {
+          "page": "https://www.generatepasswordto.me/vi/password-statistics-2026",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 4.7
+        },
+        {
+          "page": "https://www.generatepasswordto.me/vi/guides/how-to-create-strong-passwords",
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 50
+        },
+        {
+          "page": "https://www.generatepasswordto.me/vi/about",
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 35
+        },
+        {
+          "page": "https://www.generatepasswordto.me/vi/guides/wifi-password-guide",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 2
+        },
+        {
+          "page": "https://www.generatepasswordto.me/vi/",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 6
+        },
+        {
+          "page": "https://www.generatepasswordto.me/vi",
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 8
+        }
+      ]
+    }
+  ]
+}
