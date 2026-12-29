@@ -51,7 +51,7 @@
 | 5 | GEO: `llms.txt`, хибні числа, биті посилання, `ai.txt` | P1 | [x] | 2026-12-28 | cdbd1a2 |
 | 6 | E-E-A-T: джерела в гайдах, автор/редакція, методологія порівняння | P1 | [~] | 2026-12-28 | f71e182, 379f588, 018aef4 |
 | 7 | Регресійний live-аудит-скрипт + тести | P1 | [x] | 2026-12-28 | 1a9043f |
-| 8 | Гігієна: manifest, README, застарілі audit-output, CWV-план | P2 | [ ] | | |
+| 8 | Гігієна: manifest, README, застарілі audit-output, CWV-план | P2 | [~] | 2026-12-28 | 8514ec4 |
 | 9 | Link-building кампанія: лог, кандидати, подання, валідація | P1 | [ ] | | |
 | 10 | Фінальна перевірка, build, повний звіт | P0 | [ ] | | |
 
@@ -241,14 +241,14 @@
 
 ## 10. Етап 8. P2: гігієна репозиторію та документації
 
-- [ ] `public/manifest.json`: `short_name: "React App"` -> осмислена назва (`Generate Password To Me` або коротка версія); перевірити `name`, `icons` (файли існують).
-- [ ] `public/site.webmanifest`: порожні `name`/`short_name` і дублювання з `manifest.json`. Лишити один маніфест (перевірити, який підключений у layout metadata), другий прибрати або привести до ладу; не зламати 200 на посиланнях.
-- [ ] `README.md`: виправити твердження, що англійська головна канонічна на `/`, а `/en` 301 -> `/`; насправді `/` 301 -> `/en`. Оновити таблицю мов (`/ua` -> `/uk`, додати `/vi`, якщо є) і будь-які інші застарілі факти про локалі.
-- [ ] `audit-output/` (2026-12-13): позначити як застарілий (наприклад `audit-output/README.md` з «Superseded by `docs/seo-geo-linkbuilding-audit-2026-12-28.md`») або перемістити в архів; не видаляти історію без потреби.
-- [ ] CWV: спробувати виміряти через GSC/PSI (якщо є доступ і квота). Якщо квота вичерпана — зафіксувати `BLOCKED: PageSpeed API quota`, не вигадувати цифри. Важкі JS-чанки (228 KB + 159 KB) і рекламу не чіпати без польових даних.
-- [ ] Тести: `npm test`, `npm run test:components` (якщо змінювався layout/manifest), `npm run build`.
-- [ ] Локальний коміт `Clean up manifest and outdated SEO docs` (можна розділити на 2 коміти: manifest і docs).
-- [ ] Відмітити чекбокси й таблицю прогресу.
+- [x] `public/manifest.json`: `short_name: "React App"` -> осмислена назва (`Generate Password To Me` або коротка версія); перевірити `name`, `icons` (файли існують).
+- [x] `public/site.webmanifest`: порожні `name`/`short_name` і дублювання з `manifest.json`. Лишити один маніфест (перевірити, який підключений у layout metadata), другий прибрати або привести до ладу; не зламати 200 на посиланнях.
+- [x] `README.md`: виправити твердження, що англійська головна канонічна на `/`, а `/en` 301 -> `/`; насправді `/` 301 -> `/en`. Оновити таблицю мов (`/ua` -> `/uk`, додати `/vi`, якщо є) і будь-які інші застарілі факти про локалі.
+- [x] `audit-output/` (2026-12-13): позначити як застарілий (наприклад `audit-output/README.md` з «Superseded by `docs/seo-geo-linkbuilding-audit-2026-12-28.md`») або перемістити в архів; не видаляти історію без потреби.
+- [~] BLOCKED: PageSpeed API quota (HTTP 429, `Quota exceeded ... Queries per day`); GSC CWV не перевірено, доступу/польових даних немає. Важкі JS-чанки (228 KB + 159 KB) і рекламу не чіпали.
+- [x] Тести: `npm test`, `npm run test:components` (якщо змінювався layout/manifest), `npm run build`.
+- [x] Локальний коміт `Clean up manifest and outdated SEO docs` (можна розділити на 2 коміти: manifest і docs).
+- [x] Відмітити чекбокси й таблицю прогресу.
 
 **Приймання:** один коректний маніфест, README відповідає реальності, `audit-output` позначено як застарілий, тести й build зелені, коміт є.
 
@@ -401,4 +401,5 @@ curl.exe -sS https://www.generatepasswordto.me/uk/guides/how-to-create-strong-pa
 | 2026-12-28 | 5 | Переписано `public/llms.txt` (12 мов, `/en` canonical, `/uk` і `/vi`, 12 гайдів, дата 2026-12-28, AI/citation policy узгоджена з `ai.txt`, без `/ua` і хибних чисел); опубліковано очищені `public/skills/*/SKILL.md` (прибрано персональний шлях, виправлено локалі) і синхронізовано `skills/*`; `scripts/validate-seo-locales.mjs` тепер перевіряє факти, відносні посилання в `public/`, `ai.txt` і `robots.txt`; локальний перевірочний скрипт: 20 URL з `llms.txt`/`robots.txt`/`ai.txt` -> 200 | `cdbd1a2` | `npm test` -> 96 pass / 0 fail; `npm run seo:locales` -> OK; `npm run build` -> OK; локальна перевірка GEO-посилань -> 20 links, 0 BAD | `ai.txt` не змінювався: політика вже дозволяє non-commercial training/answer generation з атрибуцією, `llms.txt` посилається на нього. |
 | 2026-12-28 | 6 | Додано по 4 перевірені зовнішні джерела (19 унікальних URL, усі 200) для 12 гайдів EN/UK через `src/content/article-sources.ts`, секція References з `target="_blank" rel="noopener noreferrer"`, `citation` у Article JSON-LD, sources у всіх content repository; додано локалізований блок «How we evaluated» на `best-password-managers-2026` з датою 2026-12-28, критеріями, автором і посиланням на редакцію, прибрано безумовне «We tested» в усіх локалях; додано секцію `/about#editorial` з 12 локалей, посилання у футері, byline гайдів/статистики, `author.url` у Article JSON-LD; оновлено `updatedAt`/`dateModified` і `sitemap-lastmod.js`, `GUIDES_CACHE_VERSION` -> v10 | `f71e182`, `379f588`, `018aef4` | `npm test` -> 96 pass / 0 fail; `npm run test:components` -> 24 files / 128 pass; `npm run seo:locales` -> OK; `npm run content:validate` -> OK; `npm run build` -> OK; перевірка URL джерел -> 19 URLs, 0 BAD | `[~] BLOCKED`: публічна авторська ідентичність (ім'я/біо редактора) потребує рішення власника; 6.2 byline узгоджено як Organization з url на `/about#editorial`. |
 | 2026-12-28 | 7 | Додано `scripts/seo-live-audit.mjs` + `scripts/lib/seo-live-audit-core.mjs` (перевірки HTTP 200, robots/noindex, canonical, reciprocal hreflang, title/description меж, og:image 200, twitter:card, `html lang`, JSON-LD, кількість `BreadcrumbList`, Article/Product вимоги), `npm run seo:live-audit` (`--base`, `--origin`, `--sitemap`, `--json`), офлайн-тести `src/lib/seo-live-audit.test.mjs` | `1a9043f` | `npm test` -> 107 pass / 0 fail; `npm run seo:locales` -> OK; `npm run build` -> OK; локальний `seo:live-audit` на `http://localhost:3100` -> 240 URLs, 240 passed, 0 failed, 0 issues | Прод-запуск після деплою — у етапі 10 (BLOCKED до деплою власником). |
+| 2026-12-28 | 8 | Оновлено `public/manifest.json` (`short_name`/`name`/`description`, `start_url: /en`, іконки існують), видалено невикористовуваний дубль `public/site.webmanifest` (підключений лише `/manifest.json`), виправлено README (EN canonical `/en`, `/` -> `/en`, `uk` замість `ua`, `/uk`), додано `audit-output/README.md` із позначкою «superseded»; локально перевірено 200 для `/manifest.json` та іконок | `8514ec4` | `npm test` -> 107 pass / 0 fail; `npm run test:components` -> 128 pass; `npm run seo:locales` -> OK; `npm run build` -> OK; локальний curl: manifest + 3 іконки -> 200 | `[~] BLOCKED`: CWV — PageSpeed API HTTP 429 (денна квота вичерпана), GSC CWV недоступний; JS-чанки й реклама не змінювались. |
 
