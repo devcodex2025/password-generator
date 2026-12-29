@@ -57,8 +57,8 @@ Generate Password To Me currently supports 12 interface languages:
 
 | Flag | Code | Language |
 | --- | --- | --- |
-| 🇺🇸 | `en` | [English](https://www.generatepasswordto.me/) |
-| 🇺🇦 | `ua` | [Українська](https://www.generatepasswordto.me/ua) |
+| 🇺🇸 | `en` | [English](https://www.generatepasswordto.me/en) |
+| 🇺🇦 | `uk` | [Українська](https://www.generatepasswordto.me/uk) |
 | 🇪🇸 | `es` | [Español](https://www.generatepasswordto.me/es) |
 | 🇫🇷 | `fr` | [Français](https://www.generatepasswordto.me/fr) |
 | 🇩🇪 | `de` | [Deutsch](https://www.generatepasswordto.me/de) |
@@ -70,7 +70,7 @@ Generate Password To Me currently supports 12 interface languages:
 | 🇵🇱 | `pl` | [Polski](https://www.generatepasswordto.me/pl) |
 | 🇻🇳 | `vi` | [Tiếng Việt](https://www.generatepasswordto.me/vi) |
 
-The English home is canonical at `/`. Requests to `/en` receive a 301 redirect to `/`, while English subpages keep the `/en` prefix (for example, `/en/guides`).
+The English home is canonical at `/en`. Requests to `/` receive a 301 redirect to `/en`, and English subpages use the `/en` prefix (for example, `/en/guides`). Legacy `/ua` URLs receive a 301 redirect to `/uk`.
 
 ## Translations
 

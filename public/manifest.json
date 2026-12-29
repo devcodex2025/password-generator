@@ -1,6 +1,7 @@
 {
-  "short_name": "React App",
-  "name": "GeneratePasswordToMe",
+  "short_name": "Password Generator",
+  "name": "Generate Password To Me",
+  "description": "Free browser-based strong password generator with strength and breach checks.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -18,7 +19,7 @@
       "sizes": "512x512"
     }
   ],
-  "start_url": ".",
+  "start_url": "/en",
   "display": "standalone",
   "theme_color": "#E5F6FF",
   "background_color": "#ffffff"
