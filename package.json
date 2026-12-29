@@ -59,6 +59,7 @@
     "content:plan": "node scripts/content-plan.mjs",
     "seo:locales": "node scripts/validate-seo-locales.mjs",
     "seo:review": "node scripts/seo-locale-review-report.mjs",
+    "seo:live-audit": "node scripts/seo-live-audit.mjs",
     "cdn:check": "node scripts/check-cdn.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "backlinks": "node scripts/backlink-queue.mjs",
