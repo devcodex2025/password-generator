@@ -6,7 +6,7 @@ export const en: LocalizedArticleContent = {
     'A plain-language summary of NIST SP 800-63B password guidelines. Learn what changed, why complexity rules were dropped, and how to implement compliant password policies in your organization.',
   seoTitle: 'NIST 800-63B Password Rules: A Practical 2026 Summary',
   seoDescription:
-    'Plain-language guide to NIST 800-63B password requirements. A plain-language summary of NIST SP 800-63B password guidelines. Use the generator to create a.',
+    'NIST 800-63B in plain English: minimum length, breached-password checks, no forced rotation, MFA, and password hashing for 2026.',
   keywords: [
     'NIST 800-63B password rules',
     'NIST password guidelines 2026',
@@ -213,7 +213,7 @@ export const fr: LocalizedArticleContent = {
   title: 'Règles de mots de passe NIST 800-63B : résumé pratique 2026',
   excerpt: 'Résumé en langage clair des directives NIST SP 800-63B. Ce qui a changé, pourquoi les règles de complexité ont été abandonnées et comment implémenter des politiques conformes.',
   seoTitle: 'Règles de mots de passe NIST 800-63B : résumé pratique 2026',
-  seoDescription: 'Résumé en langage clair des directives NIST SP 800-63B. Guide pratique des exigences NIST 800-63B. Utilisez le générateur pour créer un mot de passe unique et.',
+  seoDescription: 'Guide pratique des exigences NIST 800-63B : longueur minimale, mots de passe compromis, absence de rotation forcée, MFA et hachage.',
   keywords: ['règles mots de passe NIST 800-63B', 'directives NIST mots de passe 2026', 'politique mots de passe NIST', 'exigences modernes mots de passe', 'identité numérique NIST', 'conformité mots de passe'],
   sections: [
     { heading: 'Qu\'est-ce que NIST SP 800-63B ?', paragraphs: ['Le NIST SP 800-63B fait partie des Directives d\'Identité Numérique émises par le National Institute of Standards and Technology. Bien qu\'obligatoires pour les agences fédérales américaines, ces normes sont devenues la référence mondiale.', 'La révision la plus récente a fondamentalement changé la façon dont la communauté pense les mots de passe. Elle a rejeté des décennies de sagesse conventionnelle au profit de pratiques fondées sur des preuves.', 'Comprendre ces directives est essentiel que vous soyez développeur, administrateur IT ou utilisateur individuel.'] },
@@ -297,7 +297,7 @@ export const ru: LocalizedArticleContent = {
 export const zh: LocalizedArticleContent = {
   title: 'NIST 800-63B密码规则：2026年实用总结',
   excerpt: '通俗易懂的NIST SP 800-63B密码指南总结。 了解哪些变化，为什么取消复杂性规则，以及如何实施合规的密码策略。',
-  seoTitle: 'NIST 800-63B密码规则详解：2026年实用指南 | generatepasswordto.me',
+  seoTitle: 'NIST 800-63B密码规则详解：2026年实用指南',
   seoDescription: '通俗易懂的NIST SP 800-63B密码指南总结：了解密码规则有哪些变化、为什么取消复杂性规则，以及组织如何实施合规的密码策略与MFA要求，并掌握实用步骤。',
   keywords: ['NIST 800-63B密码规则', 'NIST密码指南2026', '密码策略NIST', '现代密码要求', 'NIST数字身份', '密码合规'],
   sections: [
@@ -314,7 +314,7 @@ export const zh: LocalizedArticleContent = {
 export const ja: LocalizedArticleContent = {
   title: 'NIST 800-63Bパスワードルール：2026年実践サマリー',
   excerpt: 'NIST SP 800-63Bパスワードガイドラインの平易な要約。 何が変わったか、なぜ複雑性ルールが廃止されたか、準拠ポリシーの実装方法を解説。',
-  seoTitle: 'NIST 800-63Bパスワードルール解説：2026年実践ガイド | generatepasswordto.me',
+  seoTitle: 'NIST 800-63Bパスワードルール：2026年実践ガイド',
   seoDescription: 'NIST 800-63Bパスワード要件の実践ガイド。最小長、禁止パスワード、MFA、ハッシュ保存、現代組織向けのステップバイステップ実装手順を詳しく解説します。',
   keywords: ['NIST 800-63Bパスワードルール', 'NISTパスワードガイドライン2026', 'パスワードポリシーNIST', '最新パスワード要件', 'NISTデジタルアイデンティティ', 'パスワードコンプライアンス'],
   sections: [
@@ -351,7 +351,7 @@ export const vi: LocalizedArticleContent = {
     'Tóm tắt dễ hiểu về hướng dẫn mật khẩu NIST SP 800-63B: điều gì đã thay đổi, vì sao bỏ quy tắc phức tạp và cách triển khai chính sách mật khẩu tuân thủ trong tổ chức.',
   seoTitle: 'Quy tắc mật khẩu NIST 800-63B: tóm tắt thực hành 2026',
   seoDescription:
-    'Hướng dẫn NIST 800-63B: cách tạo mật khẩu mạnh, độ dài tối thiểu, danh sách mật khẩu bị cấm, MFA, băm lưu trữ và triển khai cho tổ chức. Dùng trình tạo để tạo.',
+    'Hướng dẫn NIST 800-63B: cách tạo mật khẩu mạnh, độ dài tối thiểu, danh sách mật khẩu bị cấm, MFA, băm lưu trữ và triển khai cho tổ chức.',
   keywords: [
     'mật khẩu mạnh là gì',
     'mật khẩu mạnh nhất',

@@ -2,7 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ARTICLE_CATALOG, SUPPORTED_CONTENT_LANGUAGES } from './articles';
-import { descriptionBounds } from '../../scripts/lib/seo-live-audit-core.mjs';
+import {
+  descriptionBounds,
+  descriptionQualityIssues,
+  titleQualityIssues,
+} from '../../scripts/lib/seo-live-audit-core.mjs';
 
 function readExport(fileName: string) {
   const filePath = path.join(process.cwd(), 'docs', fileName);
@@ -68,6 +72,9 @@ describe('guide metadata live-audit bounds', () => {
       expect(title.length, `${label} title`).toBeLessThanOrEqual(60);
       expect(description.length, `${label} description`).toBeGreaterThanOrEqual(bounds.min);
       expect(description.length, `${label} description`).toBeLessThanOrEqual(bounds.max);
+      expect(titleQualityIssues(title, String(record.locale)), `${label} title quality`).toEqual([]);
+      expect(descriptionQualityIssues(description), `${label} description quality`).toEqual([]);
+      expect(`${title} ${description}`, `${label} v4. 0`).not.toMatch(/v4\.\s+0/i);
     }
   });
 });

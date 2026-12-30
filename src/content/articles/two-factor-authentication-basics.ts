@@ -6,7 +6,7 @@ export const en: LocalizedArticleContent = {
     'A clear guide to 2FA methods, setup priorities, and common mistakes to avoid. Covers TOTP, hardware keys, SMS risks, and how to protect your accounts beyond passwords.',
   seoTitle: 'Two-Factor Authentication Basics: A Complete 2026 Guide',
   seoDescription:
-    'Complete 2FA guide covering TOTP apps, hardware security keys, SMS risks, setup priorities, backup codes, and enterprise deployment. Use the generator to.',
+    'Complete 2FA guide covering TOTP apps, hardware security keys, SMS risks, setup priorities, backup codes, and enterprise deployment.',
   keywords: [
     '2FA setup guide',
     'two-factor authentication basics',
@@ -97,7 +97,7 @@ export const uk: LocalizedArticleContent = {
     'Зрозумілий гід з методів 2FA, пріоритетів налаштування та поширених помилок. Охоплює TOTP, апаратні ключі, ризики SMS та захист акаунтів за межами паролів.',
   seoTitle: 'Основи двофакторної аутентифікації: повний гід 2026',
   seoDescription:
-    'Повний гід з 2FA: TOTP-застосунки, апаратні ключі безпеки, ризики SMS, пріоритети налаштування, резервні коди та корпоративне впровадження. Створіть унікальний.',
+    'Повний гід з 2FA: TOTP-застосунки, апаратні ключі безпеки, ризики SMS, пріоритети налаштування, резервні коди та корпоративне впровадження.',
   keywords: [
     'гід з налаштування 2FA',
     'основи двофакторної аутентифікації',
@@ -183,7 +183,7 @@ export const es: LocalizedArticleContent = {
   title: 'Fundamentos de la autenticación de dos factores (2FA)',
   excerpt: 'Cómo funciona 2FA, por qué las contraseñas solas no son suficientes, y una guía práctica para elegir e implementar el método correcto: SMS, TOTP, FIDO2/WebAuthn y llaves de hardware.',
   seoTitle: 'Fundamentos de la autenticación de dos factores (2FA)',
-  seoDescription: 'Guía completa de autenticación de dos factores. Compara SMS, TOTP, FIDO2/WebAuthn y llaves de hardware. Usa el generador para crear una contraseña única y.',
+  seoDescription: 'Guía completa de autenticación de dos factores. Compara SMS, TOTP, FIDO2/WebAuthn y llaves de hardware, con prioridades de configuración y códigos de respaldo.',
   keywords: ['autenticación dos factores', 'guía 2FA', 'TOTP vs SMS', 'llaves de seguridad FIDO2', 'WebAuthn explicado', 'autenticación multifactor'],
   sections: [
     { heading: 'Por qué las contraseñas solas no son suficientes', paragraphs: ['Incluso una contraseña perfecta de 20 caracteres puede ser capturada por phishing, malware o filtraciones en el servidor. 2FA añade una segunda capa que requiere algo que tienes físicamente.', 'Con 2FA habilitado, un atacante con tu contraseña aún necesita tu segundo factor. Esto frustra el phishing masivo, credential stuffing y muchos ataques dirigidos.', 'Los tres factores de autenticación son: algo que sabes (contraseña), algo que tienes (teléfono, llave hardware), algo que eres (biometría).'] },
@@ -199,7 +199,7 @@ export const fr: LocalizedArticleContent = {
   title: 'Les bases de l\'authentification à deux facteurs (2FA)',
   excerpt: 'Comment fonctionne le 2FA, pourquoi les mots de passe seuls ne suffisent pas, et guide pratique pour choisir et implémenter la bonne méthode : SMS, TOTP, FIDO2/WebAuthn.',
   seoTitle: 'Les bases de l\'authentification à deux facteurs (2FA)',
-  seoDescription: 'Guide complet du 2FA. Compare SMS, TOTP, FIDO2/WebAuthn et clés matérielles. Protégez vos comptes au-delà des mots de passe. Utilisez le générateur pour créer.',
+  seoDescription: 'Guide complet du 2FA. Compare SMS, TOTP, FIDO2/WebAuthn et clés matérielles. Protégez vos comptes au-delà des mots de passe avec des codes de secours.',
   keywords: ['authentification deux facteurs', 'guide 2FA', 'TOTP vs SMS', 'clés sécurité FIDO2', 'WebAuthn expliqué', 'authentification multifacteur'],
   sections: [
     { heading: 'Pourquoi les mots de passe seuls ne suffisent pas', paragraphs: ['Même un mot de passe parfait peut être capturé par le phishing ou une fuite serveur. Le 2FA ajoute une couche nécessitant quelque chose de physique.', 'Avec le 2FA activé, un attaquant avec votre mot de passe a encore besoin du second facteur.', 'Les trois facteurs : connaissance (mot de passe), possession (téléphone, clé), inhérence (biométrie).'] },
@@ -278,7 +278,7 @@ export const ru: LocalizedArticleContent = {
 export const zh: LocalizedArticleContent = {
   title: '双因素认证(2FA)基础知识',
   excerpt: '2FA如何工作，为什么仅密码不够，以及选择正确方法的实用指南：SMS、TOTP、FIDO2/WebAuthn和硬件密钥。',
-  seoTitle: '2FA基础：双因素认证实用指南 | generatepasswordto.me',
+  seoTitle: '2FA基础：双因素认证实用指南',
   seoDescription: '2FA如何工作，为什么仅密码不够，以及选择正确方法的实用指南：比较SMS、TOTP、FIDO2/WebAuthn和硬件安全密钥，并提供账户保护与设置最佳实践。',
   keywords: ['双因素认证', '2FA指南', 'TOTP对比SMS', 'FIDO2安全密钥', 'WebAuthn详解', '多因素认证'],
   sections: [
@@ -294,7 +294,7 @@ export const zh: LocalizedArticleContent = {
 export const ja: LocalizedArticleContent = {
   title: '二要素認証(2FA)の基礎知識',
   excerpt: '2FAの仕組み、パスワードだけでは不十分な理由、正しい方法の選び方：SMS、TOTP、FIDO2/WebAuthnとハードウェアキー。',
-  seoTitle: '2FA基礎：二要素認証実践ガイド | generatepasswordto.me',
+  seoTitle: '2FA基礎：二要素認証実践ガイド',
   seoDescription: '完全な2FAガイド。SMS、TOTP、FIDO2/WebAuthn、ハードウェアキーを比較し、パスワード以上のアカウント保護を実現するための設定手順と選び方を解説します。',
   keywords: ['二要素認証', '2FAガイド', 'TOTP対SMS', 'FIDO2セキュリティキー', 'WebAuthn解説', '多要素認証'],
   sections: [

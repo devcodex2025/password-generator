@@ -6,7 +6,7 @@ export const en: LocalizedArticleContent = {
     'Your credentials were leaked in a data breach. Here is a step-by-step response plan covering password resets, monitoring, MFA setup, and long-term protection strategies.',
   seoTitle: 'What to Do After a Password Breach: Step-by-Step Recovery',
   seoDescription:
-    'Complete response plan after a password breach. Your credentials were leaked in a data breach. Use the generator to create a unique password and store it.',
+    'What to do after a password breach: verify what leaked, change exposed passwords, enable MFA, and check your accounts for fraud.',
   keywords: [
     'password breach recovery',
     'data breach response plan',
@@ -94,7 +94,7 @@ export const uk: LocalizedArticleContent = {
     'Ваші облікові дані потрапили у витік даних. Ось покроковий план реагування: зміна паролів, моніторинг, налаштування MFA та стратегії довгострокового захисту.',
   seoTitle: 'Що робити після витоку пароля: покрокове відновлення',
   seoDescription:
-    'Повний план реагування після витоку пароля. Ваші облікові дані потрапили у витік даних. Створіть унікальний пароль у генераторі та збережіть його безпечно.',
+    'Покроковий план після витоку пароля: перевірте, що сталося, змініть скомпрометовані паролі, увімкніть MFA та захистіть акаунти.',
   keywords: [
     'відновлення після витоку пароля',
     'план реагування на витік даних',
@@ -194,7 +194,7 @@ export const es: LocalizedArticleContent = {
 export const fr: LocalizedArticleContent = {
   title: 'Que faire après une fuite de mots de passe : guide étape par étape',
   excerpt: 'Guide de réponse aux incidents lorsque vos mots de passe sont compromis. Priorisation, récupération de comptes, prévention et démarches légales.',
-  seoTitle: 'Que faire après une fuite de mots de passe : guide étape par',
+  seoTitle: 'Que faire après une fuite de mots de passe : guide 2026',
   seoDescription: 'Guide étape par étape pour répondre à une fuite de mots de passe. Vérification, priorisation, récupération, prévention et démarches légales.',
   keywords: ['fuite mots de passe que faire', 'réponse violation mots de passe', 'mot de passe compromis', 'récupération compte piraté', 'guide réponse incident', 'vérifier fuite données'],
   sections: [
@@ -243,7 +243,7 @@ export const pt: LocalizedArticleContent = {
   title: 'O que fazer após um vazamento de senhas: guia passo a passo',
   excerpt: 'Guia de resposta a incidentes quando suas senhas são comprometidas. Priorização, recuperação de contas, prevenção e passos legais. Visite haveibeenpwned.',
   seoTitle: 'O que fazer após um vazamento de senhas: guia passo a passo',
-  seoDescription: 'Guia de resposta a incidentes quando suas senhas são comprometidas. Priorização, recuperação de contas, prevenção e passos legais. Use o gerador para criar uma.',
+  seoDescription: 'Guia de resposta a incidentes quando suas senhas são comprometidas. Priorização, recuperação de contas, prevenção e passos legais para se recuperar.',
   keywords: ['vazamento senhas o que fazer', 'resposta violação senhas', 'senha comprometida', 'recuperação conta hackeada', 'guia resposta incidente', 'verificar vazamento dados'],
   sections: [
     { heading: 'Como verificar se suas senhas vazaram', paragraphs: ['Visite haveibeenpwned.com e insira seu email. Troy Hunt mantém mais de 13 bilhões de contas comprometidas.', 'Sinais de alerta: emails de reset não solicitados, logins de locais desconhecidos, transações não reconhecidas.', 'Se usa um gerenciador como 1Password com Watchtower ou Bitwarden, ative o monitoramento.'] },
@@ -274,8 +274,8 @@ export const ru: LocalizedArticleContent = {
 export const zh: LocalizedArticleContent = {
   title: '密码泄露后该怎么办：分步指南',
   excerpt: '密码被泄露时的事件响应指南。 账户优先级、恢复步骤、预防措施和法律步骤。 访问haveibeenpwned. com输入邮箱。',
-  seoTitle: '密码泄露后该怎么办：2026年响应指南 | generatepasswordto.me',
-  seoDescription: '密码被泄露时的事件响应指南。 账户优先级、恢复步骤、预防措施和法律步骤。 密码泄露后的分步响应指南。 涵盖验证、账户优先级、恢复、预防和法律步骤。',
+  seoTitle: '密码泄露后该怎么办：2026年响应指南',
+  seoDescription: '密码泄露后的分步响应指南：核实泄露范围、更换受影响密码、启用多因素认证、监控账户异常并采取预防措施，帮助您快速控制风险。安全专家建议立即采取行动。',
   keywords: ['密码泄露怎么办', '密码泄露响应', '密码被盗', '被黑账户恢复', '事件响应指南', '检查数据泄露'],
   sections: [
     { heading: '如何验证密码是否已泄露', paragraphs: ['访问haveibeenpwned.com输入邮箱。Troy Hunt维护着超过130亿个泄露账户的数据库。', '警告信号：未请求的重置邮件、来自未知位置的登录、未识别的交易。', '如果使用1Password的Watchtower或Bitwarden的泄露报告，请启用监控功能。'] },
@@ -290,8 +290,8 @@ export const zh: LocalizedArticleContent = {
 export const ja: LocalizedArticleContent = {
   title: 'パスワード漏洩後にすべきこと：ステップバイステップガイド',
   excerpt: 'パスワードが侵害された場合のインシデント対応ガイド。 優先順位付け、アカウント復旧、予防、法的手順を解説。 haveibeenpwned.',
-  seoTitle: 'パスワード漏洩後の対処法：2026年対応ガイド | generatepasswordto.me',
-  seoDescription: 'パスワードが侵害された場合のインシデント対応ガイド。 優先順位付け、アカウント復旧、予防、法的手順を解説。 パスワード漏洩への段階的対応ガイド。',
+  seoTitle: 'パスワード漏洩後の対処法：2026年対応ガイド',
+  seoDescription: 'パスワード漏洩後の段階的な対応ガイド。漏洩範囲の確認、影響を受けたパスワードの変更、多要素認証の有効化、アカウント監視、再発防止策を解説します。',
   keywords: ['パスワード漏洩対処法', 'パスワード侵害対応', 'パスワード流出', 'ハッキングされたアカウント復旧', 'インシデント対応ガイド', 'データ漏洩確認'],
   sections: [
     { heading: 'パスワードが漏洩したか確認する方法', paragraphs: ['haveibeenpwned.comでメールアドレスを入力。Troy Huntが130億以上の漏洩アカウントを管理しています。', '警告サイン：未承認のリセットメール、不明な場所からのログイン、不明な取引。', '1PasswordのWatchtowerやBitwardenの漏洩レポートを使用している場合は監視を有効にしてください。'] },
@@ -307,7 +307,7 @@ export const pl: LocalizedArticleContent = {
   title: 'Co robić po wycieku haseł: przewodnik krok po kroku',
   excerpt: 'Przewodnik reagowania na incydenty gdy hasła zostały skompromitowane. Priorytetyzacja, odzyskiwanie kont, zapobieganie i kroki prawne. Odwiedź haveibeenpwned.',
   seoTitle: 'Co robić po wycieku haseł: przewodnik krok po kroku',
-  seoDescription: 'Przewodnik reagowania na incydenty gdy hasła zostały skompromitowane. Priorytetyzacja, odzyskiwanie kont, zapobieganie i kroki prawne. Utwórz unikalne hasło w.',
+  seoDescription: 'Przewodnik reagowania na incydenty, gdy hasła zostały skompromitowane. Priorytetyzacja, odzyskiwanie kont, zapobieganie i kroki prawne.',
   keywords: ['wyciek haseł co robić', 'reakcja na naruszenie haseł', 'hasło skompromitowane', 'odzyskiwanie zhakowanego konta', 'przewodnik reagowania na incydent', 'sprawdzić wyciek danych'],
   sections: [
     { heading: 'Jak sprawdzić czy hasła wyciekły', paragraphs: ['Odwiedź haveibeenpwned.com i wpisz email. Troy Hunt utrzymuje bazę ponad 13 miliardów skompromitowanych kont.', 'Sygnały ostrzegawcze: niechciane emaile resetujące, logowania z nieznanych lokalizacji, nierozpoznane transakcje.', 'Jeśli używasz menedżera jak 1Password z Watchtower lub Bitwarden, włącz monitoring.'] },
