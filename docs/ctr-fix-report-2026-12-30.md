@@ -36,6 +36,6 @@ The `/zh` description was extended by a clause to meet the existing 70-character
 - Local `node scripts/seo-live-audit.mjs --base http://localhost:3124`: 240/240 passed, 0 issues
 - `npm run secrets:scan`: no leaks found
 
-## Blocker: production database re-seed
+## Production database re-seed (completed 2026-12-30)
 
-Production metadata sync is not completed. The environment has no production database credentials or content sync token (`DATABASE_URL`, `SUPABASE_DB_URL`, `MONGODB_URI`, or `CONTENT_HEALTH_TOKEN` are not set; `.env.local` only contains affiliate settings). Re-seeding requires owner access. Production should still be treated as stale until the owner seeds from `docs/content-articles-export.json` and re-runs the live audit against `https://www.generatepasswordto.me`.
+Production MongoDB (`content_guides`) was synced through `POST /api/sync-content` after the CTR merge: 144 records, 0 errors, `cacheRevalidated: true`, `modified: 144`. Production live audit after the sync: **240 URLs, 240 passed, 0 failed, 0 issues**. Twelve legacy `locale: "ua"` documents remain in the collection; they are not served because the repository resolves `uk` first, and cleanup is optional and requires owner approval after the backup.
