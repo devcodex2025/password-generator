@@ -309,7 +309,7 @@ export const ru: LocalizedArticleContent = {
 export const zh: LocalizedArticleContent = {
   title: '2026年VPN如何加强您的在线安全',
   excerpt: '大多数人认为拥有强密码就足够了。 并非如此。 如果没有VPN，您的流量可能会在公共网络上被拦截，您的ISP会记录您访问的每个网站，您的真实IP会暴露您的位置。 本指南解释了VPN加密的工作原理、您何时真正需要它，以及为什么将VPN与良好的密码习惯结合是您现在能做出的最明智的选择。',
-  seoTitle: 'VPN如何提高在线安全：2026年完整指南 | generatepasswordto.me',
+  seoTitle: 'VPN如何提高在线安全：2026年完整指南',
   seoDescription: '本指南详细解释VPN加密的工作原理、您何时真正需要VPN，以及为什么将VPN与良好的密码习惯结合，能有效保护公共网络上的隐私与个人数据安全。',
   keywords: ['VPN安全指南', 'VPN如何保护您', 'VPN和密码安全', '2026最佳VPN', 'NordVPN评测', '公共Wi-Fi VPN', '在线隐私VPN'],
   sections: [
@@ -326,7 +326,7 @@ export const zh: LocalizedArticleContent = {
 export const ja: LocalizedArticleContent = {
   title: '2026年、VPNがオンラインセキュリティを強化する方法',
   excerpt: '多くの人は強力なパスワードで十分だと考えています。 しかし、そうではありません。 VPNがなければ、公衆ネットワークでトラフィックが傍受され、ISPにすべての訪問サイトが記録され、実際のIPが現在地を暴露する可能性があります。 このガイドでは、VPN暗号化の仕組み、本当に必要な状況、パスワード管理との組み合わせが最適な理由を解説します。',
-  seoTitle: 'VPNがオンラインセキュリティを向上させる方法：2026年ガイド | generatepasswordto.me',
+  seoTitle: 'VPNでオンラインセキュリティを強化：2026年',
   seoDescription: '公衆Wi-Fiでのデータ保護、IPの隠蔽、強力なパスワードとの補完など、VPNの仕組みを学びましょう。プロバイダー比較付きの実践ガイドです。',
   keywords: ['VPNセキュリティガイド', 'VPNの保護の仕組み', 'VPNとパスワード', '2026年ベストVPN', 'NordVPNレビュー', '公衆Wi-Fi VPN'],
   sections: [

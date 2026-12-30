@@ -6,7 +6,7 @@ export const en: LocalizedArticleContent = {
     'How to configure password length, character sets, and standards for safer generated passwords. Covers CSPRNG, browser-based generation, and best practices for using password generators without registration.',
   seoTitle: 'Secure Password Generator: Guide to Safe Generation',
   seoDescription:
-    'Complete guide to using secure password generators safely. How to configure password length, character sets, and standards for safer generated passwords.',
+    'How secure password generators work: CSPRNG, Web Crypto API, entropy math, and setup tips for stronger passwords generated locally in your browser.',
   keywords: [
     'secure password generator guide',
     'password generator without registration',
@@ -312,7 +312,7 @@ export const ru: LocalizedArticleContent = {
 export const zh: LocalizedArticleContent = {
   title: '安全密码生成器指南：工作原理与重要性',
   excerpt: '安全密码生成器的内部工作原理。 CSPRNG、Web Crypto API、熵、无注册生成及NIST/PCI DSS合规。',
-  seoTitle: '安全密码生成器：工作原理 | generatepasswordto.me',
+  seoTitle: '安全密码生成器：工作原理',
   seoDescription: '安全密码生成器的内部工作原理：深入解析CSPRNG、Web Crypto API、熵值计算、无需注册的本地生成方式，以及NIST与PCI DSS合规要点和实际应用。',
   keywords: ['安全密码生成器', '密码生成器工作原理', 'CSPRNG详解', 'Web Crypto API密码', '无注册生成器', '密码熵'],
   sections: [
@@ -330,7 +330,7 @@ export const zh: LocalizedArticleContent = {
 export const ja: LocalizedArticleContent = {
   title: '安全なパスワード生成器ガイド：仕組みと重要性',
   excerpt: '安全なパスワード生成器の内部動作。 CSPRNG、Web Crypto API、エントロピー、登録不要の生成、NIST/PCI DSS準拠。',
-  seoTitle: '安全なパスワード生成器：仕組み | generatepasswordto.me',
+  seoTitle: '安全なパスワード生成器：仕組み',
   seoDescription: '安全なパスワード生成器の技術ガイド。CSPRNG、Web Crypto API、エントロピー計算、登録不要の生成器が安全な理由とNIST・PCI DSSへの対応を解説します。',
   keywords: ['安全パスワード生成器', 'パスワード生成器の仕組み', 'CSPRNG解説', 'Web Crypto APIパスワード', '登録不要生成器', 'パスワードエントロピー'],
   sections: [
@@ -348,7 +348,7 @@ export const ja: LocalizedArticleContent = {
 export const pl: LocalizedArticleContent = {
   title: 'Przewodnik po bezpiecznym generatorze haseł: jak działa i dlaczego to ważne',
   excerpt: 'Jak działają bezpieczne generatory haseł. CSPRNG, Web Crypto API, entropia, generowanie bez rejestracji i zgodność z NIST/PCI DSS. Bezpieczny generator używa CSPRNG.',
-  seoTitle: 'Przewodnik po bezpiecznym generatorze haseł: jak działa i',
+  seoTitle: 'Przewodnik po bezpiecznym generatorze haseł 2026',
   seoDescription: 'Techniczny przewodnik po bezpiecznych generatorach haseł. CSPRNG, Web Crypto API, obliczenia entropii i dlaczego generatory bez rejestracji są bezpieczniejsze.',
   keywords: ['bezpieczny generator haseł', 'jak działa generator haseł', 'CSPRNG wyjaśnione', 'Web Crypto API hasła', 'generator bez rejestracji', 'entropia haseł'],
   sections: [

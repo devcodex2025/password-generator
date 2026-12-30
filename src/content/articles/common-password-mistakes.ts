@@ -279,7 +279,7 @@ export const pt: LocalizedArticleContent = {
   title: 'Os 6 erros mais comuns com senhas e como corrigi-los',
   excerpt: 'Erros reais de segurança de senhas que expõem milhões de contas. Senhas curtas, reutilização, padrões previsíveis e armazenamento inseguro. Senhas de 8 caracteres não são mais seguras.',
   seoTitle: 'Os 6 erros mais comuns com senhas e como corrigi-los',
-  seoDescription: 'Erros reais de segurança de senhas que expõem milhões de contas. Senhas curtas, reutilização, padrões previsíveis e armazenamento inseguro. Use o gerador para.',
+  seoDescription: 'Erros reais de segurança de senhas que expõem milhões de contas. Senhas curtas, reutilização, padrões previsíveis e armazenamento inseguro.',
   keywords: ['erros comuns senhas', 'segurança senhas', 'reutilização senhas', 'senhas fracas', 'melhores práticas senhas', 'erros segurança senhas'],
   sections: [
     { heading: 'Erro #1: Senhas muito curtas', paragraphs: ['Senhas de 8 caracteres não são mais seguras. Com GPUs modernas, um atacante pode testar todas as combinações em horas. NIST recomenda 12 como mínimo prático.', 'O tempo de quebra cresce exponencialmente com o comprimento.'], bullets: ['8 caracteres: quebrável em horas', '12 caracteres (padrão): dias com ataque de dicionário', '12 caracteres (aleatórios): resistente', '16+ caracteres (aleatórios): praticamente inquebrável', '5+ palavras frase-senha: alternativa segura e memorável'] },
@@ -312,7 +312,7 @@ export const ru: LocalizedArticleContent = {
 export const zh: LocalizedArticleContent = {
   title: '6个最常见的密码错误及修复方法',
   excerpt: '暴露数百万账户的真实密码安全错误。 短密码、重复使用、可预测模式、个人信息和不安全存储。 8字符密码已不再安全。 现代GPU可在数小时内尝试所有组合。',
-  seoTitle: '常见密码错误：2026年安全指南 | generatepasswordto.me',
+  seoTitle: '常见密码错误：2026年安全指南',
   seoDescription: '暴露数百万账户的真实密码安全错误：短密码、重复使用、可预测模式、个人信息和不安全存储。了解6个最危险的密码错误，以及如何用密码管理器和2FA进行实用修复。',
   keywords: ['常见密码错误', '密码安全', '密码重复使用', '弱密码', '密码最佳实践', '密码安全错误'],
   sections: [
@@ -329,7 +329,7 @@ export const zh: LocalizedArticleContent = {
 export const ja: LocalizedArticleContent = {
   title: 'パスワードの6つの最も一般的な間違いとその修正方法',
   excerpt: '数百万のアカウントを危険にさらす実際のパスワードセキュリティの間違い。 短いパスワード、再利用、予測可能なパターン、個人情報、安全でない保存。',
-  seoTitle: '一般的なパスワードの間違い：2026年セキュリティガイド | generatepasswordto.me',
+  seoTitle: 'パスワードの間違い：2026年セキュリティガイド',
   seoDescription: '数百万のアカウントを危険にさらす実際のパスワードセキュリティの間違い。 短いパスワード、再利用、予測可能なパターン、個人情報、安全でない保存。',
   keywords: ['一般的なパスワードの間違い', 'パスワードセキュリティ', 'パスワード再利用', '弱いパスワード', 'パスワードベストプラクティス', 'セキュリティ間違い'],
   sections: [

@@ -36,7 +36,7 @@ export const GUIDES_META_I18N: Record<string, { title: string; description: stri
     description: '深入了解密码安全最佳实践，涵盖NIST与PCI DSS合规标准、数据泄露后的恢复步骤、2FA设置指南以及账户保护策略，帮助您全面提升在线安全。',
   },
   ja: {
-    title: 'パスワードセキュリティガイド：専門記事とベストプラクティス',
+    title: 'パスワード安全ガイド：実践ベストプラクティス',
     description: 'パスワードセキュリティ、NISTやPCI DSSなどのコンプライアンス基準、漏洩後の復旧手順、2FA設定、アカウント保護に関する実践的な詳細ガイドを掲載しています。',
   },
   pl: {

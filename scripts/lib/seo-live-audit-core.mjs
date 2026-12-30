@@ -5,7 +5,87 @@
 
 export const SUPPORTED_LOCALES = ['en', 'uk', 'es', 'fr', 'de', 'it', 'pt', 'ru', 'zh', 'ja', 'pl', 'vi'];
 export const CJK_LOCALES = new Set(['zh', 'ja']);
+export const CJK_TITLE_MAX_WIDTH = 50;
 export const SITE_ORIGIN = 'https://www.generatepasswordto.me';
+
+export function visualWidth(value) {
+  let width = 0;
+  for (const char of String(value ?? '')) {
+    const codePoint = char.codePointAt(0) ?? 0;
+    const isWide =
+      (codePoint >= 0x1100 && codePoint <= 0x115f) ||
+      codePoint === 0x2329 ||
+      codePoint === 0x232a ||
+      (codePoint >= 0x2e80 && codePoint <= 0xa4cf && codePoint !== 0x303f) ||
+      (codePoint >= 0xac00 && codePoint <= 0xd7a3) ||
+      (codePoint >= 0xf900 && codePoint <= 0xfaff) ||
+      (codePoint >= 0xfe10 && codePoint <= 0xfe19) ||
+      (codePoint >= 0xfe30 && codePoint <= 0xfe6f) ||
+      (codePoint >= 0xff00 && codePoint <= 0xff60) ||
+      (codePoint >= 0xffe0 && codePoint <= 0xffe6) ||
+      (codePoint >= 0x1f300 && codePoint <= 0x1f64f) ||
+      (codePoint >= 0x1f900 && codePoint <= 0x1f9ff) ||
+      (codePoint >= 0x20000 && codePoint <= 0x3fffd);
+    width += isWide ? 2 : 1;
+  }
+  return width;
+}
+
+const DANGLING_LAST_WORDS = new Set([
+  'a', 'an', 'the', 'to', 'of', 'for', 'and', 'or', 'with', 'without', 'in', 'on', 'at', 'by',
+  'from', 'as', 'et', 'un', 'une', 'des', 'du', 'de', 'la', 'le', 'les', 'pour', 'und', 'der',
+  'die', 'das', 'mit', 'für', 'y', 'o', 'para', 'con', 'per', 'e', 'il', 'lo', 'di', 'da',
+  'и', 'в', 'на', 'для', 'та', 'і', 'й', 'що', 'як', 'з', 'у', 'до', 'від', 'без', 'i', 'w',
+  'z', 'na', 'do', 'od', 'po', 'przez', 'oraz', 'lub', 'jak', 'że', 'się', 'của', 'và', 'cho',
+  'với', 'trong', 'để', 'tạo',
+]);
+
+export function descriptionQualityIssues(description) {
+  const text = String(description ?? '').trim();
+  if (!text) return ['empty description'];
+  const issues = [];
+
+  if (/v4\.\s+0/i.test(text)) issues.push('contains "v4. 0" instead of "v4.0"');
+  if (/[,;:،、]\s*$/.test(text)) issues.push('ends with comma or clause punctuation');
+
+  const hasSentenceEnd = /[.!?。！？…]["\'»”’)\]]?$/.test(text);
+  if (!hasSentenceEnd) issues.push('ends without sentence punctuation');
+
+  const withoutTerminal = text.replace(/[.!?。！？…"'»”’)\]]+$/u, '').trim();
+  const lastWord = withoutTerminal.split(/[\s,;:،、]+/u).filter(Boolean).pop() || '';
+  if (DANGLING_LAST_WORDS.has(lastWord.toLowerCase())) {
+    issues.push(`ends with dangling word "${lastWord}"`);
+  }
+
+  const sentences = text
+    .split(/(?<=[.!?])\s+|(?<=[。！？])/u)
+    .map((sentence) => sentence.trim().replace(/[.!?。！？…]+$/u, '').toLowerCase())
+    .filter(Boolean);
+  if (new Set(sentences).size < sentences.length) issues.push('contains duplicate sentences');
+
+  return issues;
+}
+
+export function titleQualityIssues(title, locale) {
+  const text = String(title ?? '').trim();
+  if (!text) return ['empty title'];
+  const issues = [];
+  if (CJK_LOCALES.has(locale)) {
+    const width = visualWidth(text);
+    if (width > CJK_TITLE_MAX_WIDTH) {
+      issues.push(`title visual width ${width} > ${CJK_TITLE_MAX_WIDTH} for ${locale}`);
+    }
+  } else if (text.length > 60) {
+    issues.push(`title too long (${text.length} chars)`);
+  }
+  if (/[,;:，、]\s*$/.test(text)) issues.push('title ends with comma or clause punctuation');
+  const withoutTerminal = text.replace(/[.!?。！？…"'»”’)\]]+$/u, '').trim();
+  const lastWord = withoutTerminal.split(/[\s,;:،、]+/u).filter(Boolean).pop() || '';
+  if (DANGLING_LAST_WORDS.has(lastWord.toLowerCase())) {
+    issues.push(`title ends with dangling word "${lastWord}"`);
+  }
+  return issues;
+}
 
 export function decodeHtmlEntities(value) {
   return String(value ?? '')
@@ -221,17 +301,25 @@ export function auditPage({
   if (status !== 200) issues.push(`HTTP status ${status}`);
 
   if (!signals.title) issues.push('missing <title>');
-  else if (signals.title.length > 60) issues.push(`title too long (${signals.title.length} chars)`);
-  else if (signals.title.length < 1) issues.push('empty <title>');
+  else {
+    if (signals.title.length < 1) issues.push('empty <title>');
+    if (locale) issues.push(...titleQualityIssues(signals.title, locale));
+    else if (signals.title.length > 60) issues.push(`title too long (${signals.title.length} chars)`);
+  }
 
   if (locale) {
     const bounds = descriptionBounds(locale);
     if (!signals.description) {
       issues.push('missing meta description');
-    } else if (signals.description.length < bounds.min || signals.description.length > bounds.max) {
-      issues.push(
-        `description length ${signals.description.length} outside ${bounds.min}-${bounds.max} for ${locale}`,
-      );
+    } else {
+      if (signals.description.length < bounds.min || signals.description.length > bounds.max) {
+        issues.push(
+          `description length ${signals.description.length} outside ${bounds.min}-${bounds.max} for ${locale}`,
+        );
+      }
+      for (const problem of descriptionQualityIssues(signals.description)) {
+        issues.push(`description ${problem}`);
+      }
     }
   }
 

@@ -4,9 +4,9 @@ export const en: LocalizedArticleContent = {
   title: 'Passphrase vs Password: Entropy and Security Explained',
   excerpt:
     'Understand the mathematics behind password entropy and learn when passphrases outperform traditional passwords. Includes entropy calculations, Diceware methodology, and practical recommendations.',
-  seoTitle: 'Passphrase vs Password: Entropy and Security Explained',
+  seoTitle: 'Passphrase vs Password: Which Is Stronger?',
   seoDescription:
-    'Deep dive into passphrase vs password security. Understand the mathematics behind password entropy and learn when passphrases outperform traditional passwords.',
+    'Four EFF words give about 52 bits of entropy; a 12-character random password gives about 79. See when each option is stronger.',
   keywords: [
     'passphrase vs password',
     'password entropy explained',
@@ -417,7 +417,7 @@ export const ru: LocalizedArticleContent = {
 export const zh: LocalizedArticleContent = {
   title: '密码短语vs密码：熵值与安全性解析',
   excerpt: '了解密码熵值背后的数学原理，学习何时密码短语优于传统密码。 包含熵值计算、Diceware方法论和实用建议。 每个密码都有一个可测量的属性叫熵值：它包含的随机性位数。',
-  seoTitle: '密码短语vs密码熵值：哪个更安全？ | generatepasswordto.me',
+  seoTitle: '密码短语vs密码熵值：哪个更安全？',
   seoDescription: '了解密码熵值背后的数学原理，学习何时密码短语优于传统密码。 包含熵值计算、Diceware方法论和实用建议。 深入分析密码短语与密码的安全性。',
   keywords: ['密码短语vs密码', '密码熵值解释', 'diceware密码短语', '密码短语安全', '熵值位数计算', '密码强度数学'],
   sections: [
@@ -450,7 +450,7 @@ export const zh: LocalizedArticleContent = {
 export const ja: LocalizedArticleContent = {
   title: 'パスフレーズvsパスワード：エントロピーとセキュリティの解説',
   excerpt: 'パスワードエントロピーの背後にある数学を理解し、パスフレーズが従来のパスワードを上回る場面を学びましょう。 エントロピー計算、Diceware方法論、実践的な推奨事項を含みます。',
-  seoTitle: 'パスフレーズvsパスワードエントロピー：どちらが安全？ | generatepasswordto.me',
+  seoTitle: 'パスフレーズvsパスワード：どちらが安全？',
   seoDescription: 'パスフレーズvsパスワードの深い分析。 エントロピー数学、Dicewareワードリスト、ブルートフォース耐性、各アプローチの使い分けを解説。',
   keywords: ['パスフレーズvsパスワード', 'パスワードエントロピー解説', 'dicewareパスフレーズ', 'パスフレーズセキュリティ', 'エントロピービット計算', 'パスワード強度数学'],
   sections: [

@@ -1325,7 +1325,7 @@ export const vi: LocalizedArticleContent = {
     'Hướng dẫn thực tế: chọn mật khẩu Wi-Fi mạnh, đổi trên router và tách khách cùng thiết bị thông minh sang mạng riêng. Mật khẩu Wi-Fi bảo vệ nhiều hơn quyền truy cập internet.',
   seoTitle: 'Mật khẩu Wi-Fi: cách tạo và đổi mật khẩu mạng an toàn',
   seoDescription:
-    'Hướng dẫn thực tế: chọn mật khẩu Wi-Fi mạnh, đổi trên router và tách khách cùng thiết bị thông minh sang mạng riêng. Dùng trình tạo để tạo mật khẩu duy nhất và.',
+    'Hướng dẫn thực tế: chọn mật khẩu Wi-Fi mạnh, đổi trên router và tách khách cùng thiết bị thông minh sang mạng riêng. Dùng trình tạo để tạo mật khẩu mạnh.',
   keywords: [
     'mật khẩu wifi',
     'đổi mật khẩu wifi',

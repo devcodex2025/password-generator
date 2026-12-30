@@ -24,11 +24,34 @@ export const OG_LOCALE_MAP: Record<string, string> = {
 
 const BRAND = 'generatepasswordto.me';
 const META_TITLE_MAX = 60;
+const CJK_TITLE_MAX_WIDTH = 50;
 const META_DESCRIPTION_MAX = 155;
-const TITLE_SUFFIX = ` | ${BRAND}`;
-const TITLE_BASE_MAX = Math.max(1, META_TITLE_MAX - TITLE_SUFFIX.length);
 const DEFAULT_META_TITLE_BASE = 'Password generator';
 const DEFAULT_META_DESCRIPTION = 'Generate strong, secure passwords quickly with generatepasswordto.me.';
+const CJK_LOCALES = new Set(['zh', 'ja']);
+
+export function visualWidth(value: string): number {
+  let width = 0;
+  for (const char of value) {
+    const codePoint = char.codePointAt(0) ?? 0;
+    const isWide =
+      (codePoint >= 0x1100 && codePoint <= 0x115f) ||
+      codePoint === 0x2329 ||
+      codePoint === 0x232a ||
+      (codePoint >= 0x2e80 && codePoint <= 0xa4cf && codePoint !== 0x303f) ||
+      (codePoint >= 0xac00 && codePoint <= 0xd7a3) ||
+      (codePoint >= 0xf900 && codePoint <= 0xfaff) ||
+      (codePoint >= 0xfe10 && codePoint <= 0xfe19) ||
+      (codePoint >= 0xfe30 && codePoint <= 0xfe6f) ||
+      (codePoint >= 0xff00 && codePoint <= 0xff60) ||
+      (codePoint >= 0xffe0 && codePoint <= 0xffe6) ||
+      (codePoint >= 0x1f300 && codePoint <= 0x1f64f) ||
+      (codePoint >= 0x1f900 && codePoint <= 0x1f9ff) ||
+      (codePoint >= 0x20000 && codePoint <= 0x3fffd);
+    width += isWide ? 2 : 1;
+  }
+  return width;
+}
 
 export const HTML_LANG_MAP: Record<string, string> = {
   en: 'en',
@@ -45,34 +68,35 @@ export const HTML_LANG_MAP: Record<string, string> = {
   vi: 'vi',
 };
 
-// Keyword-first titles kept <= TITLE_BASE_MAX (35) so the brand suffix never
-// truncates the phrase mid-word in SERPs.
+// Keyword-first titles written to fit SERP limits without a brand suffix:
+// 60 characters for Latin scripts, 25 full-width characters (50 width units)
+// for CJK.
 const localizedMetaTitles: Record<string, string> = {
-  en: 'Strong Random Password Generator',
-  uk: 'Генератор надійних паролів онлайн',
+  en: 'Password Generator: Strong, Random & Free',
+  uk: 'Генератор паролів онлайн: надійні та безкоштовні',
   es: 'Generador de contraseñas seguras',
   fr: 'Générateur de mots de passe forts',
   de: 'Sicherer Passwort-Generator',
   it: 'Generatore di password sicure',
   pt: 'Gerador de senhas fortes',
-  ru: 'Генератор надёжных паролей онлайн',
-  zh: '密码生成器 – 在线生成强密码',
-  ja: 'パスワード自動生成 – 無料オンライン',
+  ru: 'Генератор паролей онлайн: надёжные и бесплатные',
+  zh: '密码生成器：免费在线生成强密码',
+  ja: 'パスワード生成ツール：無料・安全・ブラウザ内で作成',
   pl: 'Generator silnych haseł online',
   vi: 'Tạo mật khẩu ngẫu nhiên mạnh',
 };
 
 const localizedMetaDescriptions: Record<string, string> = {
-  en: 'Free online password generator: create strong, random passwords or memorable passphrases that meet NIST 800-63B. Generated locally in your browser, nothing is sent to a server.',
-  uk: 'Безкоштовний генератор паролів онлайн: створюйте надійні випадкові паролі або парольні фрази за NIST 800-63B. Генерація локально у браузері, дані не надсилаються.',
-  es: 'Generador de contraseñas online gratis: crea contraseñas aleatorias seguras o frases memorables según NIST 800-63B. Generado en tu navegador, sin enviar datos.',
+  en: 'Free password generator for strong, random passwords and memorable passphrases. Runs locally in your browser, supports NIST 800-63B, and needs no signup.',
+  uk: 'Створюйте надійні випадкові паролі та парольні фрази за NIST 800-63B. Безкоштовно, без реєстрації, генерація локально у браузері.',
+  es: 'Generador de contraseñas gratis: crea contraseñas aleatorias seguras o frases memorables según NIST 800-63B. Generado en tu navegador, sin enviar datos.',
   fr: 'Générateur de mots de passe gratuit : créez des mots de passe forts et aléatoires ou des phrases secrètes selon NIST 800-63B. Généré dans votre navigateur.',
   de: 'Kostenloser Passwort-Generator: starke, zufällige Passwörter oder merkbare Passphrasen nach NIST 800-63B. Lokal im Browser erzeugt – ohne Speicherung.',
   it: 'Generatore di password gratuito: crea password forti e casuali o passphrase memorabili secondo NIST 800-63B. Generato nel browser, senza salvataggio.',
   pt: 'Gerador de senhas grátis: crie senhas fortes e aleatórias ou frases memoráveis conforme NIST 800-63B. Gerado no navegador, sem armazenamento.',
-  ru: 'Бесплатный генератор паролей онлайн: создавайте надёжные случайные пароли и парольные фразы по NIST 800-63B. Генерация локально в браузере.',
-  zh: '免费在线密码生成器：创建符合 NIST 800-63B 的强随机密码或易记口令短语。所有数据均在浏览器本地生成，绝不上传服务器，让您的账户更安全。',
-  ja: '無料のパスワード生成ツール。NIST 800-63B 準拠の強力なランダムパスワードや覚えやすいパスフレーズを作成。ブラウザ内で生成し、送信しません。',
+  ru: 'Создавайте надёжные случайные пароли и парольные фразы по NIST 800-63B. Бесплатно, без регистрации, генерация локально в браузере.',
+  zh: '免费在线密码生成器，创建符合 NIST 800-63B 的强随机密码或易记口令短语。无需注册，所有密码均在本地浏览器生成，并支持自定义长度与字符集。',
+  ja: '無料のパスワード生成ツール。NIST 800-63B 準拠の強力なランダムパスワードやパスフレーズを作成。登録不要で、ブラウザ内だけで生成します。',
   pl: 'Darmowy generator haseł online: twórz silne, losowe hasła lub łatwe do zapamiętania frazy zgodnie z NIST 800-63B. Generowane lokalnie w przeglądarce.',
   vi: 'Trình tạo mật khẩu miễn phí: tạo mật khẩu mạnh, ngẫu nhiên hoặc cụm từ dễ nhớ theo NIST 800-63B. Tạo ngay trong trình duyệt, không gửi lên máy chủ.',
 };
@@ -84,31 +108,55 @@ const stripBrandSuffix = (value: string) => {
   return (value || '').replace(suffixPattern, '').trim();
 };
 
-const truncateTitleBase = (value: string, max: number) => {
+const truncateTitleBase = (value: string, max: number, cjk: boolean) => {
   const trimmed = (value || '').trim();
   if (!trimmed) return '';
-  if (trimmed.length <= max) return trimmed;
-  const truncated = trimmed.slice(0, max);
-  const boundary = truncated.lastIndexOf(' ');
-  const result = boundary > 0 ? truncated.slice(0, boundary) : truncated;
-  return result.trim();
+  const fits = (candidate: string) => (cjk ? visualWidth(candidate) <= max : candidate.length <= max);
+  if (fits(trimmed)) return trimmed;
+
+  let truncated = '';
+  for (const char of trimmed) {
+    if (!fits(truncated + char)) break;
+    truncated += char;
+  }
+  truncated = truncated.trim();
+
+  // If the cut landed inside a word, step back to the last word boundary.
+  const nextChar = trimmed.slice(truncated.length, truncated.length + 1);
+  if (nextChar && !/\s/.test(nextChar)) {
+    const boundary = truncated.lastIndexOf(' ');
+    if (boundary > 0) truncated = truncated.slice(0, boundary).trim();
+  }
+
+  return truncated.replace(/[\s:;,\-–—]+$/u, '').trim();
 };
 
-const buildMetaTitle = (rawTitle?: string) => {
+export const buildMetaTitle = (rawTitle?: string, locale = 'en') => {
   const baseValue = stripBrandSuffix(rawTitle || '');
-  const truncated = truncateTitleBase(baseValue || DEFAULT_META_TITLE_BASE, TITLE_BASE_MAX);
-  const finalBase = truncated || DEFAULT_META_TITLE_BASE;
-  return `${finalBase}${TITLE_SUFFIX}`;
+  const cjk = CJK_LOCALES.has(locale);
+  const max = cjk ? CJK_TITLE_MAX_WIDTH : META_TITLE_MAX;
+  const truncated = truncateTitleBase(baseValue || DEFAULT_META_TITLE_BASE, max, cjk);
+  return truncated || DEFAULT_META_TITLE_BASE;
 };
 
-const buildMetaDescription = (rawDescription?: string) => {
+const SENTENCE_END = /[.!?](?=\s|$)|[。！？]/gu;
+
+export const buildMetaDescription = (rawDescription?: string) => {
   const source = (rawDescription || DEFAULT_META_DESCRIPTION).trim();
   if (!source) return DEFAULT_META_DESCRIPTION;
   if (source.length <= META_DESCRIPTION_MAX) return source;
-  const truncated = source.slice(0, META_DESCRIPTION_MAX);
-  const boundary = truncated.lastIndexOf(' ');
-  const clipped = boundary > 0 ? truncated.slice(0, boundary) : truncated;
-  return clipped.trim();
+
+  let lastSentenceEnd = 0;
+  for (const match of source.matchAll(SENTENCE_END)) {
+    let end = (match.index ?? 0) + match[0].length;
+    while (end < source.length && /["'»”’)\]]/.test(source[end])) end += 1;
+    if (end > META_DESCRIPTION_MAX) break;
+    lastSentenceEnd = end;
+  }
+
+  // Never cut a description in the middle of a sentence. If a single long
+  // sentence exceeds the limit, keep it intact so the metadata audit flags it.
+  return lastSentenceEnd > 0 ? source.slice(0, lastSentenceEnd).trim() : source;
 };
 
 export function getLocalizedMetaDescription(locale: string): string {
@@ -121,12 +169,8 @@ export function getLocalizedMetaDescription(locale: string): string {
 export function buildHomeMetadata(locale: string): Metadata {
   const canonical = locale === 'en' ? `${BASE_URL}/en` : `${BASE_URL}/${locale}`.replace(/\/$/, '');
 
-  const metaTitle = localizedMetaTitles[locale]
-    ? buildMetaTitle(localizedMetaTitles[locale])
-    : buildMetaTitle(localizedMetaTitles.en);
-  const metaDescription = localizedMetaDescriptions[locale]
-    ? buildMetaDescription(localizedMetaDescriptions[locale])
-    : buildMetaDescription(localizedMetaDescriptions.en);
+  const metaTitle = buildMetaTitle(localizedMetaTitles[locale] || localizedMetaTitles.en, locale);
+  const metaDescription = buildMetaDescription(localizedMetaDescriptions[locale] || localizedMetaDescriptions.en);
   const seoInfo = seoData.find((data) => data.language === locale) || seoData.find((data) => data.language === 'en');
   const keywords = seoInfo?.keywords || [
     'password generator',

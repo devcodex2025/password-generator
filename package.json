@@ -55,7 +55,8 @@
     "db:apply-schema": "node scripts/apply-content-schema.mjs",
     "db:seed-content": "node scripts/seed-content.mjs",
     "db:seed-content:mongo": "node scripts/seed-content-mongo.mjs",
-    "content:validate": "node scripts/validate-content.mjs --content docs/content-agent-output.sample.json --profile=site",
+    "content:export": "tsx scripts/export-articles-to-json.ts docs/content-articles-export.json",
+    "content:validate": "node scripts/validate-content.mjs --content docs/content-articles-export.json --profile=site",
     "content:plan": "node scripts/content-plan.mjs",
     "seo:locales": "node scripts/validate-seo-locales.mjs",
     "seo:review": "node scripts/seo-locale-review-report.mjs",
@@ -113,6 +114,7 @@
     "postcss": "8.5.32",
     "tailwindcss": "^3.2.4",
     "terser": "^5.43.1",
+    "tsx": "^4.23.17",
     "vite": "^7.3.7",
     "vitest": "^5.1.0"
   },

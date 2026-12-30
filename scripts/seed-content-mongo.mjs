@@ -56,7 +56,7 @@ function normalizeArticle(item) {
 }
 
 async function main() {
-  const filePath = process.argv[2] || 'docs/content-agent-output.sample.json';
+  const filePath = process.argv[2] || 'docs/content-articles-export.json';
   const mongoUri = process.env.MONGODB_URI;
   const dbName = process.env.MONGODB_DB_NAME || 'generatepassword';
   const collectionName = process.env.MONGODB_COLLECTION || 'content_guides';

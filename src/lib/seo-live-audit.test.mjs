@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {
   SITE_ORIGIN,
   auditPage,
+  descriptionQualityIssues,
   extractSitemapUrls,
   parsePageSignals,
+  titleQualityIssues,
 } from '../../scripts/lib/seo-live-audit-core.mjs';
 
 const DESCRIPTION_EN =
@@ -143,4 +145,35 @@ test('parses JSON-LD signals', () => {
   assert.equal(signals.title, 'About GeneratePasswordTo');
   assert.equal(signals.canonicals[0], `${SITE_ORIGIN}/en`);
   assert.ok(signals.topTypes.includes('Organization'));
+});
+
+test('detects malformed, truncated, and duplicated descriptions', () => {
+  const v40 = 'PCI DSS v4. 0 password requirements explained for teams with minimum length, MFA, and rotation guidance.';
+  assert.ok(descriptionQualityIssues(v40).some((issue) => issue.includes('v4. 0')));
+
+  const comma = `${DESCRIPTION_EN} Extra text ending with comma,`;
+  assert.ok(descriptionQualityIssues(comma).some((issue) => issue.includes('comma')));
+
+  const dangling = 'Generate strong random passwords locally in your browser with length options and symbols for free to.';
+  assert.ok(descriptionQualityIssues(dangling).some((issue) => issue.includes('dangling word')));
+
+  const duplicate =
+    'Generate strong random passwords locally in your browser with length options and symbols for free. ' +
+    'Generate strong random passwords locally in your browser with length options and symbols for free.';
+  assert.ok(descriptionQualityIssues(duplicate).some((issue) => issue.includes('duplicate sentences')));
+
+  const ukDangling =
+    'Створюйте надійні випадкові паролі та парольні фрази за стандартом NIST 800-63B у браузері без реєстрації та без надсилання даних для.';
+  assert.ok(descriptionQualityIssues(ukDangling).some((issue) => issue.includes('dangling word')));
+});
+
+test('detects CJK title width and dangling title endings', () => {
+  const wide = 'パスワード生成ツール：無料・安全・ブラウザ内で作成するための完全ガイド';
+  assert.ok(titleQualityIssues(wide, 'ja').some((issue) => issue.includes('visual width')));
+
+  const dangling = 'Przewodnik po bezpiecznym generatorze haseł: jak działa i';
+  assert.ok(titleQualityIssues(dangling, 'pl').some((issue) => issue.includes('dangling word')));
+
+  const comma = 'Password Generator for Strong Passwords,';
+  assert.ok(titleQualityIssues(comma, 'en').some((issue) => issue.includes('comma')));
 });

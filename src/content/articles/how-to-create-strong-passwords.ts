@@ -6,7 +6,7 @@ export const en: LocalizedArticleContent = {
     'Learn how to create truly secure passwords using modern techniques recommended by NIST, OWASP, and cybersecurity experts. This guide covers entropy, password managers, passphrases, and common pitfalls to avoid.',
   seoTitle: 'How to Create Strong Passwords in 2026: A Complete Guide',
   seoDescription:
-    'A practical 2026 guide to creating strong passwords. Use the generator to create a unique password and store it safely in a password manager.',
+    'Learn how to create strong passwords and memorable passphrases in 2026. Covers length, entropy, password managers, MFA, and common mistakes to avoid.',
   keywords: [
     'how to create strong password',
     'strong password guide 2026',
@@ -1244,7 +1244,7 @@ export const zh: LocalizedArticleContent = {
   title: '2026年如何创建强密码：完整指南',
   excerpt:
     '了解如何使用NIST、OWASP和网络安全专家推荐的现代技术创建真正安全的密码。 本指南涵盖熵值、密码管理器、密码短语和常见错误。',
-  seoTitle: '2026年如何创建强密码：NIST指南 | generatepasswordto.me',
+  seoTitle: '2026年如何创建强密码：NIST指南',
   seoDescription:
     '2026年创建强密码的实用指南：涵盖NIST 800-63B指南、熵值计算、密码短语、密码管理器以及提升账户最大安全性的分步操作说明和常见误区。',
   keywords: [
@@ -1399,7 +1399,7 @@ export const ja: LocalizedArticleContent = {
   title: '2026年に強力なパスワードを作成する方法：完全ガイド',
   excerpt:
     'NIST、OWASP、サイバーセキュリティ専門家が推奨する最新技術を使用して、本当に安全なパスワードを作成する方法を学びましょう。 このガイドではエントロピー、パスワードマネージャー、パスフレーズ、よくある間違いについて解説します。',
-  seoTitle: '2026年に強力なパスワードを作成する方法：NISTガイドライン | generatepasswordto.me',
+  seoTitle: '強力なパスワードの作成方法：2026年NISTガイド',
   seoDescription:
     '2026年版の強力なパスワード作成ガイド。NIST 800-63B、エントロピー計算、パスフレーズ、パスワードマネージャー、安全な使い方を詳しく解説します。',
   keywords: [
