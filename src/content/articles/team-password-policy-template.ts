@@ -322,7 +322,7 @@ export const ru: LocalizedArticleContent = {
 
 export const zh: LocalizedArticleContent = {
   title: '团队密码策略模板：即用型框架',
-  excerpt: '基于NIST 800-63B和PCI DSS v4.0的密码策略模板。 涵盖密码管理器、MFA、轮换、事件响应和培训。',
+  excerpt: '基于NIST 800-63B和PCI DSS v4.0的团队密码策略模板，涵盖密码管理器、MFA、轮换、事件响应、员工培训与合规检查清单。',
   seoTitle: '团队密码策略模板：NIST/PCI DSS框架',
   seoDescription: '基于NIST 800-63B和PCI DSS v4.0的团队密码策略模板，涵盖密码管理器、MFA、轮换策略、事件响应、员工培训和合规检查清单，可直接套用并定制。',
   keywords: ['密码策略模板', '团队密码策略', '密码安全模板', 'NIST密码策略', 'PCI DSS模板', '企业安全策略'],

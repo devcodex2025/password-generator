@@ -37,7 +37,7 @@ examples and length intent.
 ### `en` — English
 
 - **Top queries (keyword map):** `password ideas`, `how to create a strong password`, `best password manager`, `password manager`, `password examples`
-- **Current title:** Strong Random Password Generator
+- **Current title:** Password Generator: Strong, Random & Free
 - **Current H1:** Password Generator: Strong, Random, Free
 - **Visible FAQ:** 10 items (length, passphrase, Wi-Fi, ideas, create, manager, storage, sources, trust, review).
 - **Automated match:** 4/5 (`password ideas`, `best password manager`, `password manager`, `password examples`)
@@ -46,7 +46,7 @@ examples and length intent.
 ### `uk` — Ukrainian
 
 - **Top queries (keyword map):** `як створити надійний пароль`, `згенерувати пароль`, `надійний пароль`, `придумати пароль`, `приклади паролів`
-- **Current title:** Генератор надійних паролів онлайн
+- **Current title:** Генератор паролів онлайн: надійні та безкоштовні
 - **Current H1:** Генератор паролів онлайн: надійні та випадкові
 - **Visible FAQ:** 10 items (length, passphrase, Wi-Fi, ideas, create, manager, storage, sources, trust, review).
 - **Automated match:** 3/5 (`як створити надійний пароль`, `надійний пароль`, `приклади паролів`)
@@ -100,7 +100,7 @@ examples and length intent.
 ### `ru` — Russian
 
 - **Top queries (keyword map):** `как создать надежный пароль`, `запомнить пароль`, `пароль из 12 символов`, `парольная фраза`, `безопасный пароль`
-- **Current title:** Генератор надёжных паролей онлайн
+- **Current title:** Генератор паролей онлайн: надёжные и бесплатные
 - **Current H1:** Генератор паролей онлайн: надёжные и случайные
 - **Visible FAQ:** 10 items (length, passphrase, Wi-Fi, ideas, create, manager, storage, sources, trust, review).
 - **Automated match:** 5/5 (`как создать надежный пароль`, `запомнить пароль`, `пароль из 12 символов`, `парольная фраза`, `безопасный пароль`)
@@ -109,7 +109,7 @@ examples and length intent.
 ### `zh` — Chinese (Simplified)
 
 - **Top queries (keyword map):** `12位密码`, `密码强度`, `密码短语`, `强密码`, `生成密码`
-- **Current title:** 密码生成器 – 在线生成强密码
+- **Current title:** 密码生成器：免费在线生成强密码
 - **Current H1:** 密码生成器：强密码、随机生成
 - **Visible FAQ:** 10 items (length, passphrase, Wi-Fi, ideas, create, manager, storage, sources, trust, review).
 - **Automated match:** 3/5 (`密码短语`, `强密码`, `生成密码`)
@@ -118,7 +118,7 @@ examples and length intent.
 ### `ja` — Japanese
 
 - **Top queries (keyword map):** `12文字 パスワード`, `wifi パスワード`, `パスフレーズ`, `パスワード 作り方`, `パスワード 作成`
-- **Current title:** パスワード自動生成 – 無料オンライン
+- **Current title:** パスワード生成ツール：無料・安全・ブラウザ内で作成
 - **Current H1:** パスワード自動生成：強力で無料
 - **Visible FAQ:** 10 items (length, passphrase, Wi-Fi, ideas, create, manager, storage, sources, trust, review).
 - **Automated match:** 4/5 (`wifi パスワード`, `パスフレーズ`, `パスワード 作り方`, `パスワード 作成`)
